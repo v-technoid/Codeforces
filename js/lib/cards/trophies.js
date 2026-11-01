@@ -80,6 +80,9 @@ function medal(color, level, t, animate, delay) {
     </g>`;
 }
 
+// Rough width of 9.5px bold text, to leave out a rank name that won't fit its tile.
+const fits = (text, room) => text.length * 5.6 <= room;
+
 export function renderTrophiesCard(data, options) {
   const { theme: t, animate = true } = options;
   const hide = options.hide ?? new Set();
@@ -115,7 +118,7 @@ export function renderTrophiesCard(data, options) {
     <g transform="translate(24, 30)">${medal(color, level, t, animate, 250 + i * 80)}</g>
     <text class="tt" x="48" y="21">${escapeXml(x.title.toUpperCase())}</text>
     <text class="tv" x="48" y="40">${escapeXml(truncate(x.show, 11))}</text>
-    <text class="ts" x="48" y="54" fill="${level ? color : t.muted}">${escapeXml(level ? L.name : "Locked")}${x.sub ? `<tspan class="tsub"> · ${escapeXml(truncate(x.sub, 12))}</tspan>` : ""}</text>
+    <text class="ts" x="48" y="54" fill="${level ? color : t.muted}">${escapeXml(level ? L.name : "Locked")}${x.sub && fits(`${level ? L.name : "Locked"} · ${x.sub}`, w - 60) ? `<tspan class="tsub"> · ${escapeXml(x.sub)}</tspan>` : ""}</text>
     ${
       showNext
         ? `<rect x="12" y="66" width="${w - 24}" height="4" rx="2" fill="${t.border}"/>

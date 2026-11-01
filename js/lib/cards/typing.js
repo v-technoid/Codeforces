@@ -3,6 +3,11 @@
 //
 // GitHub shows README images without running scripts, so the typing is done
 // with SVG's own animation tags (SMIL), which GitHub, browsers and phones all play.
+//
+// How the reveal works: each line is laid along an invisible path, and the path
+// grows one letter at a time. Letters past the end of a path aren't drawn.
+// (Animating a clipPath instead looks the same in Chrome, but Safari ignores
+// animated clip paths and shows every line at once, stacked on top of each other.)
 import { escapeXml } from "./shared.js";
 
 const MONO = `'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'DejaVu Sans Mono', monospace`;
@@ -102,10 +107,13 @@ export function renderTypingCard(_data, options) {
     if (visTimes[1] === 0) visTimes.splice(1, 1);
     const visValues = visTimes.length === 3 ? "0;1;0" : "1;0";
 
-    return `<clipPath id="c${i}"><rect x="${x.toFixed(1)}" y="0" width="0" height="${height}">
-      <animate attributeName="width" values="${values}" keyTimes="${keyTimes}" dur="${sec(total)}" calcMode="discrete" repeatCount="indefinite"/>
-    </rect></clipPath>
-  <text x="${x.toFixed(1)}" y="${baseline}" class="t" clip-path="url(#c${i})" textLength="${(n * cw).toFixed(1)}" lengthAdjust="spacing">${escapeXml(line)}</text>
+    // The path grows from zero to the full line and back, one letter per step.
+    const d = (w) => `M${x.toFixed(1)} ${baseline} H${(x + w + (w > 0 ? cw * 0.45 : 0)).toFixed(1)}`;
+    const pathValues = widths.map(d).join(";");
+    return `<path id="p${i}" d="${d(0)}" fill="none">
+      <animate attributeName="d" values="${pathValues}" keyTimes="${keyTimes}" dur="${sec(total)}" calcMode="discrete" repeatCount="indefinite"/>
+    </path>
+  <text class="t"><textPath href="#p${i}" xlink:href="#p${i}" textLength="${(n * cw).toFixed(1)}" lengthAdjust="spacing">${escapeXml(line)}</textPath></text>
   <g class="blink"><rect y="${(baseline - size * 0.82).toFixed(1)}" width="${Math.max(2, size * 0.09).toFixed(1)}" height="${(size * 1.05).toFixed(1)}" fill="${color}" opacity="0">
       <animate attributeName="x" values="${cursorX}" keyTimes="${keyTimes}" dur="${sec(total)}" calcMode="discrete" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="${visValues}" keyTimes="${visTimes.map((v) => v.toFixed(5)).join(";")}" dur="${sec(total)}" calcMode="discrete" repeatCount="indefinite"/>
@@ -116,7 +124,7 @@ export function renderTypingCard(_data, options) {
 }
 
 function wrap(p, height, body, lines) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${p.width}" height="${height}" viewBox="0 0 ${p.width} ${height}" role="img" aria-label="${escapeXml(lines.join(". "))}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${p.width}" height="${height}" viewBox="0 0 ${p.width} ${height}" role="img" aria-label="${escapeXml(lines.join(". "))}">
   <title>${escapeXml(lines.join(". "))}</title>
   <style>
     .t { font: 600 ${p.size}px ${MONO}; fill: #${p.color}; white-space: pre; }
