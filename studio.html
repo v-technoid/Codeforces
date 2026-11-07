@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Profile README Maker with ASCII Art | Coder Stats Card</title>
+    <meta
+      name="description"
+      content="Make an animated GitHub profile README: ASCII art portrait from your photo, terminal intro, snake game, 3D contribution skyline and live coding stats. Free."
+    />
+    <link rel="canonical" href="https://coderstatscard.vercel.app/studio" />
+    <link rel="alternate" hreflang="en" href="https://coderstatscard.vercel.app/studio" />
+    <link rel="alternate" hreflang="x-default" href="https://coderstatscard.vercel.app/studio" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5fc" />
+    <meta name="author" content="v-technoid" />
+
+    <!-- Link previews on social sites and chat apps -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coder Stats Card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Animated GitHub profile README maker with ASCII art" />
+    <meta
+      property="og:description"
+      content="Make an animated GitHub profile README: ASCII art portrait from your photo, terminal intro, snake game, 3D contribution skyline and live coding stats. Free."
+    />
+    <meta property="og:url" content="https://coderstatscard.vercel.app/studio" />
+    <meta property="og:image" content="https://coderstatscard.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Coder Stats Card: rating graph, heatmap and profile cards" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Animated GitHub profile README maker with ASCII art" />
+    <meta
+      name="twitter:description"
+      content="Make an animated GitHub profile README: ASCII art portrait from your photo, terminal intro, snake game, 3D contribution skyline and live coding stats. Free."
+    />
+    <meta name="twitter:image" content="https://coderstatscard.vercel.app/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Coder Stats Card Profile Studio",
+        "url": "https://coderstatscard.vercel.app/studio",
+        "description": "Make an animated GitHub profile README with an ASCII art portrait, terminal intro, snake game, 3D skyline and live coding stats from 13 platforms.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "isPartOf": { "@type": "WebSite", "name": "Coder Stats Card", "url": "https://coderstatscard.vercel.app/" }
+      }
+    </script>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+
+    <!-- Apply the saved light or dark choice before the page paints, so it never flashes. -->
+    <script>
+      (function () {
+        var choice;
+        try {
+          choice = localStorage.getItem("coder-stats-card-theme");
+        } catch (e) {}
+        var dark = choice === "dark" || (choice !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#0d0c1c" : "#f6f5fc");
+      })();
+    </script>
+
+    <!-- Vercel Web Analytics. Enable it on the project's Analytics page in Vercel.
+         If Vercel shows a different script path there, put it in ANALYTICS_SRC. -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      (function () {
+        var ANALYTICS_SRC = "/_vercel/insights/script.js";
+        var local = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
+        if (local) return; // the local server has no analytics endpoint
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = ANALYTICS_SRC;
+        document.head.appendChild(s);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/studio.css" />
+    <script type="module" src="/js/studio.js"></script>
+  </head>
+  <body class="studio-body">
+    <div class="page">
+      <header class="site-header" id="site-header">
+        <a href="/" class="brand" id="brand">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>Coder Stats Card</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="/#build">Cards</a>
+          <a href="/#generator">README generator</a>
+          <a href="/studio" aria-current="page">Studio</a>
+          <a href="/#compare">Compare</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-choice="system" aria-label="Theme">
+          <!-- Sun, moon and half circle (auto); CSS shows the one for the current choice. -->
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" />
+          </svg>
+          <svg class="theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" class="fill" />
+          </svg>
+        </button>
+        <a class="gh-button" href="https://github.com/v-technoid/Codeforces" target="_blank" rel="noopener noreferrer">
+          <span class="icon-gh" aria-hidden="true"></span>
+          <span class="gh-button-text"><span class="gh-button-long">Star on </span>GitHub</span>
+          <span class="gh-button-count" data-repo-stat="stars" hidden></span>
+        </a>
+      </header>
+
+      <main class="studio">
+        <section class="studio-intro">
+          <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>New</b> everything in one place</p>
+          <h1 class="studio-title">Animated GitHub profile README <span class="grad-text">maker</span></h1>
+          <p class="studio-lede">
+            The Profile Studio builds your whole GitHub profile README in one place: an ASCII art portrait made from your
+            photo, a terminal intro, a snake that eats your submission graph, a 3D skyline of your year, and live stats from
+            LeetCode, Codeforces, AtCoder, CodeChef and 9 more coding platforms. Turn sections on, put them in order, and
+            copy the finished README. Free, with no sign up.
+          </p>
+        </section>
+
+        <div class="studio-grid">
+          <div class="studio-controls">
+            <section class="panel st-panel" aria-labelledby="st-you">
+              <h2 class="st-heading" id="st-you">Your coding profile</h2>
+              <form class="st-load" id="st-load" novalidate>
+                <label class="sr-only" for="st-platform">Platform</label>
+                <select class="input select" id="st-platform"></select>
+                <label class="sr-only" for="st-handle">Handle</label>
+                <input class="input" id="st-handle" placeholder="Your handle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" />
+                <button class="button button-primary" type="submit" id="st-load-btn">Load</button>
+              </form>
+              <p class="error" id="st-error" role="alert"></p>
+              <p class="small st-status" id="st-status">Showing sample data until you load a handle.</p>
+              <label class="param" for="st-github">
+                <span class="param-label">GitHub username</span>
+                <input class="input" id="st-github" placeholder="Optional, for your GitHub link" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" />
+              </label>
+            </section>
+
+            <section class="panel st-panel" aria-labelledby="st-look">
+              <h2 class="st-heading" id="st-look">Look</h2>
+              <div class="st-row">
+                <label class="param" for="st-theme"><span class="param-label">Card theme</span><select class="input select" id="st-theme"></select></label>
+                <label class="param" for="st-dark"><span class="param-label">In GitHub dark mode</span><select class="input select" id="st-dark"></select></label>
+              </div>
+              <label class="check"><input type="checkbox" id="st-auto" checked /><span>Switch cards with GitHub light and dark mode</span></label>
+            </section>
+
+            <section class="panel st-panel" aria-labelledby="st-sec">
+              <div class="st-heading-row">
+                <h2 class="st-heading" id="st-sec">Sections</h2>
+                <span class="small">Turn on, open to edit, use the arrows to reorder</span>
+              </div>
+              <ol class="st-sections" id="st-sections"></ol>
+            </section>
+          </div>
+
+          <div class="studio-output" id="studio-output">
+            <div class="gen-bar">
+              <div class="embed-tabs" role="tablist" aria-label="View" id="st-tabs">
+                <button type="button" role="tab" class="embed-tab" data-tab="preview" aria-selected="true">Preview</button>
+                <button type="button" role="tab" class="embed-tab" data-tab="markdown" aria-selected="false">README.md</button>
+              </div>
+              <div class="segmented" id="st-scheme" aria-label="Preview in">
+                <button type="button" data-scheme="light">Light</button>
+                <button type="button" data-scheme="dark">Dark</button>
+              </div>
+              <div class="gen-actions">
+                <button class="copy-button" type="button" id="st-copy">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy README</span>
+                </button>
+                <button class="copy-button" type="button" id="st-download">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                  <span>Download</span>
+                </button>
+              </div>
+            </div>
+            <div class="st-files" id="st-files" hidden>
+              <p><b>Your portrait is a file.</b> Download it and put it next to README.md in your profile repo (the one named after your username).</p>
+              <div class="st-file-buttons">
+                <button class="copy-button" type="button" data-download="light">portrait-light.svg</button>
+                <button class="copy-button" type="button" data-download="dark">portrait-dark.svg</button>
+              </div>
+            </div>
+            <div class="gh-frame" id="st-preview">
+              <div class="gh-file">
+                <span class="icon-gh" aria-hidden="true"></span>
+                <span>README.md</span>
+              </div>
+              <div class="gh-body" id="st-preview-body"></div>
+            </div>
+            <div class="gen-code-wrap" id="st-code-wrap" hidden>
+              <pre class="embed-code gen-code"><code id="st-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <img src="/favicon.svg" alt="" width="24" height="24" />
+            <span>Coder Stats Card</span>
+          </a>
+          <p class="footer-text">Live coding stats and README extras for your GitHub profile, from 13 platforms.</p>
+        </div>
+        <nav class="footer-links" aria-label="Site">
+          <p class="footer-heading">Site</p>
+          <a href="/#build">Cards</a>
+          <a href="/#generator">README generator</a>
+          <a href="/studio">Profile Studio</a>
+          <a href="/#compare">Compare</a>
+        </nav>
+        <nav class="footer-links" aria-label="Project">
+          <p class="footer-heading">Project</p>
+          <a class="footer-gh" href="https://github.com/v-technoid/Codeforces" target="_blank" rel="noopener noreferrer">
+            <span class="icon-gh" aria-hidden="true"></span>Source on GitHub
+          </a>
+          <a href="https://github.com/v-technoid/Codeforces/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </nav>
+        <div class="footer-bottom">
+          <p>&copy; <span data-year>2026</span> Coder Stats Card</p>
+          <p>Not affiliated with GitHub or any of the coding platforms shown.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

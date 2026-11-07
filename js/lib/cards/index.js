@@ -10,6 +10,9 @@ import { UPCOMING_FIELDS, UPCOMING_PARAMS, renderUpcomingCard } from "./upcoming
 import { COMBINED_PARAMS, renderCombinedCard } from "./combined.js";
 import { STREAK_FIELDS, renderStreakCard } from "./streak.js";
 import { TROPHY_FIELDS, renderTrophiesCard } from "./trophies.js";
+import { SNAKE_FIELDS, renderSnakeCard } from "./snake.js";
+import { SKYLINE_FIELDS, renderSkylineCard } from "./skyline.js";
+import { TERMINAL_PARAMS, renderTerminalCard } from "./terminal.js";
 import { BANNER_PARAMS, renderBannerCard } from "./banner.js";
 import { SOCIAL_PARAMS, renderSocialCard } from "./social.js";
 import { readParams } from "./params.js";
@@ -92,6 +95,26 @@ export const CARDS = [
     themed: true,
   },
   {
+    type: "snake",
+    group: "codeforces",
+    label: "Snake",
+    description: "A snake eats your year of submissions, square by square",
+    render: renderSnakeCard,
+    needs: "submissions",
+    fields: SNAKE_FIELDS,
+    themed: true,
+  },
+  {
+    type: "skyline",
+    group: "codeforces",
+    label: "3D skyline",
+    description: "Your year as a 3D city, one column per day",
+    render: renderSkylineCard,
+    needs: "submissions",
+    fields: SKYLINE_FIELDS,
+    themed: true,
+  },
+  {
     type: "contests",
     group: "codeforces",
     label: "Contests",
@@ -121,6 +144,17 @@ export const CARDS = [
     fields: [],
     params: BANNER_PARAMS,
     themed: false,
+  },
+  {
+    type: "terminal",
+    group: "extra",
+    label: "Terminal intro",
+    description: "A terminal that types commands about you",
+    render: renderTerminalCard,
+    needs: "none",
+    fields: [],
+    params: TERMINAL_PARAMS,
+    themed: true,
   },
   {
     type: "typing",
@@ -181,7 +215,7 @@ export const CARDS = [
 ];
 
 // The Codeforces cards also work for other platforms through `platform=`.
-const ANY_PLATFORM = new Set(["stats", "rating", "solved", "heatmap", "streak", "trophies", "contests", "badge"]);
+const ANY_PLATFORM = new Set(["stats", "rating", "solved", "heatmap", "streak", "trophies", "snake", "skyline", "contests", "badge"]);
 
 for (const card of CARDS) {
   card.params ??= [];

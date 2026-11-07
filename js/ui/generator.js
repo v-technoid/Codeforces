@@ -310,7 +310,7 @@ function toPreview(blocks) {
     if (block.kind === "center") return `<div class="gh-center">${block.items.map((i) => previewImg(i)).join("")}</div>`;
     if (block.kind === "wide") return `<p class="gh-wide">${previewImg(block.item, "100%")}</p>`;
     if (block.kind === "links") return `<p class="gh-links">${block.items.map((i) => previewImg(i)).join("")}</p>`;
-    if (block.kind === "h2") return `<h2 class="gh-h2">${esc(block.text)}</h2>`;
+    if (block.kind === "h2") return `<div class="gh-h2">${esc(block.text)}</div>`;
     if (block.kind === "p") return `<p class="gh-p">${esc(block.text).replace(/\n/g, "<br />")}</p>`;
     if (block.kind === "row") {
       const width = block.items.length > 1 ? "49%" : null;

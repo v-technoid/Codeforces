@@ -6,6 +6,8 @@ import { renderHeatmapCard } from "./heatmap.js";
 import { renderRatingCard } from "./rating.js";
 import { renderStreakCard } from "./streak.js";
 import { renderTrophiesCard } from "./trophies.js";
+import { renderSnakeCard } from "./snake.js";
+import { renderSkylineCard } from "./skyline.js";
 import { emptyBody, escapeXml, fmt, frame, truncate, FONT } from "./shared.js";
 
 const present = (v) => v !== undefined && v !== null && v !== "" && !Number.isNaN(v);
@@ -274,6 +276,10 @@ export function renderPlatformCard(type, platformId, p, options) {
       return renderStreakCard(asRatings(p), { ...shared, eyebrow: `${NAME} STREAK` });
     case "trophies":
       return renderTrophiesCard(p, options);
+    case "snake":
+      return renderSnakeCard(asRatings(p), { ...shared, eyebrow: `${NAME} SNAKE` });
+    case "skyline":
+      return renderSkylineCard(asRatings(p), { ...shared, eyebrow: `${NAME} YEAR IN 3D` });
     case "solved":
       return renderSolved(platform, p, options);
     case "badge":

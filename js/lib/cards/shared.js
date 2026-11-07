@@ -43,7 +43,7 @@ export function frame({ options, width = CARD_WIDTH, height, accent, title, desc
       .fade, .draw, .grow, .ring { animation: none !important; opacity: 1; stroke-dashoffset: 0; transform: none; }
     }`
     : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" role="img" aria-labelledby="title desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">${escapeXml(title)}</title>
   <desc id="desc">${escapeXml(desc)}</desc>
   <style>

@@ -61,6 +61,8 @@ const server = createServer(async (req, res) => {
     // Static files. Block anything that tries to leave the project folder.
     let path = decodeURIComponent(url.pathname);
     if (path.endsWith("/")) path += "index.html";
+    // Same short page addresses as vercel.json's rewrites.
+    if (path === "/studio") path = "/studio.html";
     const file = normalize(join(ROOT, path));
     const top = path.split("/")[1];
     if (!file.startsWith(ROOT.endsWith(sep) ? ROOT : ROOT + sep) || PRIVATE.has(top)) {

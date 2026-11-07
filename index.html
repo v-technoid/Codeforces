@@ -3,12 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coder Stats Card: live coding stats for your GitHub README</title>
+    <title>LeetCode & Codeforces Stats for GitHub README | Coder Stats Card</title>
     <meta
       name="description"
-      content="Live cards for your GitHub profile README from Codeforces, LeetCode, AtCoder, CodeChef, GeeksforGeeks, HackerRank and 7 more platforms: ratings, rating graphs, problems solved and heatmaps, plus a typing intro, tech stack and upcoming contests. Or generate the whole README."
+      content="Free GitHub README stats cards for LeetCode, Codeforces, AtCoder, CodeChef and 9 more coding platforms: live ratings, graphs, streaks and a README generator."
     />
     <link rel="canonical" href="https://coderstatscard.vercel.app/" />
+    <!-- The site is in English for every country; x-default marks it as the page for everyone. -->
+    <link rel="alternate" hreflang="en" href="https://coderstatscard.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://coderstatscard.vercel.app/" />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f5fc" />
@@ -17,21 +20,22 @@
     <!-- Link previews on social sites and chat apps -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Coder Stats Card" />
-    <meta property="og:title" content="Coder Stats Card: live coding stats for your GitHub README" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="LeetCode, Codeforces and coding stats for your GitHub README" />
     <meta
       property="og:description"
-      content="Rating graphs, problems solved and heatmaps from 13 coding platforms, as cards that update on their own in your GitHub profile."
+      content="Live coding stats for your GitHub profile README: ratings, rating graphs, streaks and heatmaps from LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms."
     />
     <meta property="og:url" content="https://coderstatscard.vercel.app/" />
     <meta property="og:image" content="https://coderstatscard.vercel.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Coder Stats Card: rating graph, heatmap and profile cards" />
+    <meta property="og:image:alt" content="GitHub README stats cards: rating graph, heatmap and profile cards from LeetCode and Codeforces" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Coder Stats Card: live coding stats for your GitHub README" />
+    <meta name="twitter:title" content="LeetCode, Codeforces and coding stats for your GitHub README" />
     <meta
       name="twitter:description"
-      content="Rating graphs, problems solved and heatmaps from 13 coding platforms, as cards that update on their own in your GitHub profile."
+      content="Live coding stats for your GitHub profile README: ratings, rating graphs, streaks and heatmaps from LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms."
     />
     <meta name="twitter:image" content="https://coderstatscard.vercel.app/og.png" />
 
@@ -45,7 +49,11 @@
         "@type": "WebApplication",
         "name": "Coder Stats Card",
         "url": "https://coderstatscard.vercel.app/",
-        "description": "Live cards for your GitHub profile README from 13 coding platforms, plus a README generator.",
+        "description": "Free stats cards for your GitHub profile README from LeetCode, Codeforces, AtCoder, CodeChef and 9 more coding platforms, plus a GitHub profile README generator.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "keywords": "GitHub profile README, GitHub README stats, LeetCode stats card, Codeforces stats card, AtCoder, CodeChef, competitive programming, README generator",
+        "featureList": "Live rating cards, rating graphs, submission heatmaps, streaks, achievements, upcoming contests, GitHub profile README generator, animated ASCII portrait",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -104,8 +112,9 @@
         <nav class="nav" aria-label="Sections">
           <a href="#build">Cards</a>
           <a href="#generator">README generator</a>
+          <a href="/studio">Studio</a>
           <a href="#compare">Compare</a>
-          <a href="#options">Link options</a>
+          <a href="#options">URL options</a>
         </nav>
         <button type="button" class="theme-toggle" id="theme-toggle" data-choice="system" aria-label="Theme">
           <!-- Sun, moon and half circle (auto); CSS shows the one for the current choice. -->
@@ -133,11 +142,11 @@
         <section class="hero">
           <div class="hero-copy">
             <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>Live</b> stats from 13 coding platforms, free and open source</p>
-            <h1 class="hero-title">Your coding stats, <span class="grad-text">live</span> on your GitHub profile</h1>
+            <h1 class="hero-title"><span class="grad-text">Live</span> coding stats for your GitHub profile README</h1>
             <p class="hero-lede">
-              Cards that update on their own: ratings, rating graphs, problems solved, a year of submissions and
-              recent contests from 13 coding platforms. Add a typing intro, your tech stack and upcoming contests, or
-              let the generator write your whole README.
+              Free stats cards for LeetCode, Codeforces, AtCoder, CodeChef, GeeksforGeeks, HackerRank and 7 more coding
+              platforms. Your rating, rating graph, problems solved, streak and submission heatmap update on their own.
+              Or let the GitHub profile README generator write the whole page for you.
             </p>
             <form class="hero-form" id="hero-form" novalidate>
               <label for="platform" class="sr-only">Platform</label>
@@ -156,6 +165,11 @@
               <button class="button button-primary button-lg" type="submit" id="handle-submit">Make my cards</button>
             </form>
             <p id="handle-error" class="form-error" role="alert"></p>
+            <a class="studio-cta" href="/studio">
+              <span class="studio-cta-badge">New</span>
+              Profile Studio: ASCII portrait, terminal intro, snake and 3D skyline, all in one place
+              <span aria-hidden="true">→</span>
+            </a>
             <div class="platform-strip">
               <p class="platform-strip-label">Works with</p>
               <div class="platform-chips" id="platform-chips"></div>
@@ -169,7 +183,7 @@
 
         <!-- Rank ladder -->
         <section class="section" id="standing" aria-labelledby="standing-heading">
-          <h2 id="standing-heading" class="h2">Every rank has its color</h2>
+          <h2 id="standing-heading" class="h2">Codeforces rank colors</h2>
           <div id="standing-ladder"></div>
           <p class="summary" id="standing-summary" aria-live="polite">
             Your cards use the color of your Codeforces rank, so people can read your level at a glance.
@@ -179,7 +193,7 @@
         <!-- Builder -->
         <section class="section" id="build" aria-labelledby="builder-heading">
           <div class="section-head">
-            <h2 id="builder-heading" class="h2">Build your card</h2>
+            <h2 id="builder-heading" class="h2">Build your GitHub README stats card</h2>
             <p class="note" id="builder-note">Codeforces cards show sample data until you enter a handle.</p>
           </div>
 
@@ -245,8 +259,11 @@
         <!-- README generator -->
         <section class="section" id="generator" aria-labelledby="generator-heading">
           <div class="section-head">
-            <h2 id="generator-heading" class="h2">Write your whole README</h2>
-            <p class="note">Pick what goes on your profile. The preview shows it the way GitHub will.</p>
+            <h2 id="generator-heading" class="h2">GitHub profile README generator</h2>
+            <p class="note">
+              Pick what goes on your profile. The preview shows it the way GitHub will. Want an ASCII portrait of
+              yourself, a terminal intro, a snake or a 3D skyline? Open the <a href="/studio">Profile Studio</a>.
+            </p>
           </div>
 
           <div class="gen-grid">
@@ -326,7 +343,7 @@
 
         <!-- Compare -->
         <section class="section" id="compare" aria-labelledby="compare-heading">
-          <h2 id="compare-heading" class="h2">Compare two coders</h2>
+          <h2 id="compare-heading" class="h2">Compare two coding profiles</h2>
           <p class="note">Pick a platform and see where you and a friend stand, side by side. Each row shows who leads.</p>
           <form class="compare-form" id="compare-form" novalidate>
             <label class="sr-only" for="cmp-platform">Platform</label>
@@ -344,7 +361,7 @@
 
         <!-- Link options -->
         <section class="section" id="options" aria-labelledby="options-heading">
-          <h2 id="options-heading" class="h2">Link options</h2>
+          <h2 id="options-heading" class="h2">Card URL options</h2>
           <p class="note">
             Every card is a plain image link, so you can also write it by hand. Start from
             <code>/api/card?platform=leetcode&amp;username=YOUR_HANDLE</code> and add any of these. Older
@@ -479,6 +496,65 @@
           </p>
         </section>
 
+        <!-- Questions people search for -->
+        <section class="section" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="h2">Questions</h2>
+          <div class="faq">
+            <details class="faq-item">
+              <summary>How do I add LeetCode stats to my GitHub profile README?</summary>
+              <p>
+                Pick LeetCode above, type your LeetCode username, choose a card and copy the snippet. Paste it into the
+                README.md of your profile repository (the repository with the same name as your GitHub username). Your
+                LeetCode rating, problems solved, contest history and submission heatmap then update on their own.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I show my Codeforces rating on GitHub?</summary>
+              <p>
+                Type your Codeforces handle above and copy the profile or rating graph card. It shows your current and
+                maximum rating in your rank color, and the rating graph draws every rated contest.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Which coding platforms are supported?</summary>
+              <p>
+                Codeforces, LeetCode, AtCoder, CodeChef, GeeksforGeeks, HackerRank, TopCoder, Codewars, DMOJ, SPOJ,
+                Kattis, UVa Online Judge and CSES. You can show one platform per card, or all of them together in one card.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Is it free? Do I need to sign up?</summary>
+              <p>
+                It is free and open source, and there is no account or sign up. Every card is a normal image link, so it
+                works in any GitHub README.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How often do the cards update?</summary>
+              <p>
+                Coding stats refresh about every 30 minutes, and upcoming contests about every 10 minutes. You can change
+                this with the <code>cache</code> option.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do the cards work in GitHub dark mode and on phones?</summary>
+              <p>
+                Yes. Tick "Match GitHub light and dark mode" and visitors see the card that matches their theme. The cards
+                are SVG images, so they stay sharp on every screen, and the animations play in Chrome, Safari, Firefox and
+                the GitHub mobile app.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I make an ASCII art portrait for my GitHub profile?</summary>
+              <p>
+                Open the <a href="/studio">Profile Studio</a>, choose "My photo" and upload a picture. It is turned into text
+                characters inside your browser and is never uploaded. Download the SVG files and add them next to your
+                README.md.
+              </p>
+            </details>
+          </div>
+        </section>
+
         <!-- Star call to action -->
         <section class="star-band" aria-labelledby="star-heading">
           <!-- Decoration: coding icons drifting up behind the text, and a few twinkles. -->
@@ -537,8 +613,9 @@
           <p class="footer-heading">Site</p>
           <a href="#build">Cards</a>
           <a href="#generator">README generator</a>
+          <a href="/studio">Profile Studio</a>
           <a href="#compare">Compare</a>
-          <a href="#options">Link options</a>
+          <a href="#options">URL options</a>
         </nav>
         <nav class="footer-links" aria-label="Project">
           <p class="footer-heading">Project</p>

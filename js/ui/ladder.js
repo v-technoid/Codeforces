@@ -122,7 +122,7 @@ export function renderStanding() {
 
   // Platforms without ratings skip the ladder and just describe the profile.
   $("standing-ladder").hidden = !scale;
-  $("standing-heading").textContent = s ? "Where you stand" : scale ? `Every ${platform.name} rank has its color` : `${platform.name} profile`;
+  $("standing-heading").textContent = s ? "Where you stand" : scale ? `${platform.name} rank colors` : `${platform.name} profile`;
   if (scale) {
     $("standing-ladder").innerHTML = ladderHtml(s ? [{ handle: s.handle, rating: s.rating, maxRating: s.maxRating }] : [], false, scale);
   }

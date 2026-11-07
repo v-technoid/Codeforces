@@ -195,5 +195,5 @@ export function renderCompare() {
   const platform = getPlatform($("cmp-platform").value);
   const mine = platform.id === state.platform ? (isCodeforces() ? state.stats?.user.handle : state.pstats?.handle) : "";
   $("cmp-a").placeholder = mine || "First handle";
-  $("compare-heading").textContent = `Compare two ${platform.name} coders`;
+  $("compare-heading").textContent = `Compare two ${platform.name} profiles`;
 }

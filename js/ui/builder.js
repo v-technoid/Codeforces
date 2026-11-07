@@ -54,6 +54,9 @@ const NOTES = {
   badge: "The badge uses the same colors everywhere, so it reads well on both GitHub themes.",
   typing: "The typing intro has a see through background, so it fits both GitHub themes. Pick a text color that reads on light and dark.",
   banner: "Banners look best stretched to the full README width: add width=\"100%\" to the img tag. The README generator does this for you.",
+  snake: "This card is wide (880px). It looks best on its own row, or with width=\"100%\" on the img tag.",
+  skyline: "This card is wide (880px). It looks best on its own row, or with width=\"100%\" on the img tag.",
+  terminal: "Write each line as command|answer. Answers can be anything: your rating, skills, goals or a joke.",
   streak: "A streak counts days with at least one submission. It stays alive until the end of the day after your last one.",
   combined: "Fill in the platforms you use and leave the rest empty. Live previews need the site's server (node server.js).",
 };
@@ -303,7 +306,7 @@ export function renderBuilder() {
       ? Object.entries(params).some(([key, value]) => key !== "title" && value)
       : real || !card.needsHandle;
 
-  $("builder-heading").textContent = real ? `Cards for ${handle}` : "Build your card";
+  $("builder-heading").textContent = real ? `GitHub README cards for ${handle}` : "Build your GitHub README stats card";
   $("builder-note").textContent = real
     ? "Pick a card, make it yours, then copy the snippet."
     : `${platform.name} cards show sample data until you enter a handle.`;

@@ -1,6 +1,8 @@
 # Coder Stats Card
 
-Live cards for your GitHub profile README from 13 coding platforms: ratings, rating graphs, problems solved, a year of submissions and recent contests. Plus README extras like an animated typing intro, your tech stack, upcoming Codeforces contests and one card with all your platforms together. The cards update on their own, and the site can write your whole profile README for you.
+Free, live stats cards for your **GitHub profile README** from **LeetCode, Codeforces, AtCoder, CodeChef, GeeksforGeeks, HackerRank** and 7 more coding platforms: ratings, rating graphs, problems solved, streaks, achievements and submission heatmaps. Plus README extras like a header banner, an animated typing intro, a terminal intro, a snake, a 3D skyline, your tech stack and upcoming contests. The cards update on their own, the **GitHub profile README generator** can write your whole page, and the **Profile Studio** adds an animated ASCII art portrait made from your photo.
+
+**Site:** https://coderstatscard.vercel.app · **Profile Studio:** https://coderstatscard.vercel.app/studio
 
 ![Codeforces card](https://coderstatscard.vercel.app/api/card?username=tourist&theme=dark)
 
@@ -8,10 +10,10 @@ Live cards for your GitHub profile README from 13 coding platforms: ratings, rat
 
 | Platform | `platform=` | Cards | How it reads your data |
 | -------- | ----------- | ----- | ---------------------- |
-| Codeforces | `codeforces` (default) | profile, rating, solved, heatmap, streak, achievements, contests, badge | Official API |
-| LeetCode | `leetcode` | profile, rating, solved, heatmap, streak, achievements, contests, badge | LeetCode's public GraphQL endpoint |
-| AtCoder | `atcoder` | profile, rating, heatmap, streak, achievements, contests, badge | AtCoder's rating history JSON, plus AtCoder Problems for solved counts and daily submissions |
-| CodeChef | `codechef` | profile, rating, heatmap, streak, achievements, contests, badge | Public profile page |
+| Codeforces | `codeforces` (default) | profile, rating, solved, heatmap, streak, snake, 3D skyline, achievements, contests, badge | Official API |
+| LeetCode | `leetcode` | profile, rating, solved, heatmap, streak, snake, 3D skyline, achievements, contests, badge | LeetCode's public GraphQL endpoint |
+| AtCoder | `atcoder` | profile, rating, heatmap, streak, snake, 3D skyline, achievements, contests, badge | AtCoder's rating history JSON, plus AtCoder Problems for solved counts and daily submissions |
+| CodeChef | `codechef` | profile, rating, heatmap, streak, snake, 3D skyline, achievements, contests, badge | Public profile page |
 | GeeksforGeeks | `gfg` | profile, solved, achievements, badge | Public profile page and practice API |
 | HackerRank | `hackerrank` | profile, solved, achievements, badge | HackerRank's website JSON |
 | TopCoder | `topcoder` | profile, achievements, badge | Official members API |
@@ -19,7 +21,7 @@ Live cards for your GitHub profile README from 13 coding platforms: ratings, rat
 | DMOJ | `dmoj` | profile, rating, achievements, badge | Official API |
 | SPOJ | `spoj` | profile, achievements, badge | Public profile page |
 | Kattis | `kattis` | profile, achievements, badge | Public profile page |
-| UVa Online Judge | `uva` | profile, heatmap, streak, achievements, badge | uHunt API |
+| UVa Online Judge | `uva` | profile, heatmap, streak, snake, 3D skyline, achievements, badge | uHunt API |
 | CSES | `cses` | profile, achievements, badge | Public problem set page (use your user number) |
 
 Platforms marked "public profile page" have no API, so their reader can break when the site redesigns its pages. If one stops working, run the check script below and open an issue with its output.
@@ -38,6 +40,15 @@ You can also write a link yourself:
 [![My LeetCode stats](https://coderstatscard.vercel.app/api/card?platform=leetcode&username=YOUR_HANDLE)](https://leetcode.com/u/YOUR_HANDLE/)
 ```
 
+### Profile Studio
+
+Open **/studio** on the site to build an animated profile README in one place:
+
+* **ASCII portrait**: your photo redrawn in text characters, in a terminal style window with your coding facts beside it (the "neofetch" profile trend). The photo is converted in your browser and never uploaded. Download `portrait-light.svg` and `portrait-dark.svg` and put them next to `README.md` in your profile repo. No photo? Pick a built in picture or paste your own text art.
+* **Terminal intro**, **header banner**, **typing intro** and **link badges**.
+* **Coding stats cards**, the **submission snake** and the **3D skyline**, all live.
+* Turn sections on, reorder them with the arrows, preview in GitHub light or dark mode, then copy or download the README.
+
 ### Cards
 
 Pick one with `type`:
@@ -49,6 +60,8 @@ Pick one with `type`:
 | `solved`   | Problems solved, broken down by difficulty, badge or language.                 |
 | `heatmap`  | Submissions per day over the last year.                                        |
 | `trophies` | Achievements: trophies from bronze to diamond for peak rating, problems solved, contests, best rank, longest streak and active days, with progress to the next level. Every platform. |
+| `snake`    | A snake winds through your year of submissions and eats each active day. Wide (880px). Codeforces, LeetCode, AtCoder, CodeChef and UVa. |
+| `skyline`  | Your year of submissions as a 3D city, one column per day, rising in a wave. Wide (880px). Same platforms as the snake. |
 | `streak`   | Current and longest run of days with a submission, with a flame that flickers. Codeforces, LeetCode and UVa. |
 | `contests` | Your last five rated contests with rank and rating change.                     |
 | `badge`    | A small one line badge showing your rank and rating.                           |
@@ -57,6 +70,7 @@ README extras, which don't need `platform` or `username`:
 
 | `type`     | What it shows                                                                  | Its own options |
 | ---------- | ------------------------------------------------------------------------------ | --------------- |
+| `terminal` | A terminal window that types commands about you and prints an answer under each. | `user` (name in the prompt), `cmds` (each `command\|answer`, separated by `;`), `width`, `speed` |
 | `banner`   | A wide gradient header with your name and moving waves. Use `width="100%"`.    | `title`, `subtitle`, `shape` (`wave`, `slice`, `rounded`), `from`, `to`, `text_color`, `height`, `footer=true` for the bottom |
 | `social`   | One link badge for a "Connect with me" row.                                    | `site` (`github`, `linkedin`, `x`, `email`, `website`, `youtube`, `instagram`, `discord`), `label` |
 | `combined` | Your profile on every platform you use, as tiles in one card.                  | One handle per platform by its name, like `codeforces=you&leetcode=you`, plus `title` |
@@ -113,6 +127,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no packages to inst
 index.html              The page
 css/style.css           All styles
 js/app.js               Starts the page, the platform picker and loading a handle
+studio.html, js/studio.js, css/studio.css
+                        The Profile Studio page
+js/lib/ascii.js         Photo to ASCII art, and the neofetch style portrait SVG
 js/ui/                  One file per page section: hero, ladder, builder,
                         README generator, compare, GitHub stars, background,
                         theme switch, header (hide on scroll, star shine,

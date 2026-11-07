@@ -1,7 +1,8 @@
 {
   "name": "Coder Stats Card",
   "short_name": "Coder Stats",
-  "description": "Live coding stats cards for your GitHub profile README.",
+  "description": "Free LeetCode, Codeforces and coding stats cards for your GitHub profile README, plus a README generator.",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
