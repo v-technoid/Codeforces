@@ -20,7 +20,7 @@ export default async function handler(req, res) {
 
   try {
     const stats = await getCardStats(username, { submissions: full });
-    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=1800, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=1800, stale-while-revalidate=1800, stale-if-error=86400");
     return json(200, { stats });
   } catch (err) {
     if (err instanceof CodeforcesError) {

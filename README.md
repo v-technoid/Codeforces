@@ -113,7 +113,7 @@ GitHub READMEs accept a `<picture>` tag, so visitors see the card that matches t
 
 The builder on the site writes this for you when you tick "Match GitHub light and dark mode".
 
-Links made with earlier versions of this project, including every `/api/codeforces` link, keep working. Platform cards are cached for 30 minutes, upcoming contests for 10, and typing and stack cards for a day.
+Links made with earlier versions of this project, including every `/api/codeforces` link, keep working. Platform cards refresh every 30 minutes (up to 48 times a day), upcoming contests every 10, and typing and stack cards once a day. A card is never more than about an hour old, and if a coding site is down the last good card keeps showing.
 
 ## How it's built
 

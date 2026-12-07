@@ -72,20 +72,8 @@
       })();
     </script>
 
-    <!-- Vercel Web Analytics. Enable it on the project's Analytics page in Vercel.
-         If Vercel shows a different script path there, put it in ANALYTICS_SRC. -->
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      (function () {
-        var ANALYTICS_SRC = "/_vercel/insights/script.js";
-        var local = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
-        if (local) return; // the local server has no analytics endpoint
-        var s = document.createElement("script");
-        s.defer = true;
-        s.src = ANALYTICS_SRC;
-        document.head.appendChild(s);
-      })();
-    </script>
+    <!-- Vercel Web Analytics and Microsoft Clarity (settings inside the file). -->
+    <script defer src="/js/analytics.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -208,7 +196,7 @@
                 <button class="copy-button" type="button" data-download="dark">portrait-dark.svg</button>
               </div>
             </div>
-            <div class="gh-frame" id="st-preview">
+            <div class="gh-frame" id="st-preview" data-clarity-mask="true">
               <div class="gh-file">
                 <span class="icon-gh" aria-hidden="true"></span>
                 <span>README.md</span>
@@ -243,6 +231,57 @@
             <span class="icon-gh" aria-hidden="true"></span>Source on GitHub
           </a>
           <a href="https://github.com/v-technoid/Codeforces/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </nav>
+        <nav class="footer-links footer-more" aria-label="More free tools">
+          <p class="footer-heading">More free tools</p>
+          <div class="tool" style="--tool: #14b8a6">
+            <a class="tool-link" href="https://chalkline.in" target="_blank" rel="noopener" aria-describedby="tool-chalkline">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span>Chalkline
+            </a>
+            <span class="tool-line">Free flowchart maker and online whiteboard</span>
+            <div class="tool-card" id="tool-chalkline" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span><span><strong>Chalkline</strong><span class="tool-url">chalkline.in</span></span></p>
+              <p class="tool-tag">Free flowchart maker and online whiteboard.</p>
+              <p class="tool-desc">Draw flowcharts, ER, UML and mind maps right in your browser. Turn code into a flowchart, SQL into an ER diagram, and draw together live. A free draw.io and Excalidraw alternative.</p>
+              <ul class="tool-chips"><li>No sign up</li><li>Works offline</li><li>Live collaboration</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #e0a400">
+            <a class="tool-link" href="https://corpusnetworth.in" target="_blank" rel="noopener" aria-describedby="tool-corpus">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span>CO₹PU$
+            </a>
+            <span class="tool-line">Private net worth tracker and tax calculator</span>
+            <div class="tool-card" id="tool-corpus" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span><span><strong>CO₹PU$</strong><span class="tool-url">corpusnetworth.in</span></span></p>
+              <p class="tool-tag">Private net worth tracker and tax calculator.</p>
+              <p class="tool-desc">Every rupee you own, added up in your browser. Track funds, stocks, gold, property and loans, read payslips and Form 16, and check taxes for India, the USA, the UK and five more countries.</p>
+              <ul class="tool-chips"><li>Nothing uploaded</li><li>8 countries</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #3b82f6">
+            <a class="tool-link" href="https://devpockettools.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-devpocket">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>DevPocket
+            </a>
+            <span class="tool-line">100 everyday developer tools in one tab</span>
+            <div class="tool-card" id="tool-devpocket" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong>DevPocket</strong><span class="tool-url">devpockettools.vercel.app</span></span></p>
+              <p class="tool-tag">100 everyday developer tools in one tab.</p>
+              <p class="tool-desc">JSON formatter, JWT decoder, regex tester, cron explainer and much more. Paste anything and it opens the right tool, with plain words explaining the result.</p>
+              <ul class="tool-chips"><li>100 tools</li><li>No tracking</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #ef4444">
+            <a class="tool-link" href="https://recnook.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-recnook">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span>Recnook
+            </a>
+            <span class="tool-line">Free screen recorder with no watermark</span>
+            <div class="tool-card" id="tool-recnook" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span><span><strong>Recnook</strong><span class="tool-url">recnook.vercel.app</span></span></p>
+              <p class="tool-tag">Free screen recorder with no watermark.</p>
+              <p class="tool-desc">Record your screen, webcam and audio, then trim, blur faces, add captions and export to MP4, WebM or GIF. Files never leave your device.</p>
+              <ul class="tool-chips"><li>No watermark</li><li>No sign up</li><li>Works offline</li></ul>
+            </div>
+          </div>
         </nav>
         <div class="footer-bottom">
           <p>&copy; <span data-year>2026</span> Coder Stats Card</p>

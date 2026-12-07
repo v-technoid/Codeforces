@@ -22,6 +22,13 @@ export function startBackground(canvas) {
   let colors = [];
   let base = "";
   let lit = []; // { c, r, color, born }
+  // The faint grid never changes between frames, so it is drawn once into its
+  // own canvas, and each square's strength is worked out once per resize. Each
+  // frame then only copies that layer and draws the few lit squares.
+  const layer = document.createElement("canvas");
+  const lctx = layer.getContext("2d");
+  let weights = new Float32Array(0);
+  let stackBox = null; // where the card stack sits, for phones
   let running = false;
   let visible = true;
   let last = 0;
@@ -45,7 +52,36 @@ export function startBackground(canvas) {
     cols = Math.ceil(w / STEP) + 1;
     rows = Math.ceil(h / STEP) + 1;
     lit = lit.filter((s) => s.c < cols && s.r < rows);
+    // Read the layout once here, never inside the drawing loops.
+    const stack = w < 900 ? document.getElementById("hero-stack")?.getBoundingClientRect() : null;
+    stackBox = stack ? { top: stack.top + window.scrollY, bottom: stack.bottom + window.scrollY } : null;
+    weights = new Float32Array(cols * rows);
+    const ox = (w % STEP) / 2;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) weights[r * cols + c] = weight(ox + c * STEP, r * STEP);
+    layer.width = canvas.width;
+    layer.height = canvas.height;
+    paintLayer(dpr);
     draw(performance.now());
+  }
+
+  function paintLayer(dpr = Math.min(window.devicePixelRatio || 1, 2)) {
+    if (!lctx) return;
+    lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lctx.clearRect(0, 0, w, h);
+    const sq = (x, y) => (lctx.roundRect ? lctx.roundRect(x, y, CELL, CELL, 3) : lctx.rect(x, y, CELL, CELL));
+    const ox = (w % STEP) / 2;
+    lctx.fillStyle = base;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const k = weights[r * cols + c];
+        if (k <= 0.02) continue;
+        lctx.globalAlpha = k;
+        lctx.beginPath();
+        sq(ox + c * STEP, r * STEP);
+        lctx.fill();
+      }
+    }
+    lctx.globalAlpha = 1;
   }
 
   // How strongly a square shows. On wide screens: strongest on the right,
@@ -54,9 +90,8 @@ export function startBackground(canvas) {
   function weight(x, y) {
     const clamp = (v) => Math.min(1, Math.max(0, v));
     if (w < 900) {
-      const stack = document.getElementById("hero-stack")?.getBoundingClientRect();
-      const top = stack ? stack.top + window.scrollY - 40 : h * 0.6;
-      const bottom = stack ? stack.bottom + window.scrollY + 20 : h - 90;
+      const top = stackBox ? stackBox.top - 40 : h * 0.6;
+      const bottom = stackBox ? stackBox.bottom + 20 : h - 90;
       return clamp((y - top) / 120) * clamp(1 - (y - bottom) / 70) * 0.8;
     }
     const fx = clamp((x / w - 0.47) / 0.3);
@@ -65,21 +100,12 @@ export function startBackground(canvas) {
   }
 
   function draw(now) {
-    ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (layer.width) ctx.drawImage(layer, 0, 0);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const ox = (w % STEP) / 2;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = ox + c * STEP;
-        const y = r * STEP;
-        const k = weight(x, y);
-        if (k <= 0.02) continue;
-        ctx.globalAlpha = k;
-        ctx.fillStyle = base;
-        ctx.beginPath();
-        square(x, y);
-        ctx.fill();
-      }
-    }
     for (const s of lit) {
       const age = (now - s.born) / LIFE;
       if (age >= 1) continue;
@@ -87,7 +113,7 @@ export function startBackground(canvas) {
       const y = s.r * STEP;
       // Quick fade in, slow fade out.
       const glow = age < 0.12 ? age / 0.12 : 1 - (age - 0.12) / 0.88;
-      ctx.globalAlpha = glow * weight(x, y) * 0.75;
+      ctx.globalAlpha = glow * (weights[s.r * cols + s.c] ?? 0) * 0.75;
       ctx.fillStyle = s.color;
       ctx.beginPath();
       square(x, y);
@@ -100,8 +126,7 @@ export function startBackground(canvas) {
     for (let tries = 0; tries < 6; tries++) {
       const c = Math.floor(Math.random() * cols);
       const r = Math.floor(Math.random() * rows);
-      const ox = (w % STEP) / 2;
-      if (weight(ox + c * STEP, r * STEP) < 0.25) continue;
+      if ((weights[r * cols + c] ?? 0) < 0.25) continue;
       lit.push({ c, r, color: colors[Math.floor(Math.random() * colors.length)], born: now });
       return;
     }
@@ -153,6 +178,7 @@ export function startBackground(canvas) {
   // The page's light and dark switch changes the square colors.
   window.addEventListener("themechange", () => {
     readColors();
+    paintLayer();
     draw(performance.now());
   });
   update();

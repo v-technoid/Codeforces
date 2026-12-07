@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
   const many = Object.fromEntries(PLATFORMS.map((p) => [p.id, (first(query[p.id]) ?? "").trim()]).filter(([, h]) => h));
   if (Object.keys(many).length) {
-    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=1800, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=1800, stale-while-revalidate=1800, stale-if-error=86400");
     return json(200, { results: await fetchMany(many) });
   }
 
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
 
   try {
     const stats = await platform.fetch(username, { submissions: first(query.full) === "1" });
-    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=1800, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=1800, stale-while-revalidate=1800, stale-if-error=86400");
     return json(200, { stats });
   } catch (err) {
     if (err instanceof PlatformError) {

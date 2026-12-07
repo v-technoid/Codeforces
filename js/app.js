@@ -90,12 +90,22 @@ async function load(name) {
   }
 }
 
-function renderAll() {
+// Hands the main thread back to the browser so it can paint between steps.
+const yieldToMain = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+let renderRun = 0;
+
+// The hero updates right away. The sections further down follow one at a time,
+// with a pause for the browser between each, so a click shows its result at
+// once instead of waiting for the whole page (this keeps INP low on phones).
+// A newer call cancels the rest of an older one.
+async function renderAll() {
+  const run = ++renderRun;
   renderHero();
-  renderStanding();
-  renderBuilder();
-  renderGenerator();
-  renderCompare();
+  for (const step of [renderStanding, renderBuilder, renderGenerator, renderCompare]) {
+    await yieldToMain();
+    if (run !== renderRun) return;
+    step();
+  }
 }
 
 /* ---------- Housekeeping ---------- */
@@ -174,7 +184,7 @@ $("hero-form").addEventListener("submit", (e) => {
 setupTheme();
 setupChrome();
 // The rank ladder picks its colors for the current theme, so redraw on a switch.
-window.addEventListener("themechange", () => renderStanding());
+window.addEventListener("themechange", () => yieldToMain().then(renderStanding));
 setupBuilder();
 setupGenerator();
 setupCompare();

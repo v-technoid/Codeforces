@@ -15,12 +15,17 @@ import { fetchMany, getPlatform, PlatformError, PLATFORMS, supportedCards } from
 const first = (v) => (Array.isArray(v) ? v[0] : v);
 
 // How long GitHub's image proxy and Vercel's edge may keep each kind of card.
-const LIVE = "public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400";
+// A card is fresh for 30 minutes. For 30 more minutes the edge may still hand
+// out the old copy while it fetches a new one in the background, so nobody sees
+// numbers older than about an hour. If a coding site is down (we answer 503),
+// the edge keeps showing the last good card for up to a day instead of an error.
+const live = (s) => `public, max-age=${s}, s-maxage=${s}, stale-while-revalidate=${Math.min(s, 1800)}, stale-if-error=86400`;
+const LIVE = live(1800);
 const CACHE = {
   handle: LIVE,
   submissions: LIVE,
   multi: LIVE,
-  upcoming: "public, max-age=600, s-maxage=600, stale-while-revalidate=3600",
+  upcoming: "public, max-age=600, s-maxage=600, stale-while-revalidate=600, stale-if-error=86400",
   none: "public, max-age=86400, s-maxage=86400",
 };
 
@@ -34,14 +39,11 @@ export default async function handler(req, res) {
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
   res.setHeader("X-Content-Type-Options", "nosniff");
 
-  const send = (body, cacheControl) => {
+  const send = (body, cacheControl, status = 200) => {
     // `cache=` lets people choose how fresh live cards are (10 minutes to a day).
-    if (opts.cacheSeconds && cacheControl.startsWith("public, max-age=1800")) {
-      const s = opts.cacheSeconds;
-      cacheControl = `public, max-age=${s}, s-maxage=${s}, stale-while-revalidate=86400`;
-    }
+    if (opts.cacheSeconds && cacheControl === LIVE) cacheControl = live(opts.cacheSeconds);
     res.setHeader("Cache-Control", cacheControl);
-    res.statusCode = 200;
+    res.statusCode = status;
     res.end(body);
   };
   const fail = (message, seconds) =>
@@ -86,9 +88,14 @@ export default async function handler(req, res) {
     return send(card.render(data, renderOptions), CACHE[card.needs]);
   } catch (err) {
     if (err instanceof CodeforcesError || err instanceof PlatformError) {
-      return fail(err.message, err.kind === "unavailable" || err.kind === "changed" ? 60 : 600);
+      // The site is down or changed: answer 503 so the edge serves the last good
+      // card (stale-if-error). Browsers still draw the error card from the body.
+      if (err.kind === "unavailable" || err.kind === "changed") {
+        return send(renderErrorCard(err.message, opts.theme), "public, max-age=60", 503);
+      }
+      return fail(err.message, 600);
     }
     console.error("card error", err);
-    return fail("Something went wrong on our side", 60);
+    return send(renderErrorCard("Something went wrong on our side", opts.theme), "public, max-age=60", 503);
   }
 }

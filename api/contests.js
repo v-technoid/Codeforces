@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   const sites = raw ? raw.split(",").map((s) => s.trim().toLowerCase()).filter((s) => DEFAULT_SITES.includes(s)) : DEFAULT_SITES;
   try {
     const contests = await getAllUpcoming(sites.length ? sites : DEFAULT_SITES);
-    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=3600");
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=600, stale-if-error=86400");
     return json(200, { contests });
   } catch (err) {
     console.error("contests error", err?.message ?? err);
