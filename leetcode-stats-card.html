@@ -104,7 +104,7 @@
               <img class="pp-live" id="pp-live" alt="" hidden />
             </div>
             <div class="pp-code">
-              <div class="pp-code-top"><span>Paste this in your profile README.md</span><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
+              <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
               <pre><code id="pp-snippet"></code></pre>
             </div>
           </div>
@@ -211,12 +211,24 @@
         </section>
 
         <section class="pp-section">
+          <h2 class="h2">Use it on your website, portfolio or Notion</h2>
+          <p class="pp-more">Every card is a normal image link, so it works anywhere an image does, not only on GitHub. It stays live there too.</p>
+          <div class="pp-anywhere">
+            <div><b>Portfolio or website</b><span>Pick "Website" above and paste the HTML. It follows the visitor's light or dark mode, and works in plain HTML, React, Next.js, Astro, WordPress and Webflow.</span></div>
+            <div><b>Notion, blogs and docs</b><span>Pick "Image link" and paste it as an image or embed. Notion, Hashnode, Obsidian and most Markdown sites show it.</span></div>
+            <div><b>Your own design</b><span>Want the numbers, not the card? <code>/api/profile?platform=leetcode&amp;username=you</code> returns them as JSON, and any website can read it.</span></div>
+          </div>
+          <p class="pp-source">LinkedIn, X and Medium don't show SVG images, so link to your GitHub profile from there instead.</p>
+        </section>
+
+        <section class="pp-section">
           <h2 class="h2">Questions about the LeetCode card</h2>
           <div class="faq">
             <details class="faq-item" open><summary>How often is the data updated?</summary><p>Every 30 minutes, so up to 48 times a day. After a contest or a good day of practice, your LeetCode card catches up within about half an hour, and nobody ever sees numbers older than about an hour. If LeetCode is down for a while, the card keeps showing your last good numbers.</p></details>
             <details class="faq-item"><summary>Does it work with LeetCode China (leetcode.cn)?</summary><p>Not yet. The cards read leetcode.com profiles. Use the username from your leetcode.com profile address.</p></details>
             <details class="faq-item"><summary>My heatmap is empty but I solve every day. Why?</summary><p>LeetCode only shares the calendar of public profiles. Check that your profile is public in your LeetCode settings, then wait for the next refresh.</p></details>
             <details class="faq-item"><summary>Can I show how many problems I solved this year?</summary><p>Yes. Pick the &quot;Year in code&quot; card. It sums up your LeetCode year: submissions, active days, longest streak, busiest month and rating change, with a bar for every month. Add &amp;year=2025 to the link for last year.</p></details>
+            <details class="faq-item"><summary>Can I use it on my website or portfolio?</summary><p>Yes. The card is a normal image link, so it works on any website, portfolio, Notion page or blog, not only GitHub. Pick &quot;Website&quot; above the code for HTML that follows light and dark mode. For your own design, /api/profile?platform=leetcode&amp;username=you gives the numbers as JSON.</p></details>
             <details class="faq-item"><summary>Is there a small badge too?</summary><p>Yes. The Badge card is a one line LeetCode badge in your rating color, the same size as the other badges at the top of a README.</p></details>
             <details class="faq-item"><summary>Is it free? Do I need an account?</summary><p>It's free and open source, with no sign up. You only need your public profile name. Nothing is stored about you.</p></details>
             <details class="faq-item"><summary>Does it follow GitHub dark mode?</summary><p>Yes. Leave the theme on &quot;Auto&quot; and the code uses a light card for light mode and a dark card for dark mode, so it always fits.</p></details>

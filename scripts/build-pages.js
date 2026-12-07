@@ -90,6 +90,7 @@ function page(platform, sizes) {
     ["How often is the data updated?", `Every 30 minutes, so up to 48 times a day. After a contest or a good day of practice, your ${platform.name} card catches up within about half an hour, and nobody ever sees numbers older than about an hour. If ${platform.name} is down for a while, the card keeps showing your last good numbers.`],
     ...c.faq,
     ...(cards.includes("year") ? [["Can I show how many problems I solved this year?", `Yes. Pick the "Year in code" card. It sums up your ${platform.name} year: ${platform.id === "codeforces" ? "problems solved" : "submissions"}, active days, longest streak, busiest month${platform.tiers ? " and rating change" : ""}, with a bar for every month. Add &year=2025 to the link for last year.`]] : []),
+    ["Can I use it on my website or portfolio?", `Yes. The card is a normal image link, so it works on any website, portfolio, Notion page or blog, not only GitHub. Pick "Website" above the code for HTML that follows light and dark mode. For your own design, /api/profile?platform=${platform.id}&username=you gives the numbers as JSON.`],
     ["Is there a small badge too?", `Yes. The Badge card is a one line ${platform.name} badge${platform.tiers ? " in your rating color" : ""}, the same size as the other badges at the top of a README.`],
     ["Is it free? Do I need an account?", "It's free and open source, with no sign up. You only need your public profile name. Nothing is stored about you."],
     ["Does it follow GitHub dark mode?", "Yes. Leave the theme on \"Auto\" and the code uses a light card for light mode and a dark card for dark mode, so it always fits."],
@@ -168,7 +169,7 @@ function page(platform, sizes) {
               <img class="pp-live" id="pp-live" alt="" hidden />
             </div>
             <div class="pp-code">
-              <div class="pp-code-top"><span>Paste this in your profile README.md</span><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
+              <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
               <pre><code id="pp-snippet"></code></pre>
             </div>
           </div>
@@ -203,6 +204,17 @@ function page(platform, sizes) {
           </ol>
           ${cards.includes("year") ? `<p class="pp-more">New: sum up your ${esc(platform.name)} year on one card with the <a href="/${YEAR_SLUG}">year in review card</a>.</p>` : ""}
           <p class="pp-more">Want more than one card? The <a href="/?platform=${platform.id}#generator">README generator</a> writes your whole profile, and the <a href="/studio">Profile Studio</a> adds an ASCII portrait, a snake and a 3D skyline.</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">Use it on your website, portfolio or Notion</h2>
+          <p class="pp-more">Every card is a normal image link, so it works anywhere an image does, not only on GitHub. It stays live there too.</p>
+          <div class="pp-anywhere">
+            <div><b>Portfolio or website</b><span>Pick "Website" above and paste the HTML. It follows the visitor's light or dark mode, and works in plain HTML, React, Next.js, Astro, WordPress and Webflow.</span></div>
+            <div><b>Notion, blogs and docs</b><span>Pick "Image link" and paste it as an image or embed. Notion, Hashnode, Obsidian and most Markdown sites show it.</span></div>
+            <div><b>Your own design</b><span>Want the numbers, not the card? <code>/api/profile?platform=${platform.id}&amp;username=you</code> returns them as JSON, and any website can read it.</span></div>
+          </div>
+          <p class="pp-source">LinkedIn, X and Medium don't show SVG images, so link to your GitHub profile from there instead.</p>
         </section>
 
         <section class="pp-section">
@@ -331,7 +343,7 @@ function yearPage(sizesById) {
               <img class="pp-live" id="pp-live" alt="" hidden />
             </div>
             <div class="pp-code">
-              <div class="pp-code-top"><span>Paste this in your profile README.md</span><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
+              <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
               <pre><code id="pp-snippet"></code></pre>
             </div>
           </div>
@@ -356,6 +368,17 @@ function yearPage(sizesById) {
             <li><b>Paste it in your profile README.</b> The repository named after your GitHub username. It updates on its own every 30 minutes.</li>
           </ol>
           <p class="pp-more">Want more? The <a href="/studio">Profile Studio</a> puts the year card next to an ASCII portrait, a snake and a 3D skyline, and the <a href="/#generator">README generator</a> writes your whole profile.</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">Use it on your website, portfolio or Notion</h2>
+          <p class="pp-more">Every card is a normal image link, so it works anywhere an image does, not only on GitHub. It stays live there too.</p>
+          <div class="pp-anywhere">
+            <div><b>Portfolio or website</b><span>Pick "Website" above and paste the HTML. It follows the visitor's light or dark mode, and works in plain HTML, React, Next.js, Astro, WordPress and Webflow.</span></div>
+            <div><b>Notion, blogs and docs</b><span>Pick "Image link" and paste it as an image or embed. Notion, Hashnode, Obsidian and most Markdown sites show it.</span></div>
+            <div><b>Your own design</b><span>Want the numbers, not the card? <code>/api/profile?platform=codeforces&amp;username=you</code> returns them as JSON, and any website can read it.</span></div>
+          </div>
+          <p class="pp-source">LinkedIn, X and Medium don't show SVG images, so link to your GitHub profile from there instead.</p>
         </section>
 
         <section class="pp-section">

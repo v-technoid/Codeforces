@@ -13,6 +13,8 @@ export default async function handler(req, res) {
   const json = (status, body) => {
     res.statusCode = status;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
+    // Public, read only data: any portfolio or website may fetch it from the browser.
+    res.setHeader("Access-Control-Allow-Origin", "*");
     res.end(JSON.stringify(body));
   };
 

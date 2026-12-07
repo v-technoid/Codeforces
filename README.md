@@ -163,6 +163,29 @@ favicon.svg, icon-*.png, apple-touch-icon.png   Site icons
 
 The button next to "Star on GitHub" switches the site between Auto (follows your device), Light and Dark. The new colors spread out in a circle from the button in browsers that support view transitions, and fade in everywhere else. If your device asks for less motion, it switches instantly. The choice is saved in your browser.
 
+## Use it outside GitHub
+
+The cards are plain SVG image links, so they work on any website, portfolio, Notion page, blog or docs site, with their animations.
+
+```html
+<!-- Follows the visitor's light or dark mode -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://coderstatscard.vercel.app/api/card?platform=leetcode&username=you&theme=dark" />
+  <img src="https://coderstatscard.vercel.app/api/card?platform=leetcode&username=you" alt="My LeetCode stats" loading="lazy" style="max-width:100%;height:auto" />
+</picture>
+```
+
+Want the numbers for your own design? These return JSON and allow requests from any website (CORS):
+
+```js
+const res = await fetch("https://coderstatscard.vercel.app/api/profile?platform=leetcode&username=you");
+const { stats } = await res.json(); // stats.rating, stats.solved, stats.activity, ...
+```
+
+`/api/profile?platform=<id>&username=<name>` works for every platform (add `&full=1` for daily activity), and `/api/profile?codeforces=a&leetcode=b` reads several at once. Like the cards, the data refreshes every 30 minutes.
+
+LinkedIn, X and Medium don't display SVG images, so link to your GitHub profile from those.
+
 ## Platform pages
 
 Every platform has its own page, like `/leetcode-stats-card` and `/codeforces-stats-card`, with sample cards, a small card maker and answers for that site. They are plain HTML files made by a script, so they load fast and search engines can read them:

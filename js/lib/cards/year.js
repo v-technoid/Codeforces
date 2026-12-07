@@ -48,11 +48,13 @@ export function yearSummary(stats, year) {
   let best = { count: 0, ms: 0 };
   let firstMs = null;
   let lastMs = null;
+  let counted = 0; // days of this year inside the activity window
   for (let i = 0; i < a.counts.length; i++) {
     const ms = startMs + i * DAY_MS;
     if (ms < yearStart || ms >= yearEnd) continue;
     firstMs ??= ms;
     lastMs = ms;
+    counted++;
     const n = series[i] ?? 0;
     const subs = a.counts[i] ?? 0;
     total += n;
@@ -76,7 +78,7 @@ export function yearSummary(stats, year) {
   const rating = rated.length ? { from: rated[0].oldRating, to: rated.at(-1).newRating, contests: rated.length } : null;
 
   const busiest = months.reduce((b, v, i) => (v > months[b] ? i : b), 0);
-  const daysSoFar = Math.round((Math.min(yearEnd, Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) + DAY_MS) - yearStart) / DAY_MS);
+  const daysSoFar = counted;
   return {
     year,
     solvedMode,
@@ -158,10 +160,21 @@ export function renderYearCard(stats, options) {
       })
       .join("");
 
-    const note = s.partialFrom ? `Counted from ${dayName(s.partialFrom)}, the cards keep the last 12 months` : `Jan 1 to ${dayName(s.lastMs)}`;
+    // The exact days counted, shown under the year, and when the card was made.
+    const from = s.partialFrom ?? Date.UTC(year, 0, 1);
+    const range = `${dayName(from)} to ${dayName(s.lastMs)}, ${year}`;
+    const clock = new Date();
+    const time = `${String(clock.getUTCHours()).padStart(2, "0")}:${String(clock.getUTCMinutes()).padStart(2, "0")} UTC`;
+    const lastYear = new Date(s.lastMs).getUTCFullYear();
+    const note = s.partialFrom
+      ? `Counted from ${dayName(s.partialFrom)}: cards keep the last 12 months`
+      : year < lastYear
+        ? `Full year · made ${dayName(s.lastMs)}, ${lastYear}`
+        : `Updated ${dayName(s.lastMs)}, ${year} · ${time} · refreshes every 30 min`;
 
     body = `<g transform="translate(${W - 25}, 40)" text-anchor="end">
     <text class="year" fill="${color}">${year}</text>
+    <text class="small" y="20">${escapeXml(range)}</text>
   </g>
   <g transform="translate(25, 104)" class="fade" style="animation-delay:.15s">
     <text class="big" fill="${color}">${fmt(s.total)}</text>

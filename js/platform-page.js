@@ -15,6 +15,7 @@ let platform = getPlatform(pickPlatform?.value ?? main.dataset.platform);
 const sampleBox = $("pp-sample");
 const live = $("pp-live");
 let shownHandle = "";
+let out = "readme"; // readme, html or link
 
 function config(handle) {
   const theme = $("pp-theme").value;
@@ -28,6 +29,12 @@ function snippet(handle) {
   const { light, dark } = cardUrls(c, auto ? "dark" : null);
   const alt = cardAlt(c.type, c.handle, c.params, platform.id);
   const href = cardLink(c.type, c.handle, platform.id);
+  if (out === "link") return light;
+  if (out === "html") {
+    // For websites: sized, lazy, and opens the profile in a new tab.
+    const img = imageHtml({ light, dark, alt, href: null }).replace("<img ", '<img loading="lazy" style="max-width:100%;height:auto" ');
+    return href ? `<a href="${href}" target="_blank" rel="noopener">${img}</a>` : img;
+  }
   if (!dark) return href ? `[![${alt}](${light})](${href})` : `![${alt}](${light})`;
   return imageHtml({ light, dark, alt, href });
 }
@@ -80,6 +87,16 @@ pickPlatform?.addEventListener("change", () => {
   update();
 });
 $("pp-theme").addEventListener("change", update);
+for (const tab of document.querySelectorAll(".pp-tabs [data-out]")) {
+  tab.addEventListener("click", () => {
+    out = tab.dataset.out;
+    for (const t of document.querySelectorAll(".pp-tabs [data-out]")) {
+      t.classList.toggle("is-on", t === tab);
+      t.setAttribute("aria-selected", String(t === tab));
+    }
+    update();
+  });
+}
 window.addEventListener("themechange", update);
 
 // Clicking a card in the gallery picks it and scrolls back up to the maker.

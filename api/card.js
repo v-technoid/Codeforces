@@ -38,6 +38,7 @@ export default async function handler(req, res) {
 
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
   res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Access-Control-Allow-Origin", "*");
 
   const send = (body, cacheControl, status = 200) => {
     // `cache=` lets people choose how fresh live cards are (10 minutes to a day).
