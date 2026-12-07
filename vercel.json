@@ -25,6 +25,15 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/img/samples/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -32,5 +41,6 @@
       "source": "/studio",
       "destination": "/studio.html"
     }
-  ]
+  ],
+  "cleanUrls": true
 }

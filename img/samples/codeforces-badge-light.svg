@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="187" height="20" role="img" aria-label="Codeforces: Specialist 1517">
+  <title>alex_codes on Codeforces: Specialist 1517</title>
+  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+  <clipPath id="r"><rect width="187" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="81" height="20" fill="#555"/>
+    <rect x="81" width="106" height="20" fill="#03a89e"/>
+    <rect width="187" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="40.5" y="15" fill="#010101" fill-opacity=".3">Codeforces</text>
+    <text x="40.5" y="14">Codeforces</text>
+    <text x="134" y="15" fill="#010101" fill-opacity=".3">Specialist 1517</text>
+    <text x="134" y="14">Specialist 1517</text>
+  </g>
+</svg>

@@ -162,6 +162,16 @@ favicon.svg, icon-*.png, apple-touch-icon.png   Site icons
 
 The button next to "Star on GitHub" switches the site between Auto (follows your device), Light and Dark. The new colors spread out in a circle from the button in browsers that support view transitions, and fade in everywhere else. If your device asks for less motion, it switches instantly. The choice is saved in your browser.
 
+## Platform pages
+
+Every platform has its own page, like `/leetcode-stats-card` and `/codeforces-stats-card`, with sample cards, a small card maker and answers for that site. They are plain HTML files made by a script, so they load fast and search engines can read them:
+
+```bash
+node scripts/build-pages.js
+```
+
+The words for each page live in `scripts/platform-copy.js`. Run the script again after changing those words, the cards, or the header and footer in `studio.html`. It also rewrites `sitemap.xml` and the platform links on the home page.
+
 ## Run it locally
 
 You only need Node.js 18 or newer (Vercel uses 22). There's nothing to install.

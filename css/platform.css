@@ -1,0 +1,359 @@
+/* Platform pages: /leetcode-stats-card, /codeforces-stats-card and the rest.
+   Built by scripts/build-pages.js. Shares style.css with the other pages. */
+
+.pp {
+  padding-bottom: 40px;
+}
+
+.pp-crumbs {
+  display: flex;
+  gap: 8px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.pp-crumbs a {
+  color: var(--muted);
+}
+
+.pp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 48px;
+  align-items: start;
+  padding: 26px 0 56px;
+}
+
+.pp-title {
+  margin: 14px 0 16px;
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+
+.pp-lede {
+  max-width: 54ch;
+  color: var(--muted);
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+
+.pp-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  margin-top: 26px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.pp-form .pp-handle {
+  grid-column: 1 / -1;
+}
+
+.pp-form .button {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.pp-hint {
+  min-height: 1.5em;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.pp-preview {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The preview box keeps its height while cards swap, so nothing below jumps. */
+.pp-stage {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--plat) 16%, transparent), transparent 60%),
+    var(--bg-2);
+}
+
+:root[data-theme="dark"] .pp-stage {
+  background:
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--plat-dark) 16%, transparent), transparent 60%),
+    var(--bg-2);
+}
+
+.pp-stage img,
+.pp-sample {
+  display: block;
+  width: 100%;
+  max-width: 495px;
+  height: auto;
+}
+
+.pp-live {
+  transition: opacity 0.25s ease;
+}
+
+.pp-live.is-loading {
+  opacity: 0.45;
+}
+
+/* Each sample comes in a light and a dark version; show the one for the page theme. */
+.pp-sample img {
+  width: 100%;
+  height: auto;
+}
+
+.pp-dark,
+:root[data-theme="dark"] .pp-light {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .pp-dark {
+  display: block !important;
+}
+
+.pp-code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--code-bg);
+}
+
+.pp-code-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pp-code pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 13px/1.55 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.pp-section {
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pp-shows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-shows li {
+  position: relative;
+  padding: 16px 18px 16px 46px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  line-height: 1.5;
+}
+
+.pp-shows li::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 21px;
+  width: 14px;
+  height: 8px;
+  border-left: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.pp-source,
+.pp-more {
+  max-width: 72ch;
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pp-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.pp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pp-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.pp-card.wide {
+  grid-column: 1 / -1;
+}
+
+.pp-card.tiny .pp-sample {
+  max-width: 240px;
+}
+
+.pp-card .pp-sample {
+  max-width: none;
+}
+
+.pp-card figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pp-card figcaption b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.pp-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.pp-steps li {
+  position: relative;
+  padding: 54px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  line-height: 1.55;
+  counter-increment: step;
+}
+
+.pp-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--btn-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.pp-steps b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+/* Links to the other platform pages, on platform pages and on the home page. */
+.pp-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pp-others a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pp-others a:hover {
+  transform: translateY(-2px);
+  border-color: var(--c);
+}
+
+.pp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+:root[data-theme="dark"] .pp-dot {
+  background: var(--c-dark);
+}
+
+@media (max-width: 900px) {
+  .pp-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pp-preview {
+    position: static;
+  }
+  .pp-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .pp-form {
+    grid-template-columns: 1fr;
+  }
+  .pp-stage {
+    min-height: 220px;
+    padding: 14px;
+  }
+  .pp-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Wide cards (snake, skyline) would get huge on big screens; keep them readable. */
+.pp-card.wide .pp-sample {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}

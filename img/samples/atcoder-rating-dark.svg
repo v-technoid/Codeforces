@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="230" viewBox="0 0 495 230" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes rating history on AtCoder</title>
+  <desc id="desc">Rating over 32 contests, now 1042, peak 1042</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #f0f6fc; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #8b949e; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #8b949e; }
+    .none { font-weight: 500; fill: #8b949e; opacity: .7; }
+    
+    .now { font: 800 22px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .axis { font: 500 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #8b949e; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="229"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="229" fill="#0d1117" stroke="#30363d"/>
+  <rect x="0" y="0" width="4" height="230" fill="#3fbf5a" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="eyebrow">ATCODER RATING</text>
+    <text class="handle" y="23" fill="#3fbf5a">alex_codes</text>
+  </g>
+  <g transform="translate(470, 40)" text-anchor="end">
+    <text class="now" fill="#3fbf5a">1042</text>
+    <text class="small" y="18">max 1,042 in 32 contests</text>
+  </g>
+  
+  <g clip-path="url(#plot)"><rect x="58" y="136.0" width="412" height="60.0" fill="#c07a3c" fill-opacity="0.16"/><rect x="58" y="76.0" width="412" height="60.0" fill="#3fbf5a" fill-opacity="0.16"/></g>
+  <defs><clipPath id="plot"><rect x="58" y="76" width="412" height="120" rx="3"/></clipPath></defs>
+  <text class="axis" x="52" y="199.5" text-anchor="end">400</text><text class="axis" x="52" y="139.5" text-anchor="end">800</text><line x1="58" x2="470" y1="136.0" y2="136.0" stroke="#30363d" stroke-width="1" stroke-dasharray="2 3"/><text class="axis" x="52" y="79.5" text-anchor="end">1200</text>
+  <path class="draw" pathLength="1" d="M58.0 164.9 L71.3 154.8 L84.6 144.7 L97.9 141.3 L111.2 137.1 L124.5 135.3 L137.7 128.4 L151.0 123.3 L164.3 123.9 L177.6 125.6 L190.9 119.8 L204.2 117.7 L217.5 119.7 L230.8 115.6 L244.1 111.5 L257.4 114.1 L270.6 114.1 L283.9 117.3 L297.2 112.8 L310.5 109.6 L323.8 106.1 L337.1 108.1 L350.4 103.1 L363.7 100.0 L377.0 100.8 L390.3 102.7 L403.5 104.5 L416.8 102.5 L430.1 101.0 L443.4 102.1 L456.7 102.8 L470.0 99.7" stroke="#c9d1d9" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g class="fade" style="animation-delay:1.2s"><circle cx="58.0" cy="164.9" r="2.3" fill="#c07a3c" stroke="#0d1117" stroke-width="1"/><circle cx="71.3" cy="154.8" r="2.3" fill="#c07a3c" stroke="#0d1117" stroke-width="1"/><circle cx="84.6" cy="144.7" r="2.3" fill="#c07a3c" stroke="#0d1117" stroke-width="1"/><circle cx="97.9" cy="141.3" r="2.3" fill="#c07a3c" stroke="#0d1117" stroke-width="1"/><circle cx="111.2" cy="137.1" r="2.3" fill="#c07a3c" stroke="#0d1117" stroke-width="1"/><circle cx="124.5" cy="135.3" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="137.7" cy="128.4" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="151.0" cy="123.3" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="164.3" cy="123.9" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="177.6" cy="125.6" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="190.9" cy="119.8" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="204.2" cy="117.7" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="217.5" cy="119.7" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="230.8" cy="115.6" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="244.1" cy="111.5" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="257.4" cy="114.1" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="270.6" cy="114.1" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="283.9" cy="117.3" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="297.2" cy="112.8" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="310.5" cy="109.6" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="323.8" cy="106.1" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="337.1" cy="108.1" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="350.4" cy="103.1" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="363.7" cy="100.0" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="377.0" cy="100.8" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="390.3" cy="102.7" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="403.5" cy="104.5" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="416.8" cy="102.5" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="430.1" cy="101.0" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="443.4" cy="102.1" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="456.7" cy="102.8" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/><circle cx="470.0" cy="99.7" r="2.3" fill="#3fbf5a" stroke="#0d1117" stroke-width="1"/>
+    <circle cx="470.0" cy="99.7" r="4" fill="#3fbf5a" stroke="#0d1117" stroke-width="1.5"/>
+  </g>
+  <text class="axis" x="58.0" y="212" text-anchor="middle">2025</text><text class="axis" x="164.3" y="212" text-anchor="middle">2026</text>
+</svg>

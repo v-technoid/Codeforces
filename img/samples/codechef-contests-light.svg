@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="232" viewBox="0 0 495 232" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes recent CodeChef contests</title>
+  <desc id="desc">Last 5 rated contests, latest rank 1599</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .num { font: 700 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; font-variant-numeric: tabular-nums; }
+    .date { fill: #71717a; font-size: 10.5px; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="231"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="231" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="232" fill="#3366cc" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="eyebrow">CODECHEF CONTESTS</text>
+    <text class="handle" y="23" fill="#3366cc">alex_codes</text>
+  </g>
+  <g transform="translate(0, 82)">
+    <text class="label" x="25">CONTEST</text>
+    <text class="label" x="360" text-anchor="end">RANK</text>
+    <text class="label" x="412" text-anchor="end">CHANGE</text>
+    <text class="label" x="470" text-anchor="end">RATING</text>
+  </g><g class="fade" style="animation-delay:150ms" transform="translate(0, 106)">
+    
+    <text class="text" x="25">CodeChef Contest 131 <tspan class="date">8 Oct 26</tspan></text>
+    <text class="num" x="360" text-anchor="end">#1,599</text>
+    <text class="num" x="412" text-anchor="end" style="fill:#15803d">+24</text>
+    <text class="num" x="470" text-anchor="end" style="fill:#3366cc">1705</text>
+  </g><g class="fade" style="animation-delay:240ms" transform="translate(0, 132)">
+    <line x1="25" x2="470" y1="-17" y2="-17" stroke="#e4e4e7"/>
+    <text class="text" x="25">CodeChef Contest 130 <tspan class="date">26 Sep 26</tspan></text>
+    <text class="num" x="360" text-anchor="end">#415</text>
+    <text class="num" x="412" text-anchor="end" style="fill:#c42b2b">-16</text>
+    <text class="num" x="470" text-anchor="end" style="fill:#3366cc">1681</text>
+  </g><g class="fade" style="animation-delay:330ms" transform="translate(0, 158)">
+    <line x1="25" x2="470" y1="-17" y2="-17" stroke="#e4e4e7"/>
+    <text class="text" x="25">CodeChef Contest 129 <tspan class="date">14 Sep 26</tspan></text>
+    <text class="num" x="360" text-anchor="end">#375</text>
+    <text class="num" x="412" text-anchor="end" style="fill:#c42b2b">-28</text>
+    <text class="num" x="470" text-anchor="end" style="fill:#3366cc">1697</text>
+  </g><g class="fade" style="animation-delay:420ms" transform="translate(0, 184)">
+    <line x1="25" x2="470" y1="-17" y2="-17" stroke="#e4e4e7"/>
+    <text class="text" x="25">CodeChef Contest 128 <tspan class="date">2 Sep 26</tspan></text>
+    <text class="num" x="360" text-anchor="end">#965</text>
+    <text class="num" x="412" text-anchor="end" style="fill:#c42b2b">-15</text>
+    <text class="num" x="470" text-anchor="end" style="fill:#3366cc">1725</text>
+  </g><g class="fade" style="animation-delay:510ms" transform="translate(0, 210)">
+    <line x1="25" x2="470" y1="-17" y2="-17" stroke="#e4e4e7"/>
+    <text class="text" x="25">CodeChef Contest 127 <tspan class="date">21 Aug 26</tspan></text>
+    <text class="num" x="360" text-anchor="end">#2,891</text>
+    <text class="num" x="412" text-anchor="end" style="fill:#15803d">+4</text>
+    <text class="num" x="470" text-anchor="end" style="fill:#3366cc">1740</text>
+  </g>
+</svg>

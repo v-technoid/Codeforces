@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="123" height="20" role="img" aria-label="CSES: 326 solved">
+  <title>alex_codes on CSES: 326 solved</title>
+  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+  <clipPath id="r"><rect width="123" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="45" height="20" fill="#555"/>
+    <rect x="45" width="78" height="20" fill="#1b5e8f"/>
+    <rect width="123" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="22.5" y="15" fill="#010101" fill-opacity=".3">CSES</text>
+    <text x="22.5" y="14">CSES</text>
+    <text x="84" y="15" fill="#010101" fill-opacity=".3">326 solved</text>
+    <text x="84" y="14">326 solved</text>
+  </g>
+</svg>

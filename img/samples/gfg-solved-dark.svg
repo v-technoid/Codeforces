@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="200" viewBox="0 0 495 200" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes problems solved on GeeksforGeeks</title>
+  <desc id="desc">316 solved</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #f0f6fc; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #8b949e; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #8b949e; }
+    .none { font-weight: 500; fill: #8b949e; opacity: .7; }
+    
+    .platform { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #4cc46b; }
+    .total { font: 800 34px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+    .axis { font: 500 10px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #8b949e; }
+    .count { font: 600 11px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+    .of { fill: #8b949e; font-weight: 500; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="199"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="199" fill="#0d1117" stroke="#30363d"/>
+  <rect x="0" y="0" width="4" height="200" fill="#4cc46b" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="platform">GEEKSFORGEEKS SOLVED</text>
+    <text class="handle" y="23" fill="#4cc46b">alex_codes</text>
+  </g>
+  <g transform="translate(25, 98)">
+    <text class="total">316</text>
+    <text class="small" y="18">problems solved</text>
+  </g>
+  <g class="fade" style="animation-delay:300ms" transform="translate(25, 158)">
+    <text class="label">GLOBAL RANK</text>
+    <text class="value" y="20">#24,310</text>
+  </g><g class="fade" style="animation-delay:380ms" transform="translate(125, 158)">
+    <text class="label">STREAK</text>
+    <text class="value" y="20">12 days</text>
+  </g>
+  <text class="label" x="330" y="50">BY DIFFICULTY</text>
+  <g transform="translate(0, 60)">
+    <text class="axis" x="322" y="9" text-anchor="end">School</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#21262d"/>
+    <rect class="grow" style="animation-delay:200ms" x="330" y="1" width="14.5" height="10" rx="3" fill="#9ca3af"/>
+    <text class="count" x="442" y="10">18</text>
+  </g><g transform="translate(0, 79)">
+    <text class="axis" x="322" y="9" text-anchor="end">Basic</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#21262d"/>
+    <rect class="grow" style="animation-delay:270ms" x="330" y="1" width="48.5" height="10" rx="3" fill="#60a5fa"/>
+    <text class="count" x="442" y="10">60</text>
+  </g><g transform="translate(0, 98)">
+    <text class="axis" x="322" y="9" text-anchor="end">Easy</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#21262d"/>
+    <rect class="grow" style="animation-delay:340ms" x="330" y="1" width="105.0" height="10" rx="3" fill="#4ade80"/>
+    <text class="count" x="442" y="10">130</text>
+  </g><g transform="translate(0, 117)">
+    <text class="axis" x="322" y="9" text-anchor="end">Medium</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#21262d"/>
+    <rect class="grow" style="animation-delay:410ms" x="330" y="1" width="72.7" height="10" rx="3" fill="#fbbf24"/>
+    <text class="count" x="442" y="10">90</text>
+  </g><g transform="translate(0, 136)">
+    <text class="axis" x="322" y="9" text-anchor="end">Hard</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#21262d"/>
+    <rect class="grow" style="animation-delay:480ms" x="330" y="1" width="14.5" height="10" rx="3" fill="#f87171"/>
+    <text class="count" x="442" y="10">18</text>
+  </g>
+</svg>

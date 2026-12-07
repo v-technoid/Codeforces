@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="246" viewBox="0 0 495 246" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes submission streak</title>
+  <desc id="desc">Current streak 2 days, longest 7 days, 172 active days in the last year</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .num { font: 800 26px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .cur { font: 800 30px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .col-label { font: 700 12.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="245"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="245" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="246" fill="#b36b00" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="eyebrow">LEETCODE STREAK</text>
+    <text class="handle" y="23" fill="#b36b00">alex_codes</text>
+  </g>
+  <line x1="171" y1="98" x2="171" y2="172" stroke="#e4e4e7" stroke-width="1"/><line x1="323" y1="98" x2="323" y2="172" stroke="#e4e4e7" stroke-width="1"/><g class="fade" style="animation-delay:150ms" transform="translate(95, 0)" text-anchor="middle">
+    <text class="num" y="134">172</text>
+    <text class="col-label" y="158">Active days</text>
+    <text class="small" y="175">490 submissions</text>
+  </g><g transform="translate(247, 128)">
+    <circle r="38" stroke="#f4f4f5" stroke-width="6"/>
+    <circle class="sring" r="38" stroke="#b36b00" stroke-width="6" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="170.54" transform="rotate(-90)"/>
+    <g transform="translate(0, -38)">
+      <circle r="15" fill="#b36b00" stroke="#ffffff" stroke-width="4"/>
+      <g class="">
+        <path d="M0 -10.5C1.2 -6.8 7 -4 7 2C7 6 4 9 0 9C-4 9 -7 6 -7 2C-7 -4 -1.2 -6.8 0 -10.5Z" fill="#fff"/>
+        <path d="M0 0.5C1.8 2.4 3 3.6 3 5.2C3 6.9 1.7 8 0 8C-1.7 8 -3 6.9 -3 5.2C-3 3.6 -1.8 2.4 0 0.5Z" fill="#b36b00"/>
+      </g>
+    </g>
+    <text class="cur" y="12" text-anchor="middle" fill="#b36b00">2</text>
+  </g>
+  <g class="fade" style="animation-delay:220ms" text-anchor="middle" transform="translate(247, 0)">
+    <text class="col-label" y="186" fill="#b36b00" style="fill:#b36b00">Current streak</text>
+    <text class="small" y="202">Oct 19 to Oct 20</text>
+  </g>
+  <style></style><g class="fade" style="animation-delay:300ms" transform="translate(400, 0)" text-anchor="middle">
+    <text class="num" y="134">7</text>
+    <text class="col-label" y="158">Longest streak</text>
+    <text class="small" y="175">Sep 29 to Oct 5</text>
+  </g><g transform="translate(0, 220)">
+    <rect class="fade" style="animation-delay:400ms" x="73.5" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:418ms" x="85.1" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:436ms" x="96.7" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:454ms" x="108.3" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:472ms" x="119.9" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:490ms" x="131.5" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:508ms" x="143.1" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:526ms" x="154.7" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:544ms" x="166.3" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:562ms" x="177.9" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:580ms" x="189.5" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:598ms" x="201.1" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:616ms" x="212.7" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="0.8500000000000001"/><rect class="fade" style="animation-delay:634ms" x="224.3" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="0.65"/><rect class="fade" style="animation-delay:652ms" x="235.9" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:670ms" x="247.5" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:688ms" x="259.1" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:706ms" x="270.7" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:724ms" x="282.3" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:742ms" x="293.9" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:760ms" x="305.5" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:778ms" x="317.1" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:796ms" x="328.7" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:814ms" x="340.3" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:832ms" x="351.9" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:850ms" x="363.5" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="0.65"/><rect class="fade" style="animation-delay:868ms" x="375.1" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:886ms" x="386.7" width="9" height="9" rx="2" fill="#f4f4f5"/><rect class="fade" style="animation-delay:904ms" x="398.3" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="1"/><rect class="fade" style="animation-delay:922ms" x="409.9" width="9" height="9" rx="2" fill="#b36b00" fill-opacity="0.65"/>
+    <text class="small" x="65.5" y="8" text-anchor="end">30 days</text>
+    <text class="small" x="427.5" y="8">today</text>
+  </g>
+</svg>

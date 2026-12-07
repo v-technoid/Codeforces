@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="200" viewBox="0 0 495 200" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes on AtCoder</title>
+  <desc id="desc">Green, rating 1042, 501 solved</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .platform { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #222222; }
+    .big-handle { font: 700 22px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .sub { font: 600 13px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .big { font: 800 24px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="199"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="199" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="200" fill="#008000" clip-path="url(#card)"/>
+  <g transform="translate(25, 34)">
+    <text class="platform">ATCODER</text>
+    <text class="big-handle" y="28" fill="#008000">alex_codes</text>
+    <text class="sub" y="49" fill="#008000">Green</text>
+  </g>
+  <g class="fade" style="animation-delay:200ms" transform="translate(25, 120)">
+    <text class="label">MAX RATING</text>
+    <text class="value" y="20" style="fill:#008000">1,042</text>
+  </g><g class="fade" style="animation-delay:270ms" transform="translate(137, 120)">
+    <text class="label">CONTESTS</text>
+    <text class="value" y="20">32</text>
+  </g><g class="fade" style="animation-delay:340ms" transform="translate(249, 120)">
+    <text class="label">BEST RANK</text>
+    <text class="value" y="20">#215</text>
+  </g><g class="fade" style="animation-delay:410ms" transform="translate(25, 162)">
+    <text class="label">SOLVED</text>
+    <text class="value" y="20">501</text>
+  </g><g class="fade" style="animation-delay:480ms" transform="translate(137, 162)">
+    <text class="label">GLOBAL RANK</text>
+    <text class="value" y="20">#24,310</text>
+  </g><g class="fade" style="animation-delay:550ms" transform="translate(249, 162)">
+    <text class="label">STREAK</text>
+    <text class="value" y="20">12 days</text>
+  </g>
+  <g transform="translate(420, 78)">
+    <circle r="44" stroke="#f4f4f5" stroke-width="8"/>
+    <circle class="ring" r="44" stroke="#008000" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="109.20" transform="rotate(-90)"/>
+    <text class="big" y="4" text-anchor="middle" fill="#008000">1042</text>
+    <text class="small" y="20" text-anchor="middle">rating</text>
+    <text class="small" y="66" text-anchor="middle">+158 to Cyan</text>
+  </g>
+  <style></style>
+  <g class="fade" style="animation-delay:700ms">
+    <polyline points="372.0,184.0 375.3,182.2 378.6,179.9 381.9,179.0 385.2,175.3 388.6,172.6 391.9,172.9 395.2,173.8 398.5,170.7 401.8,169.6 405.1,170.6 408.4,168.5 411.7,166.3 415.0,167.7 418.3,167.7 421.7,169.4 425.0,167.0 428.3,165.3 431.6,163.4 434.9,164.5 438.2,161.8 441.5,160.2 444.8,160.6 448.1,161.6 451.4,162.6 454.8,161.5 458.1,160.7 461.4,161.3 464.7,161.7 468.0,160.0" stroke="#008000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+    <circle cx="468.0" cy="160.0" r="2.4" fill="#008000"/>
+  </g>
+</svg>

@@ -86,6 +86,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
     <script type="module" src="/js/app.js"></script>
   </head>
   <body>
@@ -483,6 +484,29 @@
             Platform cards refresh every 30 minutes (up to 48 times a day) and upcoming contests every 10, so new
             results show up soon after they happen. Links made with earlier versions of this project still work.
           </p>
+        </section>
+
+        <!-- One page per platform (made by scripts/build-pages.js) -->
+        <section class="section" id="platforms" aria-labelledby="platforms-heading">
+          <h2 id="platforms-heading" class="h2">Stats cards for each coding platform</h2>
+          <p class="note">Every platform has its own page with sample cards, a quick card maker and answers for that site.</p>
+          <div class="pp-others">
+            <!-- platform-links:start -->
+            <a href="/codeforces-stats-card" style="--c: #1f6fb2; --c-dark: #5aa6e6"><span class="pp-dot" aria-hidden="true"></span>Codeforces</a>
+            <a href="/leetcode-stats-card" style="--c: #c77700; --c-dark: #ffa116"><span class="pp-dot" aria-hidden="true"></span>LeetCode</a>
+            <a href="/atcoder-stats-card" style="--c: #222222; --c-dark: #e6e6e6"><span class="pp-dot" aria-hidden="true"></span>AtCoder</a>
+            <a href="/codechef-stats-card" style="--c: #5b4638; --c-dark: #c9a98f"><span class="pp-dot" aria-hidden="true"></span>CodeChef</a>
+            <a href="/geeksforgeeks-stats-card" style="--c: #2f8d46; --c-dark: #4cc46b"><span class="pp-dot" aria-hidden="true"></span>GeeksforGeeks</a>
+            <a href="/hackerrank-stats-card" style="--c: #1a8a4a; --c-dark: #2ec866"><span class="pp-dot" aria-hidden="true"></span>HackerRank</a>
+            <a href="/topcoder-stats-card" style="--c: #1c6ea4; --c-dark: #4ea8de"><span class="pp-dot" aria-hidden="true"></span>TopCoder</a>
+            <a href="/codewars-stats-card" style="--c: #b1361e; --c-dark: #e25d42"><span class="pp-dot" aria-hidden="true"></span>Codewars</a>
+            <a href="/dmoj-stats-card" style="--c: #a07800; --c-dark: #f0c419"><span class="pp-dot" aria-hidden="true"></span>DMOJ</a>
+            <a href="/spoj-stats-card" style="--c: #2f6ea8; --c-dark: #5a9ad8"><span class="pp-dot" aria-hidden="true"></span>SPOJ</a>
+            <a href="/kattis-stats-card" style="--c: #b5650d; --c-dark: #f0a03c"><span class="pp-dot" aria-hidden="true"></span>Kattis</a>
+            <a href="/uva-stats-card" style="--c: #5b3f8c; --c-dark: #a88ad8"><span class="pp-dot" aria-hidden="true"></span>UVa</a>
+            <a href="/cses-stats-card" style="--c: #1b5e8f; --c-dark: #5aa0d0"><span class="pp-dot" aria-hidden="true"></span>CSES</a>
+            <!-- platform-links:end -->
+          </div>
         </section>
 
         <!-- Questions people search for -->

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="178" viewBox="0 0 495 178" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes achievements on UVa</title>
+  <desc id="desc">Problems solved: 517 (Platinum), Longest streak: 6 days (Bronze), Active days: 177 (Gold)</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .tt { font: 700 8.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .7px; fill: #71717a; }
+    .tv { font: 800 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .ts { font: 700 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .tsub { font-weight: 500; fill: #71717a; }
+    .tn { font: 500 8.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .mark { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; font-weight: 900; }
+    
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="177"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="177" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="178" fill="#5b3f8c" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="eyebrow">UVA ACHIEVEMENTS</text>
+    <text class="handle" y="23" fill="#5b3f8c">alex_codes</text>
+  </g>
+  <text class="small" x="470" y="55" text-anchor="end">3 of 3 earned</text>
+  <g class="fade" style="animation-delay:150ms" transform="translate(25, 66)">
+    <rect width="143" height="92" rx="9" fill="#f4f4f5" fill-opacity="0.6"/>
+    <g transform="translate(24, 30)"><g class="" style="animation-delay:250ms">
+      <path d="M-8 8 -12 24 -5 20 0 26 1 12Z M8 8 12 24 5 20 0 26 -1 12Z" fill="#0f9fb3" opacity="0.75"/>
+      <circle r="15" fill="#0f9fb3"/>
+      <circle r="11" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+      <text class="mark" y="4.4" text-anchor="middle" fill="#1b1530" fill-opacity=".85" style="font-size:12.5px">S</text>
+    </g></g>
+    <text class="tt" x="48" y="21">PROBLEMS SOLVED</text>
+    <text class="tv" x="48" y="40">517</text>
+    <text class="ts" x="48" y="54" fill="#0f9fb3">Platinum</text>
+    <rect x="12" y="66" width="119" height="4" rx="2" fill="#e4e4e7"/>
+    <rect class="grow" style="animation-delay:400ms" x="12" y="66" width="23.2" height="4" rx="2" fill="#0f9fb3"/>
+    <text class="tn" x="12" y="84">next 1,000</text>
+    <text class="tn" x="131" y="84" text-anchor="end">20%</text>
+  </g><g class="fade" style="animation-delay:230ms" transform="translate(176, 66)">
+    <rect width="143" height="92" rx="9" fill="#f4f4f5" fill-opacity="0.6"/>
+    <g transform="translate(24, 30)"><g class="" style="animation-delay:330ms">
+      <path d="M-8 8 -12 24 -5 20 0 26 1 12Z M8 8 12 24 5 20 0 26 -1 12Z" fill="#b8692e" opacity="0.75"/>
+      <circle r="15" fill="#b8692e"/>
+      <circle r="11" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+      <text class="mark" y="4.4" text-anchor="middle" fill="#1b1530" fill-opacity=".85" style="font-size:12.5px">C</text>
+    </g></g>
+    <text class="tt" x="48" y="21">LONGEST STREAK</text>
+    <text class="tv" x="48" y="40">6 days</text>
+    <text class="ts" x="48" y="54" fill="#b8692e">Bronze</text>
+    <rect x="12" y="66" width="119" height="4" rx="2" fill="#e4e4e7"/>
+    <rect class="grow" style="animation-delay:480ms" x="12" y="66" width="89.3" height="4" rx="2" fill="#b8692e"/>
+    <text class="tn" x="12" y="84">next 7</text>
+    <text class="tn" x="131" y="84" text-anchor="end">75%</text>
+  </g><g class="fade" style="animation-delay:310ms" transform="translate(327, 66)">
+    <rect width="143" height="92" rx="9" fill="#f4f4f5" fill-opacity="0.6"/>
+    <g transform="translate(24, 30)"><g class="" style="animation-delay:410ms">
+      <path d="M-8 8 -12 24 -5 20 0 26 1 12Z M8 8 12 24 5 20 0 26 -1 12Z" fill="#c99400" opacity="0.75"/>
+      <circle r="15" fill="#c99400"/>
+      <circle r="11" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+      <text class="mark" y="4.4" text-anchor="middle" fill="#1b1530" fill-opacity=".85" style="font-size:12.5px">A</text>
+    </g></g>
+    <text class="tt" x="48" y="21">ACTIVE DAYS</text>
+    <text class="tv" x="48" y="40">177</text>
+    <text class="ts" x="48" y="54" fill="#c99400">Gold</text>
+    <rect x="12" y="66" width="119" height="4" rx="2" fill="#e4e4e7"/>
+    <rect class="grow" style="animation-delay:560ms" x="12" y="66" width="91.6" height="4" rx="2" fill="#c99400"/>
+    <text class="tn" x="12" y="84">next 200</text>
+    <text class="tn" x="131" y="84" text-anchor="end">77%</text>
+  </g>
+</svg>

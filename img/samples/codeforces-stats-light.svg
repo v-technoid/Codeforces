@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="200" viewBox="0 0 495 200" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes on Codeforces</title>
+  <desc id="desc">Specialist, rating 1517, 314 solved</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .platform { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #1f6fb2; }
+    .big-handle { font: 700 22px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .sub { font: 600 13px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .big { font: 800 24px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="199"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="199" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="200" fill="#03a89e" clip-path="url(#card)"/>
+  <g transform="translate(25, 34)">
+    <text class="platform">CODEFORCES</text>
+    <text class="big-handle" y="28" fill="#03a89e">alex_codes</text>
+    <text class="sub" y="49" fill="#03a89e">Specialist</text>
+  </g>
+  <g class="fade" style="animation-delay:200ms" transform="translate(25, 120)">
+    <text class="label">MAX RATING</text>
+    <text class="value" y="20" style="fill:#03a89e">1,517</text>
+  </g><g class="fade" style="animation-delay:270ms" transform="translate(137, 120)">
+    <text class="label">CONTESTS</text>
+    <text class="value" y="20">32</text>
+  </g><g class="fade" style="animation-delay:340ms" transform="translate(249, 120)">
+    <text class="label">BEST RANK</text>
+    <text class="value" y="20">#210</text>
+  </g><g class="fade" style="animation-delay:410ms" transform="translate(25, 162)">
+    <text class="label">SOLVED</text>
+    <text class="value" y="20">314</text>
+  </g><g class="fade" style="animation-delay:480ms" transform="translate(137, 162)">
+    <text class="label">GLOBAL RANK</text>
+    <text class="value" y="20">#24,310</text>
+  </g><g class="fade" style="animation-delay:550ms" transform="translate(249, 162)">
+    <text class="label">STREAK</text>
+    <text class="value" y="20">12 days</text>
+  </g>
+  <g transform="translate(420, 78)">
+    <circle r="44" stroke="#f4f4f5" stroke-width="8"/>
+    <circle class="ring" r="44" stroke="#03a89e" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="114.73" transform="rotate(-90)"/>
+    <text class="big" y="4" text-anchor="middle" fill="#03a89e">1517</text>
+    <text class="small" y="20" text-anchor="middle">rating</text>
+    <text class="small" y="66" text-anchor="middle">+83 to Expert</text>
+  </g>
+  <style></style>
+  <g class="fade" style="animation-delay:700ms">
+    <polyline points="372.0,184.0 375.3,179.9 378.6,177.6 381.9,176.4 385.2,176.2 388.6,175.7 391.9,172.7 395.2,169.3 398.5,166.0 401.8,165.0 405.1,165.5 408.4,166.5 411.7,165.9 415.0,167.1 418.3,165.4 421.7,164.0 425.0,165.4 428.3,166.3 431.6,163.4 434.9,164.8 438.2,163.2 441.5,163.4 444.8,164.7 448.1,165.1 451.4,162.2 454.8,162.5 458.1,161.9 461.4,162.5 464.7,161.2 468.0,160.0" stroke="#03a89e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>
+    <circle cx="468.0" cy="160.0" r="2.4" fill="#03a89e"/>
+  </g>
+</svg>

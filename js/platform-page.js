@@ -1,0 +1,100 @@
+// The small card maker on each platform page (/leetcode-stats-card and so on).
+// Type a handle, pick a card and a theme, and copy the code for your README.
+import { getCard } from "./lib/cards/index.js";
+import { getPlatform } from "./lib/platforms/index.js";
+import { setupChrome } from "./ui/header.js";
+import { loadRepoStats } from "./ui/github.js";
+import { cardAlt, cardLink, cardUrls, imageHtml } from "./ui/snippets.js";
+import { setupTheme } from "./ui/theme.js";
+
+const $ = (id) => document.getElementById(id);
+const main = $("pp");
+const platform = getPlatform(main.dataset.platform);
+const sampleBox = $("pp-sample");
+const live = $("pp-live");
+let shownHandle = "";
+
+function config(handle) {
+  const theme = $("pp-theme").value;
+  return { platform: platform.id, handle, type: $("pp-card").value, theme: theme === "auto" ? "light" : theme, params: {} };
+}
+
+function snippet(handle) {
+  const c = config(handle || "your_handle");
+  const auto = $("pp-theme").value === "auto";
+  const { light, dark } = cardUrls(c, auto ? "dark" : null);
+  const alt = cardAlt(c.type, c.handle, {}, platform.id);
+  const href = cardLink(c.type, c.handle, platform.id);
+  if (!dark) return href ? `[![${alt}](${light})](${href})` : `![${alt}](${light})`;
+  return imageHtml({ light, dark, alt, href });
+}
+
+/** Shows the sample of the chosen card until a handle is added, then the real card. */
+function showSample() {
+  const type = $("pp-card").value;
+  for (const img of sampleBox.querySelectorAll("img")) {
+    const scheme = img.classList.contains("pp-dark") ? "dark" : "light";
+    img.src = `/img/samples/${platform.id}-${type}-${scheme}.svg`;
+    img.removeAttribute("width");
+    img.removeAttribute("height");
+  }
+  sampleBox.hidden = false;
+  live.hidden = true;
+}
+
+function update() {
+  $("pp-snippet").textContent = snippet(shownHandle);
+  if (!shownHandle) return showSample();
+  const c = config(shownHandle);
+  const siteDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const pick = $("pp-theme").value === "auto" ? (siteDark ? "dark" : "light") : c.theme;
+  const { light } = cardUrls({ ...c, theme: pick });
+  if (live.getAttribute("src") !== light) {
+    live.classList.add("is-loading");
+    live.src = light;
+  }
+  live.alt = cardAlt(c.type, shownHandle, {}, platform.id);
+  live.hidden = false;
+  sampleBox.hidden = true;
+}
+
+live.addEventListener("load", () => live.classList.remove("is-loading"));
+live.addEventListener("error", () => live.classList.remove("is-loading"));
+
+$("pp-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  shownHandle = $("pp-handle").value.trim().replace(/^@/, "");
+  $("pp-hint").textContent = shownHandle
+    ? `Showing ${shownHandle}'s ${getCard($("pp-card").value).label.toLowerCase()} card. It can take a few seconds the first time.`
+    : `${platform.hint}. Showing a sample until you add yours.`;
+  update();
+});
+$("pp-card").addEventListener("change", update);
+$("pp-theme").addEventListener("change", update);
+window.addEventListener("themechange", update);
+
+// Clicking a card in the gallery picks it and scrolls back up to the maker.
+document.querySelector(".pp-gallery")?.addEventListener("click", (e) => {
+  const fig = e.target.closest("[data-pick]");
+  if (!fig) return;
+  $("pp-card").value = fig.dataset.pick;
+  update();
+  $("pp-form").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+$("pp-copy").addEventListener("click", async () => {
+  const btn = $("pp-copy");
+  try {
+    await navigator.clipboard.writeText($("pp-snippet").textContent);
+    btn.textContent = "Copied";
+  } catch {
+    btn.textContent = "Select and copy";
+  }
+  setTimeout(() => (btn.textContent = "Copy"), 1600);
+});
+
+for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
+setupTheme();
+setupChrome();
+loadRepoStats();
+update();

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="200" viewBox="0 0 495 200" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes problems solved on HackerRank</title>
+  <desc id="desc">212 solved</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .platform { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #1a8a4a; }
+    .total { font: 800 34px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .axis { font: 500 10px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .count { font: 600 11px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .of { fill: #71717a; font-weight: 500; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="199"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="199" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="200" fill="#1a8a4a" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="platform">HACKERRANK SOLVED</text>
+    <text class="handle" y="23" fill="#1a8a4a">alex_codes</text>
+  </g>
+  <g transform="translate(25, 98)">
+    <text class="total">212</text>
+    <text class="small" y="18">problems solved</text>
+  </g>
+  <g class="fade" style="animation-delay:300ms" transform="translate(25, 158)">
+    <text class="label">GLOBAL RANK</text>
+    <text class="value" y="20">#24,310</text>
+  </g><g class="fade" style="animation-delay:380ms" transform="translate(125, 158)">
+    <text class="label">STREAK</text>
+    <text class="value" y="20">12 days</text>
+  </g>
+  <text class="label" x="330" y="50">SOLVED BY BADGE</text>
+  <g transform="translate(0, 60)">
+    <text class="axis" x="322" y="9" text-anchor="end">Problem Sol…</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#f4f4f5"/>
+    <rect class="grow" style="animation-delay:200ms" x="330" y="1" width="105.0" height="10" rx="3" fill="#6b7280"/>
+    <text class="count" x="442" y="10">150</text>
+  </g><g transform="translate(0, 79)">
+    <text class="axis" x="322" y="9" text-anchor="end">C++</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#f4f4f5"/>
+    <rect class="grow" style="animation-delay:270ms" x="330" y="1" width="21.0" height="10" rx="3" fill="#2563eb"/>
+    <text class="count" x="442" y="10">30</text>
+  </g><g transform="translate(0, 98)">
+    <text class="axis" x="322" y="9" text-anchor="end">Python</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#f4f4f5"/>
+    <rect class="grow" style="animation-delay:340ms" x="330" y="1" width="14.0" height="10" rx="3" fill="#15803d"/>
+    <text class="count" x="442" y="10">20</text>
+  </g><g transform="translate(0, 117)">
+    <text class="axis" x="322" y="9" text-anchor="end">SQL</text>
+    <rect x="330" y="1" width="105" height="10" rx="3" fill="#f4f4f5"/>
+    <rect class="grow" style="animation-delay:410ms" x="330" y="1" width="8.4" height="10" rx="3" fill="#c2790a"/>
+    <text class="count" x="442" y="10">12</text>
+  </g>
+</svg>

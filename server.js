@@ -63,6 +63,11 @@ const server = createServer(async (req, res) => {
     if (path.endsWith("/")) path += "index.html";
     // Same short page addresses as vercel.json's rewrites.
     if (path === "/studio") path = "/studio.html";
+    // Clean page addresses, like /leetcode-stats-card for leetcode-stats-card.html (vercel.json cleanUrls).
+    if (!extname(path) && path !== "/") {
+      const page = normalize(join(ROOT, `${path}.html`));
+      if ((await stat(page).catch(() => null))?.isFile()) path = `${path}.html`;
+    }
     const file = normalize(join(ROOT, path));
     const top = path.split("/")[1];
     if (!file.startsWith(ROOT.endsWith(sep) ? ROOT : ROOT + sep) || PRIVATE.has(top)) {
