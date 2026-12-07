@@ -374,3 +374,9 @@ input[type="range"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.studio-faq {
+  margin: 48px 0 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}

@@ -55,6 +55,7 @@ const NOTES = {
   typing: "The typing intro has a see through background, so it fits both GitHub themes. Pick a text color that reads on light and dark.",
   banner: "Banners look best stretched to the full README width: add width=\"100%\" to the img tag. The README generator does this for you.",
   snake: "This card is wide (880px). It looks best on its own row, or with width=\"100%\" on the img tag.",
+  year: "This card is wide (880px). Add &year=2025 to the link for another year; cards keep the last 12 months.",
   skyline: "This card is wide (880px). It looks best on its own row, or with width=\"100%\" on the img tag.",
   terminal: "Write each line as command|answer. Answers can be anything: your rating, skills, goals or a joke.",
   streak: "A streak counts days with at least one submission. It stays alive until the end of the day after your last one.",

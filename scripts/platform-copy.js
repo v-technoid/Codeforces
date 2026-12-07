@@ -5,7 +5,7 @@
 export const COPY = {
   codeforces: {
     slug: "codeforces-stats-card",
-    title: "Codeforces Stats Card for GitHub README | Rating Graph & Rank",
+    title: "Codeforces Rating Badge & Stats Card for GitHub README",
     description:
       "Show your Codeforces rating, rank color, rating graph, solved problems and submission heatmap on your GitHub profile README. Free, live and updated every 30 minutes.",
     h1: "Codeforces stats card for your GitHub README",
@@ -47,7 +47,7 @@ export const COPY = {
   },
   atcoder: {
     slug: "atcoder-stats-card",
-    title: "AtCoder Stats Card for GitHub README | Rating Color & Graph",
+    title: "AtCoder Rating Badge & Stats Card for GitHub README",
     description:
       "Show your AtCoder rating and color, rating history, problems solved and heatmap on your GitHub profile README. Free, live and made for competitive programmers.",
     h1: "AtCoder stats card for your GitHub README",
@@ -68,7 +68,7 @@ export const COPY = {
   },
   codechef: {
     slug: "codechef-stats-card",
-    title: "CodeChef Stats Card for GitHub README | Stars, Rating & Graph",
+    title: "CodeChef Rating Badge & Stats Card for GitHub README",
     description:
       "Put your CodeChef stars, rating, rating graph, global rank and heatmap on your GitHub profile README. Free, live and updated every 30 minutes.",
     h1: "CodeChef stats card for your GitHub README",
@@ -89,7 +89,7 @@ export const COPY = {
   },
   gfg: {
     slug: "geeksforgeeks-stats-card",
-    title: "GeeksforGeeks Stats Card for GitHub README | Score & Solved",
+    title: "GeeksforGeeks (GFG) Stats Card for GitHub README",
     description:
       "Show your GeeksforGeeks coding score, problems solved by difficulty, streak and contest rating on your GitHub profile README. Free and live.",
     h1: "GeeksforGeeks stats card for your GitHub README",
@@ -110,7 +110,7 @@ export const COPY = {
   },
   hackerrank: {
     slug: "hackerrank-stats-card",
-    title: "HackerRank Stats Card for GitHub README | Badges & Stars",
+    title: "HackerRank Badges & Stars Card for GitHub README",
     description:
       "Show your HackerRank badges and stars for Problem Solving, Python, Java, SQL and more on your GitHub profile README. Free, live and no sign up.",
     h1: "HackerRank stats card for your GitHub README",

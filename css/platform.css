@@ -357,3 +357,19 @@
   max-width: 720px;
   margin: 0 auto;
 }
+
+/* The year in review page shows a wide card, so the preview gets more room. */
+.pp-hero-wide {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+}
+
+.pp-hero-wide .pp-stage img,
+.pp-hero-wide .pp-sample {
+  max-width: 880px;
+}
+
+@media (max-width: 900px) {
+  .pp-hero-wide {
+    grid-template-columns: 1fr;
+  }
+}

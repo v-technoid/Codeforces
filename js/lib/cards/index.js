@@ -12,6 +12,7 @@ import { STREAK_FIELDS, renderStreakCard } from "./streak.js";
 import { TROPHY_FIELDS, renderTrophiesCard } from "./trophies.js";
 import { SNAKE_FIELDS, renderSnakeCard } from "./snake.js";
 import { SKYLINE_FIELDS, renderSkylineCard } from "./skyline.js";
+import { YEAR_FIELDS, YEAR_PARAMS, renderYearCard } from "./year.js";
 import { TERMINAL_PARAMS, renderTerminalCard } from "./terminal.js";
 import { BANNER_PARAMS, renderBannerCard } from "./banner.js";
 import { SOCIAL_PARAMS, renderSocialCard } from "./social.js";
@@ -115,6 +116,17 @@ export const CARDS = [
     themed: true,
   },
   {
+    type: "year",
+    group: "codeforces",
+    label: "Year in code",
+    description: "Your coding year on one card: solved, active days, best month",
+    render: renderYearCard,
+    needs: "submissions",
+    fields: YEAR_FIELDS,
+    params: YEAR_PARAMS,
+    themed: true,
+  },
+  {
     type: "contests",
     group: "codeforces",
     label: "Contests",
@@ -215,7 +227,7 @@ export const CARDS = [
 ];
 
 // The Codeforces cards also work for other platforms through `platform=`.
-const ANY_PLATFORM = new Set(["stats", "rating", "solved", "heatmap", "streak", "trophies", "snake", "skyline", "contests", "badge"]);
+const ANY_PLATFORM = new Set(["stats", "rating", "solved", "heatmap", "streak", "trophies", "snake", "skyline", "year", "contests", "badge"]);
 
 for (const card of CARDS) {
   card.params ??= [];

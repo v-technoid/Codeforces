@@ -45,6 +45,7 @@ const SECTIONS = [
   { id: "socials", label: "Connect with me", on: false },
   { id: "cards", label: "Coding stats cards", on: true },
   { id: "snake", label: "Submission snake", on: true },
+  { id: "year", label: "Year in code", on: true },
   { id: "skyline", label: "3D skyline", on: false },
   { id: "combined", label: "All my platforms", on: false },
   { id: "stack", label: "Tech stack", on: false },
@@ -289,6 +290,9 @@ function buildBlocks() {
       case "skyline":
         if (allowed.has("skyline")) blocks.push({ kind: "wide", item: cardItem("skyline") });
         break;
+      case "year":
+        if (allowed.has("year")) blocks.push({ kind: "wide", item: cardItem("year") });
+        break;
       case "combined": {
         const handles = Object.fromEntries(Object.entries(st.combined).filter(([, h]) => h.trim()));
         if (Object.keys(handles).length) blocks.push({ kind: "h2", text: "All my platforms" }, { kind: "row", items: [cardItem("combined", { ...handles, title: "" })] });
@@ -451,6 +455,7 @@ function editorHtml(id) {
         <label class="check"><input type="checkbox" data-k="pairs"${st.pairs ? " checked" : ""} /><span>Two cards per row</span></label>`;
     }
     case "snake":
+    case "year":
     case "skyline": {
       const ok = supportedCards(getPlatform(state.platform)).includes(id);
       return `<p class="hint">${ok ? "Drawn from your last year of submissions. It's wide, so it gets a row of its own." : `${getPlatform(state.platform).name} doesn't share daily submissions, so this needs Codeforces, LeetCode, AtCoder, CodeChef or UVa.`}</p>`;

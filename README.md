@@ -1,6 +1,6 @@
 # Coder Stats Card
 
-Free, live stats cards for your **GitHub profile README** from **LeetCode, Codeforces, AtCoder, CodeChef, GeeksforGeeks, HackerRank** and 7 more coding platforms: ratings, rating graphs, problems solved, streaks, achievements and submission heatmaps. Plus README extras like a header banner, an animated typing intro, a terminal intro, a snake, a 3D skyline, your tech stack and upcoming contests. The cards update on their own, the **GitHub profile README generator** can write your whole page, and the **Profile Studio** adds an animated ASCII art portrait made from your photo.
+Free, live stats cards for your **GitHub profile README** from **LeetCode, Codeforces, AtCoder, CodeChef, GeeksforGeeks, HackerRank** and 7 more coding platforms: ratings, rating graphs, problems solved, streaks, achievements and submission heatmaps. Plus README extras like a header banner, an animated typing intro, a terminal intro, a snake, a 3D skyline, a year in review card, your tech stack and upcoming contests. The cards update on their own, the **GitHub profile README generator** can write your whole page, and the **Profile Studio** adds an animated ASCII art portrait made from your photo.
 
 **Site:** https://coderstatscard.vercel.app · **Profile Studio:** https://coderstatscard.vercel.app/studio
 
@@ -10,10 +10,10 @@ Free, live stats cards for your **GitHub profile README** from **LeetCode, Codef
 
 | Platform | `platform=` | Cards | How it reads your data |
 | -------- | ----------- | ----- | ---------------------- |
-| Codeforces | `codeforces` (default) | profile, rating, solved, heatmap, streak, snake, 3D skyline, achievements, contests, badge | Official API |
-| LeetCode | `leetcode` | profile, rating, solved, heatmap, streak, snake, 3D skyline, achievements, contests, badge | LeetCode's public GraphQL endpoint |
-| AtCoder | `atcoder` | profile, rating, heatmap, streak, snake, 3D skyline, achievements, contests, badge | AtCoder's rating history JSON, plus AtCoder Problems for solved counts and daily submissions |
-| CodeChef | `codechef` | profile, rating, heatmap, streak, snake, 3D skyline, achievements, contests, badge | Public profile page |
+| Codeforces | `codeforces` (default) | profile, rating, solved, heatmap, streak, year in code, snake, 3D skyline, achievements, contests, badge | Official API |
+| LeetCode | `leetcode` | profile, rating, solved, heatmap, streak, year in code, snake, 3D skyline, achievements, contests, badge | LeetCode's public GraphQL endpoint |
+| AtCoder | `atcoder` | profile, rating, heatmap, streak, year in code, snake, 3D skyline, achievements, contests, badge | AtCoder's rating history JSON, plus AtCoder Problems for solved counts and daily submissions |
+| CodeChef | `codechef` | profile, rating, heatmap, streak, year in code, snake, 3D skyline, achievements, contests, badge | Public profile page |
 | GeeksforGeeks | `gfg` | profile, solved, achievements, badge | Public profile page and practice API |
 | HackerRank | `hackerrank` | profile, solved, achievements, badge | HackerRank's website JSON |
 | TopCoder | `topcoder` | profile, achievements, badge | Official members API |
@@ -21,7 +21,7 @@ Free, live stats cards for your **GitHub profile README** from **LeetCode, Codef
 | DMOJ | `dmoj` | profile, rating, achievements, badge | Official API |
 | SPOJ | `spoj` | profile, achievements, badge | Public profile page |
 | Kattis | `kattis` | profile, achievements, badge | Public profile page |
-| UVa Online Judge | `uva` | profile, heatmap, streak, snake, 3D skyline, achievements, badge | uHunt API |
+| UVa Online Judge | `uva` | profile, heatmap, streak, year in code, snake, 3D skyline, achievements, badge | uHunt API |
 | CSES | `cses` | profile, achievements, badge | Public problem set page (use your user number) |
 
 Platforms marked "public profile page" have no API, so their reader can break when the site redesigns its pages. If one stops working, run the check script below and open an issue with its output.
@@ -61,6 +61,7 @@ Pick one with `type`:
 | `heatmap`  | Submissions per day over the last year.                                        |
 | `trophies` | Achievements: trophies from bronze to diamond for peak rating, problems solved, contests, best rank, longest streak and active days, with progress to the next level. Every platform. |
 | `snake`    | A snake winds through your year of submissions and eats each active day. Wide (880px). Codeforces, LeetCode, AtCoder, CodeChef and UVa. |
+| `year`     | Your coding year on one card, like a year in review: problems solved (Codeforces) or submissions, active days, longest streak, busiest month, rating change and a bar per month. `&year=2025` for another year. Wide (880px). |
 | `skyline`  | Your year of submissions as a 3D city, one column per day, rising in a wave. Wide (880px). Same platforms as the snake. |
 | `streak`   | Current and longest run of days with a submission, with a flame that flickers. Codeforces, LeetCode and UVa. |
 | `contests` | Your last five rated contests with rank and rating change.                     |

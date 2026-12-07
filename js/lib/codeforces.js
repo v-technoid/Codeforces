@@ -241,13 +241,23 @@ export function summarizeActivity(submissions, now = new Date()) {
   const weekday = new Date(today * DAY * 1000).getUTCDay();
   const start = today - weekday - 52 * 7;
   const counts = new Array(today - start + 1).fill(0);
-  for (const s of submissions) {
+  // New problems solved per day: a problem counts on the day of its first accepted submission.
+  const solved = new Array(counts.length).fill(0);
+  const seen = new Set();
+  for (let k = submissions.length - 1; k >= 0; k--) {
+    const s = submissions[k]; // oldest first, the API lists newest first
     const i = dayIndex(s.creationTimeSeconds) - start;
     if (i >= 0 && i < counts.length) counts[i]++;
+    if (s.verdict !== "OK") continue;
+    const key = `${s.problem.contestId ?? s.problem.problemsetName ?? "x"}-${s.problem.index}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (i >= 0 && i < counts.length) solved[i]++;
   }
   return {
     start: isoDay(start),
     counts,
+    solved,
     total: counts.reduce((a, b) => a + b, 0),
     activeDays: counts.filter((c) => c > 0).length,
   };

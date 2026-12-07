@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CodeChef Stats Card for GitHub README | Stars, Rating &amp; Graph</title>
+    <title>CodeChef Rating Badge &amp; Stats Card for GitHub README</title>
     <meta name="description" content="Put your CodeChef stars, rating, rating graph, global rank and heatmap on your GitHub profile README. Free, live and updated every 30 minutes." />
     <link rel="canonical" href="https://coderstatscard.vercel.app/codechef-stats-card" />
     <link rel="alternate" hreflang="en" href="https://coderstatscard.vercel.app/codechef-stats-card" />
@@ -25,7 +25,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://coderstatscard.vercel.app/codechef-stats-card","url":"https://coderstatscard.vercel.app/codechef-stats-card","name":"CodeChef Stats Card for GitHub README | Stars, Rating & Graph","description":"Put your CodeChef stars, rating, rating graph, global rank and heatmap on your GitHub profile README. Free, live and updated every 30 minutes.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Coder Stats Card","url":"https://coderstatscard.vercel.app/"},"about":{"@type":"Thing","name":"CodeChef"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coder Stats Card","item":"https://coderstatscard.vercel.app/"},{"@type":"ListItem","position":2,"name":"CodeChef stats card","item":"https://coderstatscard.vercel.app/codechef-stats-card"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://coderstatscard.vercel.app/codechef-stats-card","url":"https://coderstatscard.vercel.app/codechef-stats-card","name":"CodeChef Rating Badge & Stats Card for GitHub README","description":"Put your CodeChef stars, rating, rating graph, global rank and heatmap on your GitHub profile README. Free, live and updated every 30 minutes.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Coder Stats Card","url":"https://coderstatscard.vercel.app/"},"about":{"@type":"Thing","name":"CodeChef"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coder Stats Card","item":"https://coderstatscard.vercel.app/"},{"@type":"ListItem","position":2,"name":"CodeChef stats card","item":"https://coderstatscard.vercel.app/codechef-stats-card"}]}]}</script>
 
     
 
@@ -72,7 +72,7 @@
         </a>
       </header>
 
-      <main class="pp" id="pp" data-platform="codechef" data-name="CodeChef" data-cards="stats,rating,heatmap,streak,snake,skyline,contests,trophies,badge">
+      <main class="pp" id="pp" data-platform="codechef" data-name="CodeChef" data-cards="stats,rating,heatmap,streak,year,snake,skyline,contests,trophies,badge">
         <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>CodeChef</span></nav>
         <section class="pp-hero" style="--plat: #5b4638; --plat-dark: #c9a98f">
           <div class="pp-copy">
@@ -85,7 +85,7 @@
                 <input class="input" id="pp-handle" placeholder="Your CodeChef username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" />
               </label>
               <label class="param"><span class="param-label">Card</span>
-                <select class="input select" id="pp-card"><option value="stats">Profile</option><option value="rating">Rating graph</option><option value="heatmap">Heatmap</option><option value="streak">Streak</option><option value="snake">Snake</option><option value="skyline">3D skyline</option><option value="contests">Contests</option><option value="trophies">Achievements</option><option value="badge">Badge</option></select>
+                <select class="input select" id="pp-card"><option value="stats">Profile</option><option value="rating">Rating graph</option><option value="heatmap">Heatmap</option><option value="streak">Streak</option><option value="year">Year in code</option><option value="snake">Snake</option><option value="skyline">3D skyline</option><option value="contests">Contests</option><option value="trophies">Achievements</option><option value="badge">Badge</option></select>
               </label>
               <label class="param"><span class="param-label">Theme</span>
                 <select class="input select" id="pp-theme"><option value="auto">Auto light and dark</option><option value="light">Light</option><option value="dark">Dark</option><option value="abyss">Abyss</option><option value="ember">Ember</option><option value="frost">Frost</option><option value="dusk">Dusk</option><option value="aurora">Aurora</option><option value="twilight">Twilight</option><option value="paper">Paper</option><option value="transparent">Transparent</option></select>
@@ -117,7 +117,7 @@
         </section>
 
         <section class="pp-section">
-          <h2 class="h2">9 CodeChef cards to choose from</h2>
+          <h2 class="h2">10 CodeChef cards to choose from</h2>
           <div class="pp-gallery">
             <figure class="pp-card" data-pick="stats">
             <span class="pp-sample">
@@ -146,6 +146,13 @@
               <img class="pp-dark" src="/img/samples/codechef-streak-dark.svg" alt="" aria-hidden="true" width="495" height="246" loading="lazy" decoding="async" />
             </span>
             <figcaption><b>Streak</b> Current and longest run of days with a submission</figcaption>
+          </figure>
+            <figure class="pp-card wide" data-pick="year">
+            <span class="pp-sample">
+              <img class="pp-light" src="/img/samples/codechef-year-light.svg" alt="CodeChef year in code card example" width="880" height="330" loading="lazy" decoding="async" />
+              <img class="pp-dark" src="/img/samples/codechef-year-dark.svg" alt="" aria-hidden="true" width="880" height="330" loading="lazy" decoding="async" />
+            </span>
+            <figcaption><b>Year in code</b> Your coding year on one card: solved, active days, best month</figcaption>
           </figure>
             <figure class="pp-card wide" data-pick="snake">
             <span class="pp-sample">
@@ -192,15 +199,18 @@
             <li><b>Copy the code.</b> It's one line of Markdown, or a small HTML block when the theme is on Auto.</li>
             <li><b>Paste it in your profile README.</b> That's the README.md in the repository named after your GitHub username. Commit, and the card shows up right away.</li>
           </ol>
+          <p class="pp-more">New: sum up your CodeChef year on one card with the <a href="/coding-year-in-review">year in review card</a>.</p>
           <p class="pp-more">Want more than one card? The <a href="/?platform=codechef#generator">README generator</a> writes your whole profile, and the <a href="/studio">Profile Studio</a> adds an ASCII portrait, a snake and a 3D skyline.</p>
         </section>
 
         <section class="pp-section">
           <h2 class="h2">Questions about the CodeChef card</h2>
           <div class="faq">
+            <details class="faq-item" open><summary>How often is the data updated?</summary><p>Every 30 minutes, so up to 48 times a day. After a contest or a good day of practice, your CodeChef card catches up within about half an hour, and nobody ever sees numbers older than about an hour. If CodeChef is down for a while, the card keeps showing your last good numbers.</p></details>
             <details class="faq-item"><summary>My card shows an error. What now?</summary><p>CodeChef sometimes changes its profile page. If your card can't be read, report it on GitHub with your username and it gets fixed quickly. Old cards keep showing your last numbers in the meantime.</p></details>
             <details class="faq-item"><summary>Does it show my division?</summary><p>The card shows your stars and rating, which tell people your level at a glance. Your division follows from your rating.</p></details>
-            <details class="faq-item"><summary>How often does the card update?</summary><p>Every 30 minutes, so up to 48 times a day. After a contest or a good day of practice, your CodeChef card catches up on its own, and nobody sees numbers older than about an hour.</p></details>
+            <details class="faq-item"><summary>Can I show how many problems I solved this year?</summary><p>Yes. Pick the &quot;Year in code&quot; card. It sums up your CodeChef year: submissions, active days, longest streak, busiest month and rating change, with a bar for every month. Add &amp;year=2025 to the link for last year.</p></details>
+            <details class="faq-item"><summary>Is there a small badge too?</summary><p>Yes. The Badge card is a one line CodeChef badge in your rating color, the same size as the other badges at the top of a README.</p></details>
             <details class="faq-item"><summary>Is it free? Do I need an account?</summary><p>It's free and open source, with no sign up. You only need your public profile name. Nothing is stored about you.</p></details>
             <details class="faq-item"><summary>Does it follow GitHub dark mode?</summary><p>Yes. Leave the theme on &quot;Auto&quot; and the code uses a light card for light mode and a dark card for dark mode, so it always fits.</p></details>
           </div>
@@ -239,6 +249,7 @@
           <a href="/#build">Cards</a>
           <a href="/#generator">README generator</a>
           <a href="/studio">Profile Studio</a>
+          <a href="/coding-year-in-review">Year in review</a>
           <a href="/#compare">Compare</a>
         </nav>
         <nav class="footer-links" aria-label="Project">

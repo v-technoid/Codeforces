@@ -513,6 +513,23 @@
         <section class="section" id="faq" aria-labelledby="faq-heading">
           <h2 id="faq-heading" class="h2">Questions</h2>
           <div class="faq">
+            <details class="faq-item" open>
+              <summary>How often is the data updated?</summary>
+              <p>
+                Your coding stats refresh every <b>30 minutes</b>, so up to <b>48 times a day</b>. Upcoming contests
+                refresh every 10 minutes, and cards that don't use your stats (banner, typing and terminal intros, tech
+                stack) once a day.
+              </p>
+              <p>
+                In practice: finish a contest or solve a few problems, and your card shows it within about half an hour.
+                Even on a profile nobody has opened for weeks, a visitor never sees numbers older than about an hour.
+                If a coding site is down for a while, your card keeps showing your last good numbers instead of an error.
+              </p>
+              <p>
+                Want a different pace? Add <code>&amp;cache=</code> to a card link with a number of seconds, from 600
+                (10 minutes) to 86400 (once a day).
+              </p>
+            </details>
             <details class="faq-item">
               <summary>How do I add LeetCode stats to my GitHub profile README?</summary>
               <p>
@@ -529,6 +546,15 @@
               </p>
             </details>
             <details class="faq-item">
+              <summary>Is there a year in review card, like a Codeforces or LeetCode wrapped?</summary>
+              <p>
+                Yes. The <b>Year in code</b> card sums up your year on one card: problems solved (or submissions), active
+                days, your longest streak, your busiest month and your rating change, with a bar for every month. It works
+                for Codeforces, LeetCode, AtCoder, CodeChef and UVa. Make one on the
+                <a href="/coding-year-in-review">year in review page</a>.
+              </p>
+            </details>
+            <details class="faq-item">
               <summary>Which coding platforms are supported?</summary>
               <p>
                 Codeforces, LeetCode, AtCoder, CodeChef, GeeksforGeeks, HackerRank, TopCoder, Codewars, DMOJ, SPOJ,
@@ -540,15 +566,6 @@
               <p>
                 It is free and open source, and there is no account or sign up. Every card is a normal image link, so it
                 works in any GitHub README.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>How often do the cards update?</summary>
-              <p>
-                Coding stats refresh every 30 minutes, so up to 48 times a day, and upcoming contests every 10 minutes.
-                Even on a quiet profile, nobody sees numbers older than about an hour. If a coding site is down for a
-                while, your card keeps showing your last numbers instead of an error. You can change the refresh time
-                with the <code>cache</code> option.
               </p>
             </details>
             <details class="faq-item">
@@ -629,6 +646,7 @@
           <a href="#build">Cards</a>
           <a href="#generator">README generator</a>
           <a href="/studio">Profile Studio</a>
+          <a href="/coding-year-in-review">Year in review</a>
           <a href="#compare">Compare</a>
           <a href="#options">URL options</a>
         </nav>
