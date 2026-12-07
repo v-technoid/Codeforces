@@ -49,15 +49,15 @@ export function colorFor(platform, stats, dark) {
 
 // Which cards each platform can fill, given the data it shares.
 const SUPPORT = {
-  codeforces: ["stats", "rating", "solved", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
-  leetcode: ["stats", "rating", "solved", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
-  atcoder: ["stats", "rating", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
-  codechef: ["stats", "rating", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
+  codeforces: ["stats", "rating", "goal", "lastcontest", "solved", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
+  leetcode: ["stats", "rating", "goal", "lastcontest", "solved", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
+  atcoder: ["stats", "rating", "goal", "lastcontest", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
+  codechef: ["stats", "rating", "goal", "lastcontest", "heatmap", "streak", "year", "snake", "skyline", "contests", "trophies", "badge"],
   gfg: ["stats", "solved", "trophies", "badge"],
   hackerrank: ["stats", "solved", "trophies", "badge"],
   topcoder: ["stats", "trophies", "badge"],
   codewars: ["stats", "solved", "trophies", "badge"],
-  dmoj: ["stats", "rating", "trophies", "badge"],
+  dmoj: ["stats", "rating", "goal", "lastcontest", "trophies", "badge"],
   spoj: ["stats", "trophies", "badge"],
   kattis: ["stats", "trophies", "badge"],
   uva: ["stats", "heatmap", "streak", "year", "snake", "skyline", "trophies", "badge"],

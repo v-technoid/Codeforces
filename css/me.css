@@ -1,0 +1,159 @@
+/* Coder page (/me): a public page with all your coding profiles. */
+
+.me-form {
+  max-width: 980px;
+  margin-top: 18px;
+}
+
+.me-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.me-result {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 980px;
+  margin: 18px 0 40px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.me-result > div:first-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 300px;
+}
+
+.me-result code {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me-result-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.me-result [aria-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.me-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 40px 0 18px;
+}
+
+.me-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.me-name {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -0.02em;
+}
+
+.me-bio {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.me-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.me-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.me-chip:hover {
+  border-color: var(--accent);
+}
+
+.me-line {
+  margin: 4px 0 18px;
+  font: 500 14.5px var(--mono);
+  color: var(--muted);
+}
+
+.me-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+
+.me-card {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  border-radius: 14px;
+  transition: transform 0.2s ease;
+}
+
+.me-card:hover {
+  transform: translateY(-3px);
+}
+
+.me-card img {
+  width: 100%;
+  height: auto;
+}
+
+.me-card.is-loading,
+.me-card.is-error {
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.me-card.is-error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.me-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 900px;
+  margin: 28px 0 48px;
+}
+
+@media (max-width: 760px) {
+  .me-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .me-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -7,6 +7,7 @@
 // Vercel runs this file as a serverless function. It has no dependencies.
 import { CodeforcesError, getCardStats } from "../js/lib/codeforces.js";
 import { getAllUpcoming } from "../js/lib/contests.js";
+import { getArticles } from "../js/lib/feeds.js";
 import { getCard, renderErrorCard } from "../js/lib/cards/index.js";
 import { renderPlatformCard } from "../js/lib/cards/platform.js";
 import { parseOptions } from "../js/lib/options.js";
@@ -26,6 +27,8 @@ const CACHE = {
   submissions: LIVE,
   multi: LIVE,
   upcoming: "public, max-age=600, s-maxage=600, stale-while-revalidate=600, stale-if-error=86400",
+  group: LIVE,
+  feed: live(3600), // new posts show up within the hour
   none: "public, max-age=86400, s-maxage=86400",
 };
 
@@ -84,6 +87,27 @@ export default async function handler(req, res) {
       const handles = Object.fromEntries(PLATFORMS.map((p) => [p.id, opts.params[p.id]]).filter(([, h]) => h));
       if (Object.keys(handles).length === 0) return fail("Add at least one handle, like &codeforces=tourist&leetcode=you", 3600);
       data = await fetchMany(handles);
+    }
+
+    if (card.needs === "group") {
+      // Several people on one platform, read a few at a time to be gentle on the site.
+      const site = getPlatform(opts.params.platform) ?? getPlatform("codeforces");
+      const users = [...new Set(opts.params.users)].slice(0, 10);
+      const rows = [];
+      for (let i = 0; i < users.length; i += 3) {
+        const part = await Promise.all(
+          users.slice(i, i + 3).map((handle) =>
+            site.fetch(handle).then((stats) => ({ handle, stats }), (err) => ({ handle, error: err.message })),
+          ),
+        );
+        rows.push(...part);
+      }
+      if (rows.length && rows.every((r) => r.error)) throw new PlatformError(`${site.name} is unavailable right now`, "unavailable");
+      data = { platform: site.id, rows };
+    }
+    if (card.needs === "feed") {
+      if (!opts.params.user) return fail("Add your blog with &source=devto&user=you", 3600);
+      data = await getArticles(opts.params.source, opts.params.user);
     }
 
     return send(card.render(data, renderOptions), CACHE[card.needs]);

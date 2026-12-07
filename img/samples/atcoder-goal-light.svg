@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="210" viewBox="0 0 495 210" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes, rating goal</title>
+  <desc id="desc">Rating 1042, goal next rank</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .big { font: 800 24px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .now { font: 800 26px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .tick { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="209"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="209" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="210" fill="#008000" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="eyebrow">ROAD TO CYAN</text>
+    <text class="handle" y="23" fill="#008000">alex_codes</text>
+  </g>
+  <g transform="translate(470, 40)" text-anchor="end">
+    <text class="big" fill="#00a0a0">1,200</text>
+    <text class="small" y="18">Cyan</text>
+  </g>
+  <g transform="translate(25, 104)">
+    <text class="now" fill="#008000">1,042</text>
+    <text class="text" x="73" y="-1">now · 158 to go</text>
+  </g>
+  <clipPath id="barclip"><rect x="25" y="128" width="445" height="12" rx="6"/></clipPath>
+  <g clip-path="url(#barclip)">
+    <rect x="25" y="128" width="445" height="12" fill="#f4f4f5"/>
+    <rect x="25.0" y="128" width="445.0" height="12" fill="#008000" opacity=".22"/>
+    <rect class="grow" x="25" y="128" width="269.2" height="12" fill="#008000"/>
+  </g>
+  
+  <text class="tick" x="25" y="158">800</text>
+  <text class="tick" x="470" y="158" text-anchor="end">1200</text>
+  <text class="small" x="25" y="192">About 25 contests at your recent pace (+6 a contest)</text>
+</svg>

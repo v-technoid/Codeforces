@@ -36,8 +36,13 @@
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/platform.css" />
     <script type="module" src="/js/platform-page.js"></script>
+    <style>
+      /* cses colors */
+      :root { --accent: #0e7490; --accent-2: #0aa2c0; --accent-3: #1e3a8a; --accent-soft: color-mix(in srgb, #0e7490 14%, transparent); --btn-grad: linear-gradient(115deg, #0e7490 0%, #1e4f9a 100%); --btn-glow: color-mix(in srgb, #0e7490 55%, transparent); --header-line: linear-gradient(90deg, transparent, #0e7490 30%, #0aa2c0 70%, transparent); }
+      :root[data-theme="dark"] { --accent: #45d6ea; --accent-2: #7ee8f5; --accent-3: #8f80ff; --accent-soft: color-mix(in srgb, #45d6ea 14%, transparent); --btn-grad: linear-gradient(115deg, #0f86a6 0%, #2b56b0 100%); --btn-glow: color-mix(in srgb, #0f86a6 55%, transparent); --header-line: linear-gradient(90deg, transparent, #45d6ea 30%, #7ee8f5 70%, transparent); }
+    </style>
   </head>
-  <body>
+  <body class="pp-themed">
     <!-- Made by scripts/build-pages.js. Edit that script or scripts/platform-copy.js, not this file. -->
     <div class="page">
       <header class="site-header" id="site-header">
@@ -107,6 +112,16 @@
               <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
               <pre><code id="pp-snippet"></code></pre>
             </div>
+            <div class="pp-share">
+              <span class="pp-share-text"><b>Share it on LinkedIn or X.</b> They don't show SVG, so download a PNG.</span>
+              <select class="input select" id="pp-size" aria-label="Image size">
+                <option value="square">Square post</option>
+                <option value="wide">Wide post</option>
+                <option value="story">Story</option>
+                <option value="card">Just the card</option>
+              </select>
+              <button class="copy-button" type="button" id="pp-png">Download PNG</button>
+            </div>
           </div>
         </section>
 
@@ -160,6 +175,7 @@
           <div class="pp-anywhere">
             <div><b>Portfolio or website</b><span>Pick "Website" above and paste the HTML. It follows the visitor's light or dark mode, and works in plain HTML, React, Next.js, Astro, WordPress and Webflow.</span></div>
             <div><b>Notion, blogs and docs</b><span>Pick "Image link" and paste it as an image or embed. Notion, Hashnode, Obsidian and most Markdown sites show it.</span></div>
+            <div><b>One line widget</b><span>Paste <code>&lt;script src="https://coderstatscard.vercel.app/widget.js" data-platform="cses" data-username="you" async&gt;&lt;/script&gt;</code> where the card should go. It follows light and dark mode as it changes.</span></div>
             <div><b>Your own design</b><span>Want the numbers, not the card? <code>/api/profile?platform=cses&amp;username=you</code> returns them as JSON, and any website can read it.</span></div>
           </div>
           <p class="pp-source">LinkedIn, X and Medium don't show SVG images, so link to your GitHub profile from there instead.</p>
@@ -212,6 +228,8 @@
           <a href="/#generator">README generator</a>
           <a href="/studio">Profile Studio</a>
           <a href="/coding-year-in-review">Year in review</a>
+          <a href="/resume">README resume</a>
+          <a href="/me">Coder page</a>
           <a href="/#compare">Compare</a>
         </nav>
         <nav class="footer-links" aria-label="Project">

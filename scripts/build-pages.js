@@ -14,7 +14,7 @@ import { renderPlatformCard } from "../js/lib/cards/platform.js";
 import { PLATFORMS, supportedCards } from "../js/lib/platforms/index.js";
 import { samplePlatformStats } from "../js/lib/sample.js";
 import { themes } from "../js/lib/themes.js";
-import { COPY } from "./platform-copy.js";
+import { COPY, PALETTE } from "./platform-copy.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = "https://coderstatscard.vercel.app";
@@ -54,6 +54,17 @@ function sampleImg(platform, type, size, { eager = false, id = "" } = {}) {
               <img class="pp-light" src="${base}-light.svg" alt="${esc(alt)}" width="${size.w}" height="${size.h}" ${load} decoding="async" />
               <img class="pp-dark" src="${base}-dark.svg" alt="" aria-hidden="true" width="${size.w}" height="${size.h}" ${load} decoding="async" />
             </span>`;
+}
+
+/** The page's colors, in the platform's own palette, for light and dark. */
+function paletteStyle(id) {
+  const vars = (c) => `--accent: ${c.a1}; --accent-2: ${c.a2}; --accent-3: ${c.a3}; --accent-soft: color-mix(in srgb, ${c.a1} 14%, transparent); --btn-grad: linear-gradient(115deg, ${c.btn[0]} 0%, ${c.btn[1]} 100%); --btn-glow: color-mix(in srgb, ${c.btn[0]} 55%, transparent); --header-line: linear-gradient(90deg, transparent, ${c.a1} 30%, ${c.a2} 70%, transparent);`;
+  const p = PALETTE[id];
+  return `<style>
+      /* ${id} colors */
+      :root { ${vars(p.light)} }
+      :root[data-theme="dark"] { ${vars(p.dark)} }
+    </style>`;
 }
 
 function page(platform, sizes) {
@@ -134,8 +145,9 @@ function page(platform, sizes) {
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/platform.css" />
     <script type="module" src="/js/platform-page.js"></script>
+    ${paletteStyle(platform.id)}
   </head>
-  <body>
+  <body class="pp-themed">
     <!-- Made by scripts/build-pages.js. Edit that script or scripts/platform-copy.js, not this file. -->
     <div class="page">
       ${HEADER}
@@ -171,6 +183,16 @@ function page(platform, sizes) {
             <div class="pp-code">
               <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
               <pre><code id="pp-snippet"></code></pre>
+            </div>
+            <div class="pp-share">
+              <span class="pp-share-text"><b>Share it on LinkedIn or X.</b> They don't show SVG, so download a PNG.</span>
+              <select class="input select" id="pp-size" aria-label="Image size">
+                <option value="square">Square post</option>
+                <option value="wide">Wide post</option>
+                <option value="story">Story</option>
+                <option value="card">Just the card</option>
+              </select>
+              <button class="copy-button" type="button" id="pp-png">Download PNG</button>
             </div>
           </div>
         </section>
@@ -212,6 +234,7 @@ function page(platform, sizes) {
           <div class="pp-anywhere">
             <div><b>Portfolio or website</b><span>Pick "Website" above and paste the HTML. It follows the visitor's light or dark mode, and works in plain HTML, React, Next.js, Astro, WordPress and Webflow.</span></div>
             <div><b>Notion, blogs and docs</b><span>Pick "Image link" and paste it as an image or embed. Notion, Hashnode, Obsidian and most Markdown sites show it.</span></div>
+            <div><b>One line widget</b><span>Paste <code>&lt;script src="https://coderstatscard.vercel.app/widget.js" data-platform="${platform.id}" data-username="you" async&gt;&lt;/script&gt;</code> where the card should go. It follows light and dark mode as it changes.</span></div>
             <div><b>Your own design</b><span>Want the numbers, not the card? <code>/api/profile?platform=${platform.id}&amp;username=you</code> returns them as JSON, and any website can read it.</span></div>
           </div>
           <p class="pp-source">LinkedIn, X and Medium don't show SVG images, so link to your GitHub profile from there instead.</p>
@@ -346,6 +369,16 @@ function yearPage(sizesById) {
               <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
               <pre><code id="pp-snippet"></code></pre>
             </div>
+            <div class="pp-share">
+              <span class="pp-share-text"><b>Share it on LinkedIn or X.</b> They don't show SVG, so download a PNG.</span>
+              <select class="input select" id="pp-size" aria-label="Image size">
+                <option value="square">Square post</option>
+                <option value="wide">Wide post</option>
+                <option value="story">Story</option>
+                <option value="card">Just the card</option>
+              </select>
+              <button class="copy-button" type="button" id="pp-png">Download PNG</button>
+            </div>
           </div>
         </section>
 
@@ -376,6 +409,7 @@ function yearPage(sizesById) {
           <div class="pp-anywhere">
             <div><b>Portfolio or website</b><span>Pick "Website" above and paste the HTML. It follows the visitor's light or dark mode, and works in plain HTML, React, Next.js, Astro, WordPress and Webflow.</span></div>
             <div><b>Notion, blogs and docs</b><span>Pick "Image link" and paste it as an image or embed. Notion, Hashnode, Obsidian and most Markdown sites show it.</span></div>
+            <div><b>One line widget</b><span>Paste <code>&lt;script src="https://coderstatscard.vercel.app/widget.js" data-platform="codeforces" data-username="you" async&gt;&lt;/script&gt;</code> where the card should go. It follows light and dark mode as it changes.</span></div>
             <div><b>Your own design</b><span>Want the numbers, not the card? <code>/api/profile?platform=codeforces&amp;username=you</code> returns them as JSON, and any website can read it.</span></div>
           </div>
           <p class="pp-source">LinkedIn, X and Medium don't show SVG images, so link to your GitHub profile from there instead.</p>
@@ -403,18 +437,248 @@ function yearPage(sizesById) {
 `;
 }
 
+/* ---------- Tool pages: /resume and /me ---------- */
+
+/** A page with the shared header and footer around its own content. */
+function toolPage({ slug, title, description, ogTitle, body, script, css = [], index = true }) {
+  const url = `${SITE}/${slug}`;
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}" />
+    <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en" href="${url}" />
+    <link rel="alternate" hreflang="x-default" href="${url}" />
+    <meta name="robots" content="${index ? "index, follow" : "noindex, follow"}" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5fc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coder Stats Card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="${esc(ogTitle ?? title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${SITE}/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(ogTitle ?? title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${SITE}/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: ogTitle ?? title, url, description, applicationCategory: "DeveloperApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } })}</script>
+
+    ${HEAD_THEME}
+
+    <script defer src="/js/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
+${css.map((c) => `    <link rel="stylesheet" href="${c}" />`).join("\n")}
+    <script type="module" src="${script}"></script>
+  </head>
+  <body>
+    <!-- Made by scripts/build-pages.js. Edit that script, not this file. -->
+    <div class="page">
+      ${HEADER}
+${body}
+      ${FOOTER}
+    </div>
+  </body>
+</html>
+`;
+}
+
+const RESUME_BODY = `
+      <main class="pp rs" id="rs">
+        <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>README resume</span></nav>
+        <section class="rs-intro">
+          <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>New</b> resume for your GitHub profile</p>
+          <h1 class="pp-title">GitHub README resume <span class="grad-text">generator</span></h1>
+          <p class="pp-lede">Fill in the form and get a clean resume in Markdown for your GitHub profile README: experience, projects, skills, education, live coding badges and your latest articles. It also gives you one plain line of your ratings for a PDF resume. Free, no sign up, and your details stay in this browser.</p>
+          <div class="rs-actions"><button type="button" class="button" id="rs-example">Fill with an example</button><button type="button" class="button" id="rs-clear">Start empty</button></div>
+        </section>
+
+        <div class="rs-layout">
+          <form class="rs-form" id="rs-form" autocomplete="off" onsubmit="return false">
+            <fieldset class="rs-box"><legend>About you</legend>
+              <div class="rs-grid">
+                <label class="param"><span class="param-label">Name</span><input class="input" data-k="name" placeholder="Alex Kumar" /></label>
+                <label class="param"><span class="param-label">Headline</span><input class="input" data-k="headline" placeholder="Software engineer and competitive programmer" /></label>
+                <label class="param"><span class="param-label">Location</span><input class="input" data-k="location" placeholder="Bengaluru, India" /></label>
+                <label class="param"><span class="param-label">Looking for (optional)</span><input class="input" data-k="open" placeholder="Open to SDE roles from 2027" /></label>
+                <label class="param rs-wide"><span class="param-label">About me</span><textarea class="input textarea" rows="3" data-k="about" placeholder="Two or three lines about what you build and enjoy."></textarea></label>
+              </div>
+              <label class="check"><input type="checkbox" data-k="center" /><span>Center the top of the resume</span></label>
+            </fieldset>
+
+            <fieldset class="rs-box"><legend>Contact</legend>
+              <div class="rs-grid">
+                <label class="param"><span class="param-label">Email</span><input class="input" data-k="email" placeholder="you@example.com" /></label>
+                <label class="param"><span class="param-label">Website</span><input class="input" data-k="website" placeholder="you.dev" /></label>
+                <label class="param"><span class="param-label">LinkedIn</span><input class="input" data-k="linkedin" placeholder="Username or profile link" /></label>
+                <label class="param"><span class="param-label">GitHub</span><input class="input" data-k="github" placeholder="Your GitHub username" /></label>
+                <label class="param"><span class="param-label">X</span><input class="input" data-k="x" placeholder="Username" /></label>
+                <label class="param"><span class="param-label">PDF resume link (optional)</span><input class="input" data-k="resumePdf" placeholder="Link to your PDF" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="rs-box"><legend>Experience</legend><div id="rs-experience"></div></fieldset>
+            <fieldset class="rs-box"><legend>Projects</legend><div id="rs-projects"></div></fieldset>
+
+            <fieldset class="rs-box"><legend>Skills</legend>
+              <div class="rs-grid">
+                <label class="param"><span class="param-label">Languages</span><input class="input" data-k="languages" placeholder="C++, Python, TypeScript" /></label>
+                <label class="param"><span class="param-label">Frameworks</span><input class="input" data-k="frameworks" placeholder="React, Node.js" /></label>
+                <label class="param"><span class="param-label">Tools</span><input class="input" data-k="tools" placeholder="Git, Docker, PostgreSQL" /></label>
+                <label class="param"><span class="param-label">Show skills as</span><select class="input select" data-k="skillStyle"><option value="badges">Small badges</option><option value="card">One tech stack card</option><option value="text">Plain text</option></select></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="rs-box"><legend>Education</legend><div id="rs-education"></div></fieldset>
+
+            <fieldset class="rs-box"><legend>Achievements</legend>
+              <label class="param rs-wide"><span class="param-label">One per line</span><textarea class="input textarea" rows="3" data-k="achievements" placeholder="ICPC Asia Regionals 2025: rank 38"></textarea></label>
+            </fieldset>
+
+            <fieldset class="rs-box"><legend>Coding profiles</legend>
+              <p class="small">Live badges that update every 30 minutes, plus your two main profile cards.</p>
+              <div class="rs-grid" id="rs-coding"></div>
+            </fieldset>
+
+            <fieldset class="rs-box"><legend>Latest articles</legend>
+              <div class="rs-grid">
+                <label class="param"><span class="param-label">Where you write</span><select class="input select" data-k="articles.source" id="rs-art-source"></select></label>
+                <label class="param"><span class="param-label">Username, blog or feed</span><input class="input" data-k="articles.user" placeholder="Leave empty to skip" /></label>
+              </div>
+              <label class="check"><input type="checkbox" data-k="articles.links" /><span>Also list them as clickable links (GitHub Action)</span></label>
+              <div id="rs-workflow" hidden>
+                <p class="small">Save this as <code>.github/workflows/blog-posts.yml</code> in your profile repository. It writes your latest posts into the README as links every 6 hours.</p>
+                <pre class="rs-yaml" id="rs-yaml"></pre>
+                <button type="button" class="copy-button" id="rs-copy-yaml">Copy the workflow</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="rs-out">
+            <div class="rs-out-top">
+              <div class="embed-tabs" role="tablist" aria-label="View">
+                <button type="button" role="tab" class="embed-tab" data-rs-tab="preview" aria-selected="true">Preview</button>
+                <button type="button" role="tab" class="embed-tab" data-rs-tab="code" aria-selected="false">Markdown</button>
+              </div>
+              <div class="rs-buttons"><button type="button" class="copy-button" id="rs-copy">Copy Markdown</button><button type="button" class="copy-button" id="rs-download">Download README.md</button></div>
+            </div>
+            <div class="rs-preview gh-body" id="rs-preview"></div>
+            <div id="rs-code-box" hidden><pre class="rs-code"><code id="rs-code"></code></pre></div>
+            <div class="rs-line-box">
+              <div><b>For your PDF resume</b><span class="small">One plain line of your ratings, read live.</span></div>
+              <p id="rs-line"></p>
+              <button type="button" class="copy-button" id="rs-copy-line">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="pp-section">
+          <h2 class="h2">Questions about the README resume</h2>
+          <div class="faq">
+            <details class="faq-item" open><summary>Where do I paste it?</summary><p>In the README.md of the repository named after your GitHub username. GitHub shows that README at the top of your profile. You can also paste it into any Markdown page, like a portfolio built with Astro or a Notion page.</p></details>
+            <details class="faq-item"><summary>How often is the data updated?</summary><p>The coding badges and profile cards refresh every 30 minutes, and the latest articles card every hour. The rest of the resume is plain text that changes only when you edit it.</p></details>
+            <details class="faq-item"><summary>Is my information saved or sent anywhere?</summary><p>No. Everything stays in this browser, saved so a reload doesn't lose your work. The only requests are the ones that read your public coding profiles for the ratings line.</p></details>
+            <details class="faq-item"><summary>Can my latest articles show up automatically?</summary><p>Yes, two ways. The articles card shows your five newest posts from dev.to, Medium, Hashnode, Substack or any RSS feed and updates every hour. For clickable titles, add the small GitHub Action shown under "Latest articles": it writes the links into your README every 6 hours.</p></details>
+          </div>
+        </section>
+      </main>`;
+
+const ME_BODY = `
+      <main class="pp me" id="me">
+        <section id="me-form-box">
+          <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>Coder page</span></nav>
+          <div class="rs-intro">
+            <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>New</b> one link for every coding profile</p>
+            <h1 class="pp-title">All your coding profiles <span class="grad-text">in one link</span></h1>
+            <p class="pp-lede">Make a public page with your Codeforces, LeetCode, AtCoder, CodeChef and other profiles, live and in one place. Put the link in your resume, LinkedIn bio or email signature. No account: the whole page lives in the link.</p>
+          </div>
+          <form class="rs-form me-form" id="me-form" autocomplete="off" onsubmit="return false">
+            <fieldset class="rs-box"><legend>You</legend>
+              <div class="rs-grid">
+                <label class="param"><span class="param-label">Name</span><input class="input" id="me-name" placeholder="Alex Kumar" maxlength="60" /></label>
+                <label class="param"><span class="param-label">One line about you</span><input class="input" id="me-bio" placeholder="Competitive programmer, final year at NIT Trichy" maxlength="200" /></label>
+              </div>
+            </fieldset>
+            <fieldset class="rs-box"><legend>Coding profiles</legend><div class="rs-grid me-grid" id="me-handles"></div></fieldset>
+            <fieldset class="rs-box"><legend>Links</legend><div class="rs-grid" id="me-links"></div></fieldset>
+          </form>
+          <div class="me-result">
+            <div><b>Your link</b><code id="me-link"></code></div>
+            <div class="me-result-buttons"><button type="button" class="copy-button" id="me-copy">Copy link</button><a class="button button-primary" id="me-open" href="/me">Open my page</a></div>
+          </div>
+        </section>
+
+        <section id="me-profile" hidden>
+          <div class="me-head">
+            <img class="me-avatar" id="me-avatar" alt="" width="96" height="96" hidden />
+            <div>
+              <h1 class="me-name" id="me-name-out"></h1>
+              <p class="me-bio" id="me-bio-out"></p>
+              <div class="me-chips" id="me-chips"></div>
+            </div>
+          </div>
+          <p class="me-line" id="me-line" hidden></p>
+          <div class="me-cards" id="me-cards"></div>
+          <div class="me-tools">
+            <div class="pp-code">
+              <div class="pp-code-top"><span>These profiles on your GitHub README</span><button class="copy-button" type="button" id="me-copy-readme">Copy</button></div>
+              <pre><code id="me-readme"></code></pre>
+            </div>
+            <div class="pp-share"><span class="pp-share-text"><b>Share on LinkedIn or X.</b> A square image of all your profiles.</span><button class="copy-button" type="button" id="me-share">Download PNG</button></div>
+            <p class="small">Stats refresh every 30 minutes. <a href="/me">Make your own page</a>.</p>
+          </div>
+        </section>
+      </main>`;
+
 const allSizes = {};
 for (const platform of PLATFORMS) {
   allSizes[platform.id] = samples(platform);
   writeFileSync(`${ROOT}/${COPY[platform.id].slug}.html`, page(platform, allSizes[platform.id]));
 }
 writeFileSync(`${ROOT}/${YEAR_SLUG}.html`, yearPage(allSizes));
+writeFileSync(
+  `${ROOT}/resume.html`,
+  toolPage({
+    slug: "resume",
+    title: "GitHub README Resume Generator: Markdown Resume for Your Profile",
+    ogTitle: "GitHub README resume generator",
+    description: "Make a Markdown resume for your GitHub profile README: experience, projects, skills, education, live coding badges and your latest articles. Free, no sign up, private.",
+    body: RESUME_BODY,
+    script: "/js/resume.js",
+    css: ["/css/resume.css"],
+  }),
+);
+writeFileSync(
+  `${ROOT}/me.html`,
+  toolPage({
+    slug: "me",
+    title: "All Your Coding Profiles in One Link | Coder Stats Card",
+    ogTitle: "All your coding profiles in one link",
+    description: "One free public page with your Codeforces, LeetCode, AtCoder, CodeChef and other coding profiles, live. Put the link in your resume or LinkedIn bio. No sign up.",
+    body: ME_BODY,
+    script: "/js/me.js",
+    css: ["/css/resume.css", "/css/me.css"],
+  }),
+);
 
 // Sitemap: the home page, the Studio and every platform page.
 const urls = [
   ["", "1.0"],
   ["studio", "0.9"],
   [YEAR_SLUG, "0.9"],
+  ["resume", "0.9"],
+  ["me", "0.8"],
   ...PLATFORMS.map((p) => [COPY[p.id].slug, "0.8"]),
 ];
 writeFileSync(

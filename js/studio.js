@@ -10,6 +10,7 @@ import { fromCodeforces } from "./lib/platforms/codeforces.js";
 import { getPlatform, PLATFORMS, supportedCards, tierFor } from "./lib/platforms/index.js";
 import { SITE_NAME } from "./lib/site.js";
 import { themes, themeList } from "./lib/themes.js";
+import { BLOG_MARKERS, blogWorkflow, FEED_SOURCES, rssFor } from "./lib/feeds.js";
 import { brightnessGrid, gridToLines, parseInfo, PRESETS, RAMPS, renderPortraitSvg, rowsFor } from "./lib/ascii.js";
 import {
   $,
@@ -49,6 +50,7 @@ const SECTIONS = [
   { id: "skyline", label: "3D skyline", on: false },
   { id: "combined", label: "All my platforms", on: false },
   { id: "stack", label: "Tech stack", on: false },
+  { id: "articles", label: "Latest articles", on: false },
   { id: "upcoming", label: "Upcoming contests", on: false },
   { id: "footer", label: "Footer wave", on: true },
 ];
@@ -93,6 +95,7 @@ const st = {
   pairs: true,
   combined: { codeforces: "", leetcode: "", atcoder: "", codechef: "" },
   stack: defaultParams(getCard("stack")).items,
+  articles: { source: "devto", user: "", links: true },
   sites: [...DEFAULT_SITES],
   footer: "Thanks for stopping by",
   portrait: {
@@ -301,6 +304,12 @@ function buildBlocks() {
       case "stack":
         blocks.push({ kind: "h2", text: "Tech stack" }, { kind: "row", items: [cardItem("stack", { items: st.stack })] });
         break;
+      case "articles": {
+        const user = st.articles.user.trim();
+        blocks.push({ kind: "h2", text: "Latest articles" }, { kind: "row", items: [cardItem("articles", { source: st.articles.source, user: user || "you", count: 5, title: "Latest articles" })] });
+        if (st.articles.links && user) blocks.push({ kind: "raw", text: BLOG_MARKERS, note: "Your latest posts appear here as links once the GitHub Action runs." });
+        break;
+      }
       case "upcoming":
         blocks.push({ kind: "h2", text: "Upcoming contests" }, { kind: "row", items: [cardItem("upcoming", { sites: st.sites.length ? st.sites : DEFAULT_SITES })] });
         break;
@@ -343,6 +352,7 @@ function toMarkdown(blocks) {
     else if (b.kind === "portrait") out.push(portraitHtml());
     else if (b.kind === "center") out.push(`<div align="center">\n\n${b.items.map((i) => itemHtml(i, null)).join("\n\n")}\n\n</div>`);
     else if (b.kind === "h2") out.push(`## ${b.text}`);
+    else if (b.kind === "raw") out.push(b.text);
     else if (b.kind === "links") out.push(`<p align="center">\n${b.items.map((i) => `  ${itemHtml(i, null)}`).join("\n")}\n</p>`);
     else if (b.kind === "row") {
       const width = b.items.length > 1 ? "49%" : null;
@@ -384,6 +394,7 @@ function previewHtml(blocks) {
       }
       if (b.kind === "center") return `<div class="gh-center">${b.items.map((i) => previewImg(i)).join("")}</div>`;
       if (b.kind === "h2") return `<div class="gh-h2">${esc(b.text)}</div>`;
+      if (b.kind === "raw") return `<p class="gh-note">${esc(b.note ?? "")}</p>`;
       if (b.kind === "links") return `<p class="gh-links">${b.items.map((i) => previewImg(i)).join("")}</p>`;
       if (b.kind === "row") return `<div class="gh-row">${b.items.map((i) => previewImg(i, b.items.length > 1 ? "49%" : null)).join("")}</div>`;
       return "";
@@ -464,6 +475,15 @@ function editorHtml(id) {
       return `${["codeforces", "leetcode", "atcoder", "codechef"].map((p) => `<label class="gen-link"><span>${getPlatform(p).name}</span><input class="input" data-combined="${p}" value="${esc(st.combined[p])}" placeholder="Handle" autocomplete="off" spellcheck="false" maxlength="40" /></label>`).join("")}`;
     case "stack":
       return field("Languages and tools", input("stack", st.stack.join(", ")), "Separate them with commas.");
+    case "articles": {
+      const A = st.articles;
+      const src = FEED_SOURCES.find((s) => s.value === A.source) ?? FEED_SOURCES[0];
+      const rss = rssFor(A.source, A.user);
+      return `${field("Where you write", `<select class="input select" data-k="articles.source">${FEED_SOURCES.map((s) => `<option value="${s.value}"${s.value === A.source ? " selected" : ""}>${s.label}</option>`).join("")}</select>`)}
+        ${field(src.label === "Any RSS feed" ? "Feed address" : "Your name there", input("articles.user", A.user, `placeholder="${esc(src.hint)}" autocomplete="off" spellcheck="false" maxlength="200"`), "The card shows your five newest posts and updates every hour.")}
+        <label class="check"><input type="checkbox" data-k="articles.links"${A.links ? " checked" : ""} /><span>Also list them as clickable links</span></label>
+        ${A.links && rss ? `<p class="hint">GitHub images can't be clicked title by title, so a small GitHub Action writes the links into your README every 6 hours. Save this as <code>.github/workflows/blog-posts.yml</code> in your profile repository:</p><pre class="st-yaml">${esc(blogWorkflow(rss))}</pre><button class="copy-button" type="button" data-copy-yaml>Copy the workflow</button>` : A.links ? `<p class="hint">Add your name above to get the GitHub Action for clickable links.</p>` : ""}`;
+    }
     case "upcoming":
       return `<div class="st-checks">${DEFAULT_SITES.map((s) => `<label class="check"><input type="checkbox" data-site="${s}"${st.sites.includes(s) ? " checked" : ""} /><span>${siteInfo(s).name}</span></label>`).join("")}</div>`;
     case "footer":
@@ -492,6 +512,12 @@ function renderSections() {
     })
     .join("");
   syncPortraitControls();
+}
+
+/** Redraws the articles editor (its workflow depends on the source and name). */
+function renderArticlesEditor() {
+  const box = document.querySelector('[data-editor="articles"]');
+  if (box) box.innerHTML = editorHtml("articles");
 }
 
 function syncPortraitControls() {
@@ -573,6 +599,12 @@ function setByKey(key, el) {
     case "footer":
       st.footer = value;
       break;
+    case "articles.source":
+    case "articles.user":
+    case "articles.links":
+      st.articles[key.split(".")[1]] = value;
+      if (key !== "articles.user") renderArticlesEditor();
+      break;
     case "portrait.cols":
     case "portrait.contrast":
     case "portrait.brightness":
@@ -624,8 +656,20 @@ function setupEvents() {
     else if (el.dataset.site) st.sites = DEFAULT_SITES.filter((s) => (s === el.dataset.site ? el.checked : st.sites.includes(s)));
     else if (el.id === "st-photo") loadPhoto(el.files[0]);
     else if (el.dataset.k && (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "color")) setByKey(el.dataset.k, el);
+    else if (el.dataset.k === "articles.user") renderArticlesEditor();
     else return;
     render();
+  });
+  list.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-copy-yaml]");
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(blogWorkflow(rssFor(st.articles.source, st.articles.user)));
+      btn.textContent = "Copied";
+    } catch {
+      btn.textContent = "Select the text and copy it";
+    }
+    setTimeout(() => (btn.textContent = "Copy the workflow"), 1600);
   });
   list.addEventListener("click", (e) => {
     const open = e.target.closest("[data-open]");

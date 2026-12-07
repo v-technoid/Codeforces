@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="495" height="210" viewBox="0 0 495 210" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">alex_codes, last contest</title>
+  <desc id="desc">Codeforces Contest 131: +16, rating 1517</desc>
+  <style>
+    .eyebrow { font: 700 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 1.6px; fill: #18181b; opacity: .85; }
+    .handle { font: 700 17px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .label { font: 600 9.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .8px; fill: #71717a; }
+    .value { font: 700 15px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .text { font: 500 12px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .small { font: 500 10.5px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #71717a; }
+    .none { font-weight: 500; fill: #71717a; opacity: .7; }
+    
+    .contest { font: 700 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; fill: #3f3f46; }
+    .delta { font: 800 44px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -1px; }
+    .chip { font: 700 11px 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    
+  </style>
+  <defs><clipPath id="card"><rect x="0.5" y="0.5" rx="10" width="494" height="209"/></clipPath></defs>
+  <rect x="0.5" y="0.5" rx="10" width="494" height="209" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="0" y="0" width="4" height="210" fill="#03a89e" clip-path="url(#card)"/>
+  <g transform="translate(25, 32)">
+    <text class="eyebrow">LAST CONTEST</text>
+    <text class="handle" y="23" fill="#03a89e">alex_codes</text>
+  </g>
+  <text class="contest" x="25" y="88">Codeforces Contest 131</text>
+  <text class="small" x="25" y="104">8 Oct 2026 · rank 2,007</text>
+  <text class="delta" x="25" y="152" fill="#15803d">+16</text>
+  <g transform="translate(117, 132)">
+    <text class="label">RATING</text>
+    <text class="value" y="20"><tspan fill="#03a89e">1,501</tspan><tspan fill="#71717a"> → </tspan><tspan fill="#03a89e">1,517</tspan></text>
+  </g>
+  <text class="small" x="25" y="192">Specialist</text>
+  <polyline class="draw" pathLength="1" points="330.0,157.3 345.6,158.3 361.1,167.0 376.7,170.0 392.2,150.7 407.8,152.2 423.3,148.7 438.9,152.7 454.4,144.1 470.0,136.0" fill="none" stroke="#03a89e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="470" cy="136.0" r="3.2" fill="#03a89e"/>
+</svg>

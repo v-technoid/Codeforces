@@ -13,6 +13,9 @@ import { TROPHY_FIELDS, renderTrophiesCard } from "./trophies.js";
 import { SNAKE_FIELDS, renderSnakeCard } from "./snake.js";
 import { SKYLINE_FIELDS, renderSkylineCard } from "./skyline.js";
 import { YEAR_FIELDS, YEAR_PARAMS, renderYearCard } from "./year.js";
+import { GOAL_FIELDS, GOAL_PARAMS, LAST_FIELDS, renderGoalCard, renderLastContestCard } from "./goal.js";
+import { LEADERBOARD_FIELDS, LEADERBOARD_PARAMS, renderLeaderboardCard } from "./leaderboard.js";
+import { ARTICLES_FIELDS, ARTICLES_PARAMS, renderArticlesCard } from "./articles.js";
 import { TERMINAL_PARAMS, renderTerminalCard } from "./terminal.js";
 import { BANNER_PARAMS, renderBannerCard } from "./banner.js";
 import { SOCIAL_PARAMS, renderSocialCard } from "./social.js";
@@ -127,6 +130,27 @@ export const CARDS = [
     themed: true,
   },
   {
+    type: "goal",
+    group: "codeforces",
+    label: "Goal",
+    description: "Road to your next rank: a progress bar and contests to go",
+    render: renderGoalCard,
+    needs: "handle",
+    fields: GOAL_FIELDS,
+    params: GOAL_PARAMS,
+    themed: true,
+  },
+  {
+    type: "lastcontest",
+    group: "codeforces",
+    label: "Last contest",
+    description: "Your latest round: rating change, rank and new rank",
+    render: renderLastContestCard,
+    needs: "handle",
+    fields: LAST_FIELDS,
+    themed: true,
+  },
+  {
     type: "contests",
     group: "codeforces",
     label: "Contests",
@@ -213,6 +237,28 @@ export const CARDS = [
     themed: true,
   },
   {
+    type: "leaderboard",
+    group: "extra",
+    label: "Leaderboard",
+    description: "Up to ten friends or club members on one platform, ranked",
+    render: renderLeaderboardCard,
+    needs: "group",
+    fields: LEADERBOARD_FIELDS,
+    params: LEADERBOARD_PARAMS,
+    themed: true,
+  },
+  {
+    type: "articles",
+    group: "extra",
+    label: "Latest articles",
+    description: "Your five newest posts from dev.to, Medium, Hashnode or any blog feed",
+    render: renderArticlesCard,
+    needs: "feed",
+    fields: ARTICLES_FIELDS,
+    params: ARTICLES_PARAMS,
+    themed: true,
+  },
+  {
     // Used by the README generator's "Connect with me" row; not listed in the builder.
     type: "social",
     group: "hidden",
@@ -227,7 +273,7 @@ export const CARDS = [
 ];
 
 // The Codeforces cards also work for other platforms through `platform=`.
-const ANY_PLATFORM = new Set(["stats", "rating", "solved", "heatmap", "streak", "trophies", "snake", "skyline", "year", "contests", "badge"]);
+const ANY_PLATFORM = new Set(["stats", "rating", "solved", "heatmap", "streak", "trophies", "snake", "skyline", "year", "goal", "lastcontest", "contests", "badge"]);
 
 for (const card of CARDS) {
   card.params ??= [];

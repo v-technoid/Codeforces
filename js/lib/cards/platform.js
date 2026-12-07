@@ -1,6 +1,7 @@
 // Cards for any platform, drawn from the shared stats shape (see ../platforms/index.js).
 // Codeforces keeps its own detailed cards; every other platform uses these.
 import { renderYearCard } from "./year.js";
+import { renderGoalCard, renderLastContestCard } from "./goal.js";
 import { colorFor, getPlatform, nextTierFor, tierFor } from "../platforms/index.js";
 import { renderContestsCard } from "./contests.js";
 import { renderHeatmapCard } from "./heatmap.js";
@@ -281,6 +282,10 @@ export function renderPlatformCard(type, platformId, p, options) {
       return renderSnakeCard(asRatings(p), { ...shared, eyebrow: `${NAME} SNAKE` });
     case "skyline":
       return renderSkylineCard(asRatings(p), { ...shared, eyebrow: `${NAME} YEAR IN 3D` });
+    case "goal":
+      return renderGoalCard(asRatings(p), shared);
+    case "lastcontest":
+      return renderLastContestCard(asRatings(p), shared);
     case "year":
       return renderYearCard(asRatings(p), { ...shared, eyebrow: `${NAME} YEAR IN CODE` });
     case "solved":

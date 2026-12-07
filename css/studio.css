@@ -380,3 +380,24 @@ input[type="range"] {
   padding-top: 40px;
   border-top: 1px solid var(--line);
 }
+
+.st-yaml {
+  max-height: 220px;
+  margin: 8px 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+  font: 12px/1.5 var(--mono);
+  white-space: pre;
+}
+
+.gh-note {
+  margin: 4px 0 16px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}

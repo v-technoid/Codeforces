@@ -186,6 +186,16 @@ const { stats } = await res.json(); // stats.rating, stats.solved, stats.activit
 
 LinkedIn, X and Medium don't display SVG images, so link to your GitHub profile from those.
 
+## More tools
+
+* **README resume** (`/resume`): fill in a form and get a Markdown resume for your profile README, with live coding badges, your latest articles and a plain text line of your ratings for PDF resumes. Saved only in your browser.
+* **Coder page** (`/me`): one public link with all your coding profiles, like `/me?name=Alex&codeforces=tourist&leetcode=neal_wu`. No account, the page lives in the link.
+* **Year in review** (`/coding-year-in-review`): the Year in code card for any supported platform.
+* **Share images**: every platform page can download a card as a PNG in post, wide or story size for LinkedIn, X and Instagram, which don't show SVG.
+* **Widget**: `<script src="https://coderstatscard.vercel.app/widget.js" data-platform="leetcode" data-username="you" async></script>` puts a card on any website, switching with light and dark mode.
+
+New cards: `goal` (road to your next rank, `&target=2100`), `lastcontest` (your latest round), `leaderboard` (`&platform=codeforces&users=a,b,c&title=Our+club`) and `articles` (`&source=devto|medium|hashnode|substack|rss&user=you`). GitHub images can't be clicked title by title, so for clickable article links the Studio and the resume page give you a ready GitHub Action ([blog-post-workflow](https://github.com/gautamkrishnar/blog-post-workflow)) that writes them into your README every 6 hours.
+
 ## Platform pages
 
 Every platform has its own page, like `/leetcode-stats-card` and `/codeforces-stats-card`, with sample cards, a small card maker and answers for that site. They are plain HTML files made by a script, so they load fast and search engines can read them:

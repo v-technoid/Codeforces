@@ -6,6 +6,7 @@ import { setupChrome } from "./ui/header.js";
 import { loadRepoStats } from "./ui/github.js";
 import { cardAlt, cardLink, cardUrls, imageHtml } from "./ui/snippets.js";
 import { setupTheme } from "./ui/theme.js";
+import { downloadSharePng } from "./ui/share.js";
 
 const $ = (id) => document.getElementById(id);
 const main = $("pp");
@@ -106,6 +107,39 @@ document.querySelector(".pp-gallery")?.addEventListener("click", (e) => {
   $("pp-card").value = fig.dataset.pick;
   update();
   $("pp-form").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// A PNG for social media, from the card shown right now.
+$("pp-png")?.addEventListener("click", async () => {
+  const btn = $("pp-png");
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const c = config(shownHandle || "your_handle");
+  const theme = $("pp-theme").value === "auto" ? (dark ? "dark" : "light") : c.theme;
+  const svgUrl = shownHandle
+    ? cardUrls({ ...c, theme }).light.replace(/^https?:\/\/[^/]+/, "")
+    : `/img/samples/${platform.id}-${c.type}-${dark ? "dark" : "light"}.svg`;
+  const css = getComputedStyle(document.documentElement);
+  const year = c.params.year;
+  const card = getCard(c.type);
+  const title = c.type === "year" ? `My ${year} in code` : c.type === "goal" ? `My road to the next rank on ${platform.name}` : c.type === "lastcontest" ? `My last ${platform.name} contest` : `My ${platform.name} ${card.type === "stats" ? "stats" : card.label.toLowerCase()}`;
+  btn.disabled = true;
+  btn.textContent = "Making the image…";
+  try {
+    await downloadSharePng({
+      svgUrl,
+      size: $("pp-size").value,
+      title,
+      subtitle: shownHandle ? `@${shownHandle} on ${platform.name}` : "",
+      colors: [css.getPropertyValue("--accent").trim() || "#5a45f0", css.getPropertyValue("--accent-2").trim() || "#b847f2"].map((x) => (/^#[\da-f]{6}$/i.test(x) ? x : "#5a45f0")),
+      dark,
+      fileName: `${platform.id}-${c.type}${year ? `-${year}` : ""}.png`,
+    });
+    btn.textContent = "Downloaded";
+  } catch {
+    btn.textContent = "Couldn't make it, try again";
+  }
+  btn.disabled = false;
+  setTimeout(() => (btn.textContent = "Download PNG"), 1800);
 });
 
 $("pp-copy").addEventListener("click", async () => {

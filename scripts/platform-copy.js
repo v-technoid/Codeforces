@@ -258,3 +258,22 @@ export const COPY = {
     example: "",
   },
 };
+
+// Each platform page takes on that platform's own colors.
+// a1 is the main accent (links, focus), a2 and a3 fill the gradient text,
+// btn is the button gradient (dark enough for white text in both themes).
+export const PALETTE = {
+  codeforces: { light: { a1: "#1f6fb2", a2: "#d9363e", a3: "#c98a00", btn: ["#1f6fb2", "#2a52be"] }, dark: { a1: "#5aa6e6", a2: "#ff6b6b", a3: "#ffd24a", btn: ["#2a7bd0", "#3a4fc8"] } },
+  leetcode: { light: { a1: "#c77700", a2: "#e8a317", a3: "#b45309", btn: ["#d97706", "#b45309"] }, dark: { a1: "#ffa116", a2: "#ffc01e", a3: "#ff7a45", btn: ["#e08a00", "#c2560f"] } },
+  atcoder: { light: { a1: "#1d5fb4", a2: "#3d9a46", a3: "#0c8f8f", btn: ["#1d5fb4", "#1f7a5a"] }, dark: { a1: "#6aa0ff", a2: "#5ec98a", a3: "#45d6ea", btn: ["#2f6fd1", "#1f8a63"] } },
+  codechef: { light: { a1: "#7a4f2e", a2: "#b5651d", a3: "#d18a2c", btn: ["#7a4f2e", "#9a5a1e"] }, dark: { a1: "#e0b48f", a2: "#e8a96b", a3: "#ffd08a", btn: ["#8a5a36", "#a8651f"] } },
+  gfg: { light: { a1: "#2f8d46", a2: "#3fbf5a", a3: "#0f766e", btn: ["#2f8d46", "#0f766e"] }, dark: { a1: "#4cc46b", a2: "#7ee08f", a3: "#45d6ea", btn: ["#2f8d46", "#13806f"] } },
+  hackerrank: { light: { a1: "#1a8a4a", a2: "#2ec866", a3: "#0e7a5f", btn: ["#1a8a4a", "#0e6e55"] }, dark: { a1: "#2ec866", a2: "#7ee8a6", a3: "#45d6ea", btn: ["#1a9a52", "#0e7a5f"] } },
+  topcoder: { light: { a1: "#1c6ea4", a2: "#29a8e0", a3: "#ef4a24", btn: ["#1c6ea4", "#155a8a"] }, dark: { a1: "#4ea8de", a2: "#7cc8f0", a3: "#ff7a59", btn: ["#2380bd", "#1b5f94"] } },
+  codewars: { light: { a1: "#b1361e", a2: "#e25d42", a3: "#7a1f12", btn: ["#b1361e", "#8a2414"] }, dark: { a1: "#ff7a5c", a2: "#ff9b80", a3: "#ffb08f", btn: ["#c23e24", "#962a17"] } },
+  dmoj: { light: { a1: "#946f00", a2: "#c99a00", a3: "#c2410c", btn: ["#a07800", "#b45309"] }, dark: { a1: "#f0c419", a2: "#ffdf6b", a3: "#ff9d4a", btn: ["#a88200", "#b4580c"] } },
+  spoj: { light: { a1: "#2f6ea8", a2: "#4a8fd0", a3: "#1e3a8a", btn: ["#2f6ea8", "#1e3a8a"] }, dark: { a1: "#7ab0e8", a2: "#8fbff0", a3: "#45d6ea", btn: ["#3576b8", "#27459a"] } },
+  kattis: { light: { a1: "#b5650d", a2: "#e08a20", a3: "#9a3412", btn: ["#b5650d", "#9a3412"] }, dark: { a1: "#f0a03c", a2: "#ffc26b", a3: "#ff8a4a", btn: ["#c06c12", "#a03c16"] } },
+  uva: { light: { a1: "#7b3fa0", a2: "#a660c8", a3: "#3b62d6", btn: ["#7b3fa0", "#4f46c8"] }, dark: { a1: "#c79ae0", a2: "#d6a8e6", a3: "#7aa7ff", btn: ["#8a4cb0", "#5a4fd6"] } },
+  cses: { light: { a1: "#0e7490", a2: "#0aa2c0", a3: "#1e3a8a", btn: ["#0e7490", "#1e4f9a"] }, dark: { a1: "#45d6ea", a2: "#7ee8f5", a3: "#8f80ff", btn: ["#0f86a6", "#2b56b0"] } },
+};
