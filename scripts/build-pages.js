@@ -103,7 +103,7 @@ function page(platform, sizes) {
     ...(cards.includes("year") ? [["Can I show how many problems I solved this year?", `Yes. Pick the "Year in code" card. It sums up your ${platform.name} year: ${platform.id === "codeforces" ? "problems solved" : "submissions"}, active days, longest streak, busiest month${platform.tiers ? " and rating change" : ""}, with a bar for every month. Add &year=2025 to the link for last year.`]] : []),
     ["Can I use it on my website or portfolio?", `Yes. The card is a normal image link, so it works on any website, portfolio, Notion page or blog, not only GitHub. Pick "Website" above the code for HTML that follows light and dark mode. For your own design, /api/profile?platform=${platform.id}&username=you gives the numbers as JSON.`],
     ["Is there a small badge too?", `Yes. The Badge card is a one line ${platform.name} badge${platform.tiers ? " in your rating color" : ""}, the same size as the other badges at the top of a README.`],
-    ["Is it free? Do I need an account?", "It's free and open source, with no sign up. You only need your public profile name. Nothing is stored about you."],
+    ["Is it free? Do I need an account?", "It's free, with no sign up. You only need your public profile name. Nothing is stored about you."],
     ["Does it follow GitHub dark mode?", "Yes. Leave the theme on \"Auto\" and the code uses a light card for light mode and a dark card for dark mode, so it always fits."],
   ];
 
@@ -156,7 +156,7 @@ function page(platform, sizes) {
         <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>${esc(platform.name)}</span></nav>
         <section class="pp-hero" style="--plat: ${platform.accent.light}; --plat-dark: ${platform.accent.dark}">
           <div class="pp-copy">
-            <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>Live</b> ${esc(platform.name)} stats, free and open source</p>
+            <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>Live</b> ${esc(platform.name)} stats, free with no sign up</p>
             <h1 class="pp-title">${esc(c.h1.replace(" for your GitHub README", ""))} <span class="grad-text">for your GitHub README</span></h1>
             <p class="pp-lede">${esc(c.lede)}</p>
 
@@ -225,7 +225,7 @@ function page(platform, sizes) {
             <li><b>Paste it in your profile README.</b> That's the README.md in the repository named after your GitHub username. Commit, and the card shows up right away.</li>
           </ol>
           ${cards.includes("year") ? `<p class="pp-more">New: sum up your ${esc(platform.name)} year on one card with the <a href="/${YEAR_SLUG}">year in review card</a>.</p>` : ""}
-          <p class="pp-more">Want more than one card? The <a href="/?platform=${platform.id}#generator">README generator</a> writes your whole profile, and the <a href="/studio">Profile Studio</a> adds an ASCII portrait, a snake and a 3D skyline.</p>
+          <p class="pp-more">Want more than one card? The <a href="/github-profile-readme-generator?platform=${platform.id}">README generator</a> writes your whole profile, and the <a href="/studio">Profile Studio</a> adds an ASCII portrait, a snake and a 3D skyline.</p>
         </section>
 
         <section class="pp-section">
@@ -249,7 +249,7 @@ function page(platform, sizes) {
 
         <section class="pp-section">
           <h2 class="h2">Stats cards for other platforms</h2>
-          <p class="pp-more">Practice on more than one site? Show them all together in the <a href="/#build">All platforms card</a>, or pick another platform:</p>
+          <p class="pp-more">Practice on more than one site? Show them all together in the <a href="/github-readme-card-builder?card=combined">All platforms card</a>, or pick another platform:</p>
           <div class="pp-others">
             ${others.map((p) => `<a href="/${COPY[p.id].slug}" style="--c: ${p.accent.light}; --c-dark: ${p.accent.dark}"><span class="pp-dot" aria-hidden="true"></span>${esc(p.name)}</a>`).join("\n            ")}
           </div>
@@ -400,7 +400,7 @@ function yearPage(sizesById) {
             <li><b>Type your handle and copy the code.</b> On Auto, it switches between a light and a dark card with GitHub.</li>
             <li><b>Paste it in your profile README.</b> The repository named after your GitHub username. It updates on its own every 30 minutes.</li>
           </ol>
-          <p class="pp-more">Want more? The <a href="/studio">Profile Studio</a> puts the year card next to an ASCII portrait, a snake and a 3D skyline, and the <a href="/#generator">README generator</a> writes your whole profile.</p>
+          <p class="pp-more">Want more? The <a href="/studio">Profile Studio</a> puts the year card next to an ASCII portrait, a snake and a 3D skyline, and the <a href="/github-profile-readme-generator">README generator</a> writes your whole profile.</p>
         </section>
 
         <section class="pp-section">
@@ -641,6 +641,198 @@ const ME_BODY = `
         </section>
       </main>`;
 
+/* ---------- The tools from the home page, one page each ---------- */
+// Their markup lives in scripts/sections/*.html; js/app.js runs whichever
+// sections a page has.
+
+const section = (name) => readFileSync(`${ROOT}/scripts/sections/${name}.html`, "utf8");
+
+/** The questions at the bottom of a tool page. The first one starts open. */
+const faqHtml = (heading, items) => `
+        <section class="pp-section">
+          <h2 class="h2">${heading}</h2>
+          <div class="faq">
+            ${items.map(([q, a], i) => `<details class="faq-item"${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${a}</p></details>`).join("\n            ")}
+          </div>
+        </section>`;
+
+// Every tool, for the "More tools" links at the bottom of each tool page.
+const TOOLS = [
+  ["github-readme-card-builder", "Card builder", "One card at a time, with themes and colors"],
+  ["github-profile-readme-generator", "README generator", "A whole profile README in one go"],
+  ["studio", "Profile Studio", "ASCII portrait, terminal intro, snake and skyline"],
+  [YEAR_SLUG, "Year in review", "Your coding year on one card"],
+  ["resume", "README resume", "A Markdown resume for your profile"],
+  ["me", "Coder page", "All your coding profiles in one link"],
+  ["compare-coding-profiles", "Compare profiles", "You and a friend, side by side"],
+  ["card-url-options", "Card URL options", "Every option, and the JSON API"],
+];
+const moreTools = (self) => `
+        <section class="pp-section">
+          <h2 class="h2">More free tools for your profile</h2>
+          <div class="tool-grid">
+            ${TOOLS.filter(([slug]) => slug !== self)
+              .map(([slug, name, line]) => `<a class="tool-tile" href="/${slug}"><b>${name}</b><span>${line}</span></a>`)
+              .join("\n            ")}
+          </div>
+        </section>`;
+
+const crumbs = (name) =>
+  `<nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>${name}</span></nav>`;
+
+// The handle box: the platform picker, a handle and a button. Same ids as on
+// the home page, so js/app.js treats it the same way.
+const HANDLE_BOX = `
+          <form class="hero-form" id="hero-form" novalidate>
+            <label for="platform" class="sr-only">Platform</label>
+            <select id="platform" class="input input-lg select platform-select"></select>
+            <label for="handle" class="sr-only">Your handle</label>
+            <input id="handle" class="input input-lg" placeholder="Your handle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" aria-describedby="handle-error" />
+            <button class="button button-primary button-lg" type="submit" id="handle-submit">Load my stats</button>
+          </form>
+          <p id="handle-error" class="form-error" role="alert"></p>
+          <div class="platform-strip">
+            <p class="platform-strip-label">Works with</p>
+            <div class="platform-chips" id="platform-chips"></div>
+          </div>`;
+
+const intro = ({ name, kicker, h1, lede, box = true }) => `
+        ${crumbs(name)}
+        <section class="tool-intro">
+          <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span>${kicker}</p>
+          <h1 class="pp-title">${h1}</h1>
+          <p class="pp-lede">${lede}</p>${box ? HANDLE_BOX : ""}
+        </section>`;
+
+const BUILDER_BODY = `
+      <main class="pp tool-page" id="tool">${intro({
+        name: "Card builder",
+        kicker: "<b>Live</b> cards from 13 coding platforms",
+        h1: 'GitHub README stats <span class="grad-text">card builder</span>',
+        lede: "Make a live stats card for your GitHub profile README from LeetCode, Codeforces, AtCoder, CodeChef, GeeksforGeeks and 8 more coding platforms. Load your handle, pick a card, choose a theme and copy the code. The card updates itself every 30 minutes.",
+      })}
+${section("builder")}
+${section("standing")}
+${faqHtml("Questions about the cards", [
+  ["How do I add the card to my GitHub profile?", "Copy the code under the card and paste it into the README.md of your profile repository, the one named exactly like your GitHub username. GitHub shows that README at the top of your profile, and the card stays live there."],
+  ["How often is the data updated?", "Your stats refresh every <b>30 minutes</b>, so up to 48 times a day. Upcoming contests refresh every 10 minutes. If a coding site is down, the card keeps your last good numbers instead of showing an error."],
+  ["Will the card match GitHub dark mode?", 'Yes. Tick "Match GitHub light and dark mode" and pick a theme for each. Visitors then see the card that matches their GitHub theme.'],
+  ["Can I show all my platforms on one card?", 'Yes. Pick the <b>All platforms</b> card and type a handle for each site you use. It shows every platform in one card, with your rating or problems solved for each.'],
+  ["Can I use the card outside GitHub?", 'Yes. Every card is a normal image link, so it works on a portfolio, a blog, Notion or docs. Choose the HTML tab for website code, or see the <a href="/card-url-options">card URL options</a> for the JSON API and the website widget.'],
+])}
+${moreTools("github-readme-card-builder")}
+      </main>`;
+
+const GENERATOR_BODY = `
+      <main class="pp tool-page" id="tool">${intro({
+        name: "README generator",
+        kicker: "<b>Free</b> and no sign up",
+        h1: 'GitHub profile <span class="grad-text">README generator</span>',
+        lede: "Build your whole GitHub profile README in one go: a header banner, a typing intro, live coding stats from 13 platforms, a tech stack, social links and upcoming contests. Load your handle, tick the sections you want, then copy or download the README.md.",
+      })}
+${section("generator")}
+${faqHtml("Questions about the README generator", [
+  ["Where do I put the README?", "Create a public repository named exactly like your GitHub username, then add the README.md there. GitHub shows it at the top of your profile page. If the repository already has a README, replace its text with the new one."],
+  ["Do the stats in the README stay up to date?", "Yes. Every card is a live image that refreshes every 30 minutes, so new contests and solved problems show up on their own. You never need to edit the README again for that."],
+  ["Can I add more than one coding platform?", 'Yes. Turn on "All my platforms" under More sections and type a handle for each site. Handles you type here are remembered for the card builder too.'],
+  ["How do I add an ASCII portrait, a snake or a 3D skyline?", 'Those live in the <a href="/studio">Profile Studio</a>. It makes the files and the README code for them.'],
+  ["Is it free?", "Yes. There is no account, no sign up and no limit. Your choices stay in this browser."],
+])}
+${moreTools("github-profile-readme-generator")}
+      </main>`;
+
+const COMPARE_BODY = `
+      <main class="pp tool-page" id="tool">${intro({
+        name: "Compare profiles",
+        kicker: "<b>Live</b> head to head",
+        h1: 'Compare two <span class="grad-text">coding profiles</span>',
+        lede: "Put your Codeforces, LeetCode, AtCoder or CodeChef profile next to a friend's and see who leads on rating, best rating, problems solved, contests and more. Pick a platform, type two handles and press Compare.",
+        box: false,
+      })}
+${section("compare")}
+${faqHtml("Questions about comparing profiles", [
+  ["Which platforms can I compare?", "All 13: Codeforces, LeetCode, AtCoder, CodeChef, GeeksforGeeks, HackerRank, TopCoder, Codewars, DMOJ, SPOJ, Kattis, UVa and CSES. Both handles must be on the same platform."],
+  ["How fresh are the numbers?", "They are read live from each platform, at most about 30 minutes old."],
+  ["Can I put a comparison or a leaderboard on GitHub?", 'Yes. The leaderboard card ranks up to 10 handles on one platform, with medals for the top three. Make one in the <a href="/github-readme-card-builder?card=leaderboard">card builder</a>.'],
+])}
+${moreTools("compare-coding-profiles")}
+      </main>`;
+
+const OPTIONS_BODY = `
+      <main class="pp tool-page" id="tool">${intro({
+        name: "Card URL options",
+        kicker: "<b>Docs</b> for every card",
+        h1: 'Card URL options and <span class="grad-text">JSON API</span>',
+        lede: "Every card is a plain image link, so you can write or change one by hand. This page lists every option you can add to a card link, how to read your stats as JSON for your own site, and how to put a live card on any website.",
+        box: false,
+      })}
+${section("options")}
+        <section class="pp-section" id="api" aria-labelledby="api-heading">
+          <h2 id="api-heading" class="h2">Your stats as JSON</h2>
+          <p class="note">Want to draw the numbers in your own design? These return JSON, and any website can read them (CORS is open).</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Address</th><th scope="col">What it returns</th></tr></thead>
+              <tbody>
+                <tr><td><code>/api/profile?platform=leetcode&amp;username=you</code></td><td>Your stats on one platform: rating, rank, problems solved, contests and daily activity.</td></tr>
+                <tr><td><code>/api/profile?codeforces=you&amp;leetcode=you</code></td><td>Several platforms in one request, one result per platform.</td></tr>
+                <tr><td><code>/api/stats?username=you</code></td><td>Codeforces only, with the full rating history. Add <code>&amp;full=1</code> for solved problems too.</td></tr>
+                <tr><td><code>/api/contests</code></td><td>Upcoming contests on Codeforces, LeetCode, AtCoder and CodeChef.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="pp-section" id="widget" aria-labelledby="widget-heading">
+          <h2 id="widget-heading" class="h2">A live card on any website</h2>
+          <p class="note">Put this line where the card should appear. It follows the visitor's light or dark mode and links to your profile.</p>
+          <div class="pp-code">
+            <div class="pp-code-top"><span>HTML</span></div>
+            <pre><code>&lt;script src="${SITE}/widget.js" data-platform="leetcode" data-username="you" data-card="stats" async&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p class="note">Options: <code>data-platform</code>, <code>data-username</code>, <code>data-card</code>, <code>data-theme</code> (auto by default), <code>data-width</code> and <code>data-extra</code> for any option from the table above, like <code>year=2025</code>.</p>
+        </section>
+${faqHtml("Questions about card links", [
+  ["How often does a card refresh?", "Platform cards every 30 minutes, upcoming contests every 10, and cards that don't use your stats once a day. Add <code>&amp;cache=</code> with a number of seconds, from 600 to 86400, to change it."],
+  ["Do older links still work?", "Yes. Links made with earlier versions, including <code>/api/codeforces</code>, keep working."],
+  ["Is there a rate limit?", "Cards are cached, so normal use on a profile or a site is fine. Please don't call the JSON API in a tight loop."],
+])}
+${moreTools("card-url-options")}
+      </main>`;
+
+const FEEDBACK_BODY = `
+      <main class="pp tool-page fb" id="tool">${intro({
+        name: "Feedback",
+        kicker: "<b>We read</b> every message",
+        h1: 'Send <span class="grad-text">feedback</span>',
+        lede: "Found a bug, a platform that stopped loading, or have an idea for a new card? Tell us here. Add your email if you'd like a reply.",
+        box: false,
+      })}
+        <form class="rs-form fb-form" id="fb-form" novalidate>
+          <fieldset class="rs-box"><legend>Your message</legend>
+            <div class="rs-grid">
+              <label class="param"><span class="param-label">What is it about?</span>
+                <select class="input select" name="topic" id="fb-topic">
+                  <option value="bug">Something is broken</option>
+                  <option value="platform">A platform stopped loading</option>
+                  <option value="idea">An idea or a new card</option>
+                  <option value="other">Something else</option>
+                </select>
+              </label>
+              <label class="param"><span class="param-label">Platform and handle (optional)</span><input class="input" name="handle" maxlength="80" placeholder="LeetCode, neal_wu" autocomplete="off" /></label>
+              <label class="param rs-wide"><span class="param-label">Message</span><textarea class="input textarea" name="message" id="fb-message" rows="6" maxlength="4000" required placeholder="What happened, and what did you expect?"></textarea></label>
+              <label class="param"><span class="param-label">Name (optional)</span><input class="input" name="name" maxlength="80" autocomplete="name" /></label>
+              <label class="param"><span class="param-label">Email for a reply (optional)</span><input class="input" type="email" name="email" maxlength="120" autocomplete="email" /></label>
+            </div>
+            <!-- Spam trap: people never see or tick this. -->
+            <input type="checkbox" name="botcheck" class="fb-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </fieldset>
+          <div class="fb-actions">
+            <button class="button button-primary" type="submit" id="fb-send">Send feedback</button>
+            <p class="small" id="fb-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </main>`;
+
 const allSizes = {};
 for (const platform of PLATFORMS) {
   allSizes[platform.id] = samples(platform);
@@ -672,13 +864,63 @@ writeFileSync(
   }),
 );
 
-// Sitemap: the home page, the Studio and every platform page.
+const TOOL_PAGES = [
+  {
+    slug: "github-readme-card-builder",
+    title: "GitHub README Stats Card Builder: LeetCode, Codeforces & 11 More",
+    ogTitle: "GitHub README stats card builder",
+    description: "Make a live GitHub README stats card for LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms. Pick a card and a theme, then copy the code. Free, no sign up.",
+    body: BUILDER_BODY,
+    script: "/js/app.js",
+  },
+  {
+    slug: "github-profile-readme-generator",
+    title: "GitHub Profile README Generator for Coders | Coder Stats Card",
+    ogTitle: "GitHub profile README generator",
+    description: "Free GitHub profile README generator with live coding stats from LeetCode, Codeforces and 11 more platforms, plus a banner, typing intro, tech stack and social links.",
+    body: GENERATOR_BODY,
+    script: "/js/app.js",
+  },
+  {
+    slug: "compare-coding-profiles",
+    title: "Compare Codeforces, LeetCode & AtCoder Profiles Side by Side",
+    ogTitle: "Compare two coding profiles",
+    description: "Compare two Codeforces, LeetCode, AtCoder or CodeChef profiles side by side: rating, best rating, problems solved and contests, live. Free, no sign up.",
+    body: COMPARE_BODY,
+    script: "/js/app.js",
+  },
+  {
+    slug: "card-url-options",
+    title: "Card URL Options, JSON API and Website Widget | Coder Stats Card",
+    ogTitle: "Card URL options and JSON API",
+    description: "Every option for Coder Stats Card links: themes, colors, hiding parts, cache time and more. Plus the JSON API for your own site and a one line website widget.",
+    body: OPTIONS_BODY,
+    script: "/js/docs.js",
+  },
+  {
+    slug: "feedback",
+    title: "Send Feedback | Coder Stats Card",
+    ogTitle: "Send feedback",
+    description: "Report a bug, a platform that stopped loading, or suggest a new card for Coder Stats Card.",
+    body: FEEDBACK_BODY,
+    script: "/js/feedback.js",
+    css: ["/css/resume.css"],
+    index: false,
+  },
+];
+for (const t of TOOL_PAGES) writeFileSync(`${ROOT}/${t.slug}.html`, toolPage(t));
+
+// Sitemap: the home page, the tools and every platform page.
 const urls = [
   ["", "1.0"],
+  ["github-readme-card-builder", "0.9"],
+  ["github-profile-readme-generator", "0.9"],
   ["studio", "0.9"],
   [YEAR_SLUG, "0.9"],
   ["resume", "0.9"],
   ["me", "0.8"],
+  ["compare-coding-profiles", "0.8"],
+  ["card-url-options", "0.7"],
   ...PLATFORMS.map((p) => [COPY[p.id].slug, "0.8"]),
 ];
 writeFileSync(

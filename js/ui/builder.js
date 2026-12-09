@@ -23,6 +23,10 @@ import {
   toDataUri,
 } from "./core.js";
 import { cardAlt, cardLink, cardUrls, imageHtml } from "./snippets.js";
+import { readHandles, saveHandles } from "./store.js";
+
+// The page with the card builder, for links from the other pages.
+export const BUILDER_PATH = "/github-readme-card-builder";
 
 // The first group follows the platform picked in the hero.
 const GROUPS = [
@@ -118,6 +122,8 @@ export function paramsOf(type) {
     const values = defaultParams(card);
     // Show contest times in the visitor's own time zone by default.
     if (type === "upcoming") values.tz = BROWSER_TZ;
+    // The All platforms card starts with the handles typed on any page before.
+    if (type === "combined") Object.assign(values, readHandles());
     b.params[type] = values;
   }
   return b.params[type];
@@ -189,7 +195,10 @@ export function setupBuilder() {
       values[spec.name] = "";
       b.paramsFor = null;
     } else values[spec.name] = readInput(spec, input);
-    if (b.type === "combined") loadMulti(values);
+    if (b.type === "combined") {
+      loadMulti(values);
+      saveHandles(values);
+    }
     renderBuilder();
   };
   $("params").addEventListener("input", onParam);
@@ -479,11 +488,17 @@ export function renderBuilder() {
 }
 
 /** Lets other sections open the builder on a given card. */
-export function showCardInBuilder(type) {
+export function showCardInBuilder(type, { scroll = true } = {}) {
+  // On a page without the builder, open the builder page on that card.
+  if (!$("build")) {
+    location.href = `${BUILDER_PATH}?card=${encodeURIComponent(type)}`;
+    return;
+  }
+  if (!getCard(type)) return;
   b.type = type;
   b.embedTab = 0;
   renderBuilder();
-  $("build").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) $("build").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /** Fills a platform's handle into the combined card, e.g. after loading it in the hero. */
@@ -491,5 +506,6 @@ export function setCombinedHandle(platformId, handle) {
   const params = paramsOf("combined");
   if (params[platformId] === handle) return;
   params[platformId] = handle;
+  saveHandles(params);
   if (b.paramsFor === "combined") b.paramsFor = null; // redraw the inputs with the new value
 }

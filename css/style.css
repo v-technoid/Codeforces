@@ -372,6 +372,21 @@ code {
   mask: url("../icons/github.svg") center / contain no-repeat;
 }
 
+/* The speech bubble on the Feedback button, drawn the same way. */
+.icon-chat {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("../icons/chat.svg") center / contain no-repeat;
+  mask: url("../icons/chat.svg") center / contain no-repeat;
+}
+
+.gh-button .icon-chat {
+  margin: auto 0 auto 14px;
+}
+
 .gh-button {
   display: inline-flex;
   align-items: stretch;
@@ -512,7 +527,8 @@ code {
   gap: 8px;
 }
 
-.footer-gh .icon-gh {
+.footer-gh .icon-gh,
+.footer-gh .icon-chat {
   width: 16px;
   height: 16px;
 }

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub README Stats Card Builder: LeetCode, Codeforces &amp; 11 More</title>
+    <meta name="description" content="Make a live GitHub README stats card for LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms. Pick a card and a theme, then copy the code. Free, no sign up." />
+    <link rel="canonical" href="https://coderstatscard.vercel.app/github-readme-card-builder" />
+    <link rel="alternate" hreflang="en" href="https://coderstatscard.vercel.app/github-readme-card-builder" />
+    <link rel="alternate" hreflang="x-default" href="https://coderstatscard.vercel.app/github-readme-card-builder" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5fc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coder Stats Card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="GitHub README stats card builder" />
+    <meta property="og:description" content="Make a live GitHub README stats card for LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms. Pick a card and a theme, then copy the code. Free, no sign up." />
+    <meta property="og:url" content="https://coderstatscard.vercel.app/github-readme-card-builder" />
+    <meta property="og:image" content="https://coderstatscard.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GitHub README stats card builder" />
+    <meta name="twitter:description" content="Make a live GitHub README stats card for LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms. Pick a card and a theme, then copy the code. Free, no sign up." />
+    <meta name="twitter:image" content="https://coderstatscard.vercel.app/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GitHub README stats card builder","url":"https://coderstatscard.vercel.app/github-readme-card-builder","description":"Make a live GitHub README stats card for LeetCode, Codeforces, AtCoder, CodeChef and 9 more platforms. Pick a card and a theme, then copy the code. Free, no sign up.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+    
+
+    <script defer src="/js/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
+
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <!-- Made by scripts/build-pages.js. Edit that script, not this file. -->
+    <div class="page">
+      <header class="site-header" id="site-header">
+        <a href="/" class="brand" id="brand">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>Coder Stats Card</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="/github-readme-card-builder">Cards</a>
+          <a href="/github-profile-readme-generator">README generator</a>
+          <a href="/studio">Studio</a>
+          <a href="/compare-coding-profiles">Compare</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-choice="system" aria-label="Theme">
+          <!-- Sun, moon and half circle (auto); CSS shows the one for the current choice. -->
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" />
+          </svg>
+          <svg class="theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" class="fill" />
+          </svg>
+        </button>
+        <a class="gh-button" href="/feedback">
+          <span class="icon-chat" aria-hidden="true"></span>
+          <span class="gh-button-text">Feedback</span>
+        </a>
+      </header>
+
+      <main class="pp tool-page" id="tool">
+        <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>Card builder</span></nav>
+        <section class="tool-intro">
+          <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>Live</b> cards from 13 coding platforms</p>
+          <h1 class="pp-title">GitHub README stats <span class="grad-text">card builder</span></h1>
+          <p class="pp-lede">Make a live stats card for your GitHub profile README from LeetCode, Codeforces, AtCoder, CodeChef, GeeksforGeeks and 8 more coding platforms. Load your handle, pick a card, choose a theme and copy the code. The card updates itself every 30 minutes.</p>
+          <form class="hero-form" id="hero-form" novalidate>
+            <label for="platform" class="sr-only">Platform</label>
+            <select id="platform" class="input input-lg select platform-select"></select>
+            <label for="handle" class="sr-only">Your handle</label>
+            <input id="handle" class="input input-lg" placeholder="Your handle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" aria-describedby="handle-error" />
+            <button class="button button-primary button-lg" type="submit" id="handle-submit">Load my stats</button>
+          </form>
+          <p id="handle-error" class="form-error" role="alert"></p>
+          <div class="platform-strip">
+            <p class="platform-strip-label">Works with</p>
+            <div class="platform-chips" id="platform-chips"></div>
+          </div>
+        </section>
+        <!-- Builder -->
+        <section class="section" id="build" aria-labelledby="builder-heading">
+          <div class="section-head">
+            <h2 id="builder-heading" class="h2">Build your GitHub README stats card</h2>
+            <p class="note" id="builder-note">Codeforces cards show sample data until you enter a handle.</p>
+          </div>
+
+          <div class="types" id="types"></div>
+
+          <div class="panel builder-grid">
+            <div class="preview-area" id="preview-area"></div>
+
+            <div class="controls" id="controls">
+              <fieldset class="group" id="params-group" hidden>
+                <legend class="legend">Card content</legend>
+                <div class="params" id="params"></div>
+              </fieldset>
+
+              <div class="control-stack" id="themed-controls">
+                <fieldset class="group">
+                  <legend class="legend" id="theme-legend">Theme</legend>
+                  <div class="chips" role="radiogroup" id="theme-chips"></div>
+                </fieldset>
+
+                <label class="check">
+                  <input type="checkbox" id="auto-mode" />
+                  <span>Match GitHub light and dark mode</span>
+                </label>
+
+                <fieldset class="group" id="dark-group" hidden>
+                  <legend class="legend">Theme in dark mode</legend>
+                  <div class="chips" role="radiogroup" id="dark-chips"></div>
+                </fieldset>
+              </div>
+
+              <fieldset class="group" id="fields-group">
+                <legend class="legend">Show on the card</legend>
+                <div class="fields" id="fields"></div>
+              </fieldset>
+
+              <details class="details" id="colors-details">
+                <summary>Custom colors</summary>
+                <div class="colors" id="colors"></div>
+                <button type="button" class="link-button" id="reset-colors" hidden>Reset colors</button>
+                <p class="small" id="colors-note" hidden>Custom colors apply to both the light and dark versions.</p>
+              </details>
+
+              <p class="small" id="card-note" hidden></p>
+            </div>
+
+            <div class="embed-area">
+              <div class="embed">
+                <div class="embed-bar">
+                  <div class="embed-tabs" role="tablist" aria-label="Snippet format" id="embed-tabs"></div>
+                  <button class="copy-button" type="button" id="copy" disabled>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <pre class="embed-code" role="tabpanel"><code id="embed-code"></code></pre>
+                <p class="embed-hint" id="embed-hint" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rank ladder -->
+        <section class="section" id="standing" aria-labelledby="standing-heading">
+          <h2 id="standing-heading" class="h2">Codeforces rank colors</h2>
+          <div id="standing-ladder"></div>
+          <p class="summary" id="standing-summary" aria-live="polite">
+            Your cards use the color of your Codeforces rank, so people can read your level at a glance.
+          </p>
+        </section>
+
+
+        <section class="pp-section">
+          <h2 class="h2">Questions about the cards</h2>
+          <div class="faq">
+            <details class="faq-item" open><summary>How do I add the card to my GitHub profile?</summary><p>Copy the code under the card and paste it into the README.md of your profile repository, the one named exactly like your GitHub username. GitHub shows that README at the top of your profile, and the card stays live there.</p></details>
+            <details class="faq-item"><summary>How often is the data updated?</summary><p>Your stats refresh every <b>30 minutes</b>, so up to 48 times a day. Upcoming contests refresh every 10 minutes. If a coding site is down, the card keeps your last good numbers instead of showing an error.</p></details>
+            <details class="faq-item"><summary>Will the card match GitHub dark mode?</summary><p>Yes. Tick "Match GitHub light and dark mode" and pick a theme for each. Visitors then see the card that matches their GitHub theme.</p></details>
+            <details class="faq-item"><summary>Can I show all my platforms on one card?</summary><p>Yes. Pick the <b>All platforms</b> card and type a handle for each site you use. It shows every platform in one card, with your rating or problems solved for each.</p></details>
+            <details class="faq-item"><summary>Can I use the card outside GitHub?</summary><p>Yes. Every card is a normal image link, so it works on a portfolio, a blog, Notion or docs. Choose the HTML tab for website code, or see the <a href="/card-url-options">card URL options</a> for the JSON API and the website widget.</p></details>
+          </div>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">More free tools for your profile</h2>
+          <div class="tool-grid">
+            <a class="tool-tile" href="/github-profile-readme-generator"><b>README generator</b><span>A whole profile README in one go</span></a>
+            <a class="tool-tile" href="/studio"><b>Profile Studio</b><span>ASCII portrait, terminal intro, snake and skyline</span></a>
+            <a class="tool-tile" href="/coding-year-in-review"><b>Year in review</b><span>Your coding year on one card</span></a>
+            <a class="tool-tile" href="/resume"><b>README resume</b><span>A Markdown resume for your profile</span></a>
+            <a class="tool-tile" href="/me"><b>Coder page</b><span>All your coding profiles in one link</span></a>
+            <a class="tool-tile" href="/compare-coding-profiles"><b>Compare profiles</b><span>You and a friend, side by side</span></a>
+            <a class="tool-tile" href="/card-url-options"><b>Card URL options</b><span>Every option, and the JSON API</span></a>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <img src="/favicon.svg" alt="" width="24" height="24" />
+            <span>Coder Stats Card</span>
+          </a>
+          <p class="footer-text">Live coding stats and README extras for your GitHub profile, from 13 platforms.</p>
+        </div>
+        <nav class="footer-links" aria-label="Site">
+          <p class="footer-heading">Make</p>
+          <a href="/github-readme-card-builder">Card builder</a>
+          <a href="/github-profile-readme-generator">README generator</a>
+          <a href="/studio">Profile Studio</a>
+          <a href="/coding-year-in-review">Year in review</a>
+          <a href="/resume">README resume</a>
+          <a href="/me">Coder page</a>
+          <a href="/compare-coding-profiles">Compare profiles</a>
+        </nav>
+        <nav class="footer-links" aria-label="Help">
+          <p class="footer-heading">Help</p>
+          <a href="/card-url-options">Card URL options</a>
+          <a href="/#faq">Questions</a>
+          <a class="footer-gh" href="/feedback">
+            <span class="icon-chat" aria-hidden="true"></span>Send feedback
+          </a>
+          <a href="/feedback?topic=platform">Report a broken platform</a>
+        </nav>
+        <nav class="footer-links footer-more" aria-label="More free tools">
+          <p class="footer-heading">More free tools</p>
+          <div class="tool" style="--tool: #14b8a6">
+            <a class="tool-link" href="https://chalkline.in" target="_blank" rel="noopener" aria-describedby="tool-chalkline">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span>Chalkline
+            </a>
+            <span class="tool-line">Free flowchart maker and online whiteboard</span>
+            <div class="tool-card" id="tool-chalkline" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span><span><strong>Chalkline</strong><span class="tool-url">chalkline.in</span></span></p>
+              <p class="tool-tag">Free flowchart maker and online whiteboard.</p>
+              <p class="tool-desc">Draw flowcharts, ER, UML and mind maps right in your browser. Turn code into a flowchart, SQL into an ER diagram, and draw together live. A free draw.io and Excalidraw alternative.</p>
+              <ul class="tool-chips"><li>No sign up</li><li>Works offline</li><li>Live collaboration</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #e0a400">
+            <a class="tool-link" href="https://corpusnetworth.in" target="_blank" rel="noopener" aria-describedby="tool-corpus">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span>CO₹PU$
+            </a>
+            <span class="tool-line">Private net worth tracker and tax calculator</span>
+            <div class="tool-card" id="tool-corpus" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span><span><strong>CO₹PU$</strong><span class="tool-url">corpusnetworth.in</span></span></p>
+              <p class="tool-tag">Private net worth tracker and tax calculator.</p>
+              <p class="tool-desc">Every rupee you own, added up in your browser. Track funds, stocks, gold, property and loans, read payslips and Form 16, and check taxes for India, the USA, the UK and five more countries.</p>
+              <ul class="tool-chips"><li>Nothing uploaded</li><li>8 countries</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #3b82f6">
+            <a class="tool-link" href="https://devpockettools.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-devpocket">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>DevPocket
+            </a>
+            <span class="tool-line">100 everyday developer tools in one tab</span>
+            <div class="tool-card" id="tool-devpocket" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong>DevPocket</strong><span class="tool-url">devpockettools.vercel.app</span></span></p>
+              <p class="tool-tag">100 everyday developer tools in one tab.</p>
+              <p class="tool-desc">JSON formatter, JWT decoder, regex tester, cron explainer and much more. Paste anything and it opens the right tool, with plain words explaining the result.</p>
+              <ul class="tool-chips"><li>100 tools</li><li>No tracking</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #ef4444">
+            <a class="tool-link" href="https://recnook.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-recnook">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span>Recnook
+            </a>
+            <span class="tool-line">Free screen recorder with no watermark</span>
+            <div class="tool-card" id="tool-recnook" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span><span><strong>Recnook</strong><span class="tool-url">recnook.vercel.app</span></span></p>
+              <p class="tool-tag">Free screen recorder with no watermark.</p>
+              <p class="tool-desc">Record your screen, webcam and audio, then trim, blur faces, add captions and export to MP4, WebM or GIF. Files never leave your device.</p>
+              <ul class="tool-chips"><li>No watermark</li><li>No sign up</li><li>Works offline</li></ul>
+            </div>
+          </div>
+        </nav>
+        <div class="footer-bottom">
+          <p>&copy; <span data-year>2026</span> Coder Stats Card</p>
+          <p>Not affiliated with GitHub or any of the coding platforms shown.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

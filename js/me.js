@@ -6,7 +6,6 @@ import { renderPlatformCard } from "./lib/cards/platform.js";
 import { getPlatform, PLATFORMS } from "./lib/platforms/index.js";
 import { themes } from "./lib/themes.js";
 import { setupChrome } from "./ui/header.js";
-import { loadRepoStats } from "./ui/github.js";
 import { ORIGIN } from "./ui/core.js";
 import { downloadSharePng } from "./ui/share.js";
 import { setupTheme } from "./ui/theme.js";
@@ -164,6 +163,5 @@ window.addEventListener("themechange", () => Object.keys(handles).length && rend
 
 setupTheme();
 setupChrome();
-loadRepoStats();
 if (Object.keys(handles).length) showProfile();
 else showForm();

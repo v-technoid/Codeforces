@@ -478,3 +478,103 @@
   padding-top: 0;
   padding-bottom: 0;
 }
+
+/* ---------- Tool pages: card builder, README generator, compare, options, feedback ---------- */
+
+.tool-intro {
+  padding: 22px 0 36px;
+}
+
+.tool-intro .pp-lede {
+  max-width: 68ch;
+}
+
+.tool-page > .section:first-of-type {
+  padding-top: 8px;
+}
+
+/* "More free tools" tiles at the bottom of each tool page, and on the home page. */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tool-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tool-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tool-tile b {
+  font-size: 16px;
+}
+
+.tool-tile b::after {
+  content: " →";
+  color: var(--accent);
+}
+
+.tool-tile span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Bigger tiles on the home page, with a short description. */
+.tool-grid-home {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.tool-grid-home .tool-tile {
+  padding: 20px 22px;
+}
+
+.tool-grid-home .tool-tile b {
+  font-size: 17.5px;
+}
+
+/* Feedback form */
+.fb-form {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+.fb-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.fb-ok {
+  color: var(--ok, #1a8a4a);
+  font-weight: 600;
+}
+
+.fb-error {
+  color: var(--danger, #c0392b);
+  font-weight: 600;
+}

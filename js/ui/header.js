@@ -1,4 +1,4 @@
-// The sticky header, the occasional shine on "Star on GitHub", and sections
+// The sticky header, the occasional shine on the Feedback button, and sections
 // that rise in as they scroll into view.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,7 +63,7 @@ function setupHeader() {
 }
 
 /**
- * Every so often the "Star on GitHub" button catches the light. Not on a loop:
+ * Every so often the Feedback button in the header catches the light. Not on a loop:
  * the first one comes after a few seconds, then at most a few more per visit,
  * only while the button is on screen, and never again once it has been clicked.
  */
@@ -124,8 +124,8 @@ function setupReveal() {
 
 /**
  * A burst of little glints around the star buttons when the pointer reaches them:
- * "Star on GitHub" in the header, "Star the repo" in the open source band and the
- * GitHub link in the footer. Drawn on a fixed layer above the page, then removed.
+ * Feedback in the header, the big button in the band at the end of the home
+ * page and the feedback link in the footer. Drawn on a fixed layer above the page, then removed.
  */
 function setupSparkles() {
   if (reduceMotion.matches || !Element.prototype.animate) return;

@@ -172,7 +172,7 @@ export const COPY = {
     slug: "dmoj-stats-card",
     title: "DMOJ Stats Card for GitHub README | Rating & Points",
     description:
-      "Show your DMOJ rating, rating graph, performance points and problems solved on your GitHub profile README. Free, live and open source.",
+      "Show your DMOJ rating, rating graph, performance points and problems solved on your GitHub profile README. Free, live and no sign up.",
     h1: "DMOJ stats card for your GitHub README",
     lede: "Show your DMOJ rating and performance points on your GitHub profile, with your rating graph and solved count. Type your DMOJ username and copy one line.",
     shows: [
@@ -246,7 +246,7 @@ export const COPY = {
     slug: "cses-stats-card",
     title: "CSES Problem Set Stats Card for GitHub README | Progress",
     description:
-      "Show your CSES Problem Set progress on your GitHub profile README: how many problems you solved and your completion percent. Free, live and open source.",
+      "Show your CSES Problem Set progress on your GitHub profile README: how many problems you solved and your completion percent. Free, live and no sign up.",
     h1: "CSES Problem Set stats card for your GitHub README",
     lede: "Show how far you are through the CSES Problem Set on your GitHub profile, with problems solved and your progress. Type your CSES user number and copy one line.",
     shows: ["Problems solved out of the whole set", "Your completion percent", "Achievement trophies as you get through it"],

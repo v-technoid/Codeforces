@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card URL Options, JSON API and Website Widget | Coder Stats Card</title>
+    <meta name="description" content="Every option for Coder Stats Card links: themes, colors, hiding parts, cache time and more. Plus the JSON API for your own site and a one line website widget." />
+    <link rel="canonical" href="https://coderstatscard.vercel.app/card-url-options" />
+    <link rel="alternate" hreflang="en" href="https://coderstatscard.vercel.app/card-url-options" />
+    <link rel="alternate" hreflang="x-default" href="https://coderstatscard.vercel.app/card-url-options" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5fc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coder Stats Card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Card URL options and JSON API" />
+    <meta property="og:description" content="Every option for Coder Stats Card links: themes, colors, hiding parts, cache time and more. Plus the JSON API for your own site and a one line website widget." />
+    <meta property="og:url" content="https://coderstatscard.vercel.app/card-url-options" />
+    <meta property="og:image" content="https://coderstatscard.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Card URL options and JSON API" />
+    <meta name="twitter:description" content="Every option for Coder Stats Card links: themes, colors, hiding parts, cache time and more. Plus the JSON API for your own site and a one line website widget." />
+    <meta name="twitter:image" content="https://coderstatscard.vercel.app/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Card URL options and JSON API","url":"https://coderstatscard.vercel.app/card-url-options","description":"Every option for Coder Stats Card links: themes, colors, hiding parts, cache time and more. Plus the JSON API for your own site and a one line website widget.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+    
+
+    <script defer src="/js/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
+
+    <script type="module" src="/js/docs.js"></script>
+  </head>
+  <body>
+    <!-- Made by scripts/build-pages.js. Edit that script, not this file. -->
+    <div class="page">
+      <header class="site-header" id="site-header">
+        <a href="/" class="brand" id="brand">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>Coder Stats Card</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="/github-readme-card-builder">Cards</a>
+          <a href="/github-profile-readme-generator">README generator</a>
+          <a href="/studio">Studio</a>
+          <a href="/compare-coding-profiles">Compare</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-choice="system" aria-label="Theme">
+          <!-- Sun, moon and half circle (auto); CSS shows the one for the current choice. -->
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" />
+          </svg>
+          <svg class="theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" class="fill" />
+          </svg>
+        </button>
+        <a class="gh-button" href="/feedback">
+          <span class="icon-chat" aria-hidden="true"></span>
+          <span class="gh-button-text">Feedback</span>
+        </a>
+      </header>
+
+      <main class="pp tool-page" id="tool">
+        <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><span>Card URL options</span></nav>
+        <section class="tool-intro">
+          <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>Docs</b> for every card</p>
+          <h1 class="pp-title">Card URL options and <span class="grad-text">JSON API</span></h1>
+          <p class="pp-lede">Every card is a plain image link, so you can write or change one by hand. This page lists every option you can add to a card link, how to read your stats as JSON for your own site, and how to put a live card on any website.</p>
+        </section>
+        <!-- Link options -->
+        <section class="section" id="options" aria-labelledby="options-heading">
+          <h2 id="options-heading" class="h2">Options for every card</h2>
+          <p class="note">
+            Every card is a plain image link, so you can also write it by hand. Start from
+            <code>/api/card?platform=leetcode&amp;username=YOUR_HANDLE</code> and add any of these. Older
+            <code>/api/codeforces</code> links keep working.
+          </p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>platform</code></td>
+                  <td>
+                    Which site: <span id="opt-platforms"></span>. Defaults to codeforces.
+                    <span class="example">Example: <code>platform=atcoder</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>username</code></td>
+                  <td>Your handle on that platform. Not needed for the README extras.</td>
+                </tr>
+                <tr>
+                  <td><code>type</code></td>
+                  <td>
+                    Which card: <span id="opt-types"></span>. Defaults to stats.
+                    <span class="example">Example: <code>type=heatmap</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>theme</code></td>
+                  <td>
+                    One of <span id="opt-themes"></span>. Defaults to light.
+                    <span class="example">Example: <code>theme=dark</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>hide</code></td>
+                  <td>
+                    Comma separated parts to leave out. Each card lists what it has in the <a href="/github-readme-card-builder">card builder</a>.
+                    <span class="example">Example: <code>hide=country,trend</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>bg_color</code> and friends</td>
+                  <td>
+                    Your own colors as hex without the #: bg_color, title_color, text_color, muted_color,
+                    border_color.
+                    <span class="example">Example: <code>bg_color=102a43&amp;text_color=f0f4f8</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>hide_border</code></td>
+                  <td>Removes the outline around the card.</td>
+                </tr>
+                <tr>
+                  <td><code>radius</code></td>
+                  <td>
+                    Corner roundness from 0 (square) to 24. The default is 10.
+                    <span class="example">Example: <code>radius=0</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cache</code></td>
+                  <td>
+                    How long GitHub may keep a live card, in seconds, from 600 (10 minutes) to 86400 (a day). The default is 1800.
+                    <span class="example">Example: <code>cache=3600</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>animate</code></td>
+                  <td>Set to false for a still card with no animation.</td>
+                </tr>
+                <tr>
+                  <td><code>lines</code></td>
+                  <td>
+                    Typing intro only. The lines to type, separated by semicolons. Also <code>color</code>,
+                    <code>size</code>, <code>width</code>, <code>speed</code>, <code>pause</code>, <code>center</code>
+                    and <code>background</code>.
+                    <span class="example">Example: <code>type=typing&amp;lines=Hi, I'm Alex;I love DP</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>items</code></td>
+                  <td>
+                    Tech stack only. Your languages and tools, separated by commas. Also <code>title</code>.
+                    <span class="example">Example: <code>type=stack&amp;items=C++,Python,Git</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>type=combined</code></td>
+                  <td>
+                    The all platforms card. Give one handle per platform by its name, plus an optional
+                    <code>title</code>.
+                    <span class="example">Example: <code>type=combined&amp;codeforces=you&amp;leetcode=you&amp;atcoder=you</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>sites</code>, <code>count</code> and <code>tz</code></td>
+                  <td>
+                    Upcoming contests only. Which platforms to include (codeforces, leetcode, atcoder, codechef; all four by
+                    default), how many to list, and the time zone for their start times.
+                    <span class="example">Example: <code>type=upcoming&amp;sites=atcoder,codechef&amp;count=3&amp;tz=Asia/Kolkata</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>type=banner</code></td>
+                  <td>
+                    Header banner. <code>title</code>, <code>subtitle</code>, <code>shape</code> (wave, slice or rounded),
+                    <code>from</code> and <code>to</code> for the gradient, <code>text_color</code>, <code>height</code>, and
+                    <code>footer=true</code> to flip it for the bottom of a README.
+                    <span class="example">Example: <code>type=banner&amp;title=Hi, I'm Alex&amp;shape=slice</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>type=social</code></td>
+                  <td>
+                    One link badge for a "Connect with me" row. <code>site</code> is github, linkedin, x, email, website,
+                    youtube, instagram or discord, and <code>label</code> changes its text.
+                    <span class="example">Example: <code>type=social&amp;site=linkedin</code></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Platform cards refresh every 30 minutes (up to 48 times a day) and upcoming contests every 10, so new
+            results show up soon after they happen. Links made with earlier versions of this project still work.
+          </p>
+        </section>
+
+        <section class="pp-section" id="api" aria-labelledby="api-heading">
+          <h2 id="api-heading" class="h2">Your stats as JSON</h2>
+          <p class="note">Want to draw the numbers in your own design? These return JSON, and any website can read them (CORS is open).</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Address</th><th scope="col">What it returns</th></tr></thead>
+              <tbody>
+                <tr><td><code>/api/profile?platform=leetcode&amp;username=you</code></td><td>Your stats on one platform: rating, rank, problems solved, contests and daily activity.</td></tr>
+                <tr><td><code>/api/profile?codeforces=you&amp;leetcode=you</code></td><td>Several platforms in one request, one result per platform.</td></tr>
+                <tr><td><code>/api/stats?username=you</code></td><td>Codeforces only, with the full rating history. Add <code>&amp;full=1</code> for solved problems too.</td></tr>
+                <tr><td><code>/api/contests</code></td><td>Upcoming contests on Codeforces, LeetCode, AtCoder and CodeChef.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="pp-section" id="widget" aria-labelledby="widget-heading">
+          <h2 id="widget-heading" class="h2">A live card on any website</h2>
+          <p class="note">Put this line where the card should appear. It follows the visitor's light or dark mode and links to your profile.</p>
+          <div class="pp-code">
+            <div class="pp-code-top"><span>HTML</span></div>
+            <pre><code>&lt;script src="https://coderstatscard.vercel.app/widget.js" data-platform="leetcode" data-username="you" data-card="stats" async&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p class="note">Options: <code>data-platform</code>, <code>data-username</code>, <code>data-card</code>, <code>data-theme</code> (auto by default), <code>data-width</code> and <code>data-extra</code> for any option from the table above, like <code>year=2025</code>.</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">Questions about card links</h2>
+          <div class="faq">
+            <details class="faq-item" open><summary>How often does a card refresh?</summary><p>Platform cards every 30 minutes, upcoming contests every 10, and cards that don't use your stats once a day. Add <code>&amp;cache=</code> with a number of seconds, from 600 to 86400, to change it.</p></details>
+            <details class="faq-item"><summary>Do older links still work?</summary><p>Yes. Links made with earlier versions, including <code>/api/codeforces</code>, keep working.</p></details>
+            <details class="faq-item"><summary>Is there a rate limit?</summary><p>Cards are cached, so normal use on a profile or a site is fine. Please don't call the JSON API in a tight loop.</p></details>
+          </div>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">More free tools for your profile</h2>
+          <div class="tool-grid">
+            <a class="tool-tile" href="/github-readme-card-builder"><b>Card builder</b><span>One card at a time, with themes and colors</span></a>
+            <a class="tool-tile" href="/github-profile-readme-generator"><b>README generator</b><span>A whole profile README in one go</span></a>
+            <a class="tool-tile" href="/studio"><b>Profile Studio</b><span>ASCII portrait, terminal intro, snake and skyline</span></a>
+            <a class="tool-tile" href="/coding-year-in-review"><b>Year in review</b><span>Your coding year on one card</span></a>
+            <a class="tool-tile" href="/resume"><b>README resume</b><span>A Markdown resume for your profile</span></a>
+            <a class="tool-tile" href="/me"><b>Coder page</b><span>All your coding profiles in one link</span></a>
+            <a class="tool-tile" href="/compare-coding-profiles"><b>Compare profiles</b><span>You and a friend, side by side</span></a>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <img src="/favicon.svg" alt="" width="24" height="24" />
+            <span>Coder Stats Card</span>
+          </a>
+          <p class="footer-text">Live coding stats and README extras for your GitHub profile, from 13 platforms.</p>
+        </div>
+        <nav class="footer-links" aria-label="Site">
+          <p class="footer-heading">Make</p>
+          <a href="/github-readme-card-builder">Card builder</a>
+          <a href="/github-profile-readme-generator">README generator</a>
+          <a href="/studio">Profile Studio</a>
+          <a href="/coding-year-in-review">Year in review</a>
+          <a href="/resume">README resume</a>
+          <a href="/me">Coder page</a>
+          <a href="/compare-coding-profiles">Compare profiles</a>
+        </nav>
+        <nav class="footer-links" aria-label="Help">
+          <p class="footer-heading">Help</p>
+          <a href="/card-url-options">Card URL options</a>
+          <a href="/#faq">Questions</a>
+          <a class="footer-gh" href="/feedback">
+            <span class="icon-chat" aria-hidden="true"></span>Send feedback
+          </a>
+          <a href="/feedback?topic=platform">Report a broken platform</a>
+        </nav>
+        <nav class="footer-links footer-more" aria-label="More free tools">
+          <p class="footer-heading">More free tools</p>
+          <div class="tool" style="--tool: #14b8a6">
+            <a class="tool-link" href="https://chalkline.in" target="_blank" rel="noopener" aria-describedby="tool-chalkline">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span>Chalkline
+            </a>
+            <span class="tool-line">Free flowchart maker and online whiteboard</span>
+            <div class="tool-card" id="tool-chalkline" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span><span><strong>Chalkline</strong><span class="tool-url">chalkline.in</span></span></p>
+              <p class="tool-tag">Free flowchart maker and online whiteboard.</p>
+              <p class="tool-desc">Draw flowcharts, ER, UML and mind maps right in your browser. Turn code into a flowchart, SQL into an ER diagram, and draw together live. A free draw.io and Excalidraw alternative.</p>
+              <ul class="tool-chips"><li>No sign up</li><li>Works offline</li><li>Live collaboration</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #e0a400">
+            <a class="tool-link" href="https://corpusnetworth.in" target="_blank" rel="noopener" aria-describedby="tool-corpus">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span>CO₹PU$
+            </a>
+            <span class="tool-line">Private net worth tracker and tax calculator</span>
+            <div class="tool-card" id="tool-corpus" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span><span><strong>CO₹PU$</strong><span class="tool-url">corpusnetworth.in</span></span></p>
+              <p class="tool-tag">Private net worth tracker and tax calculator.</p>
+              <p class="tool-desc">Every rupee you own, added up in your browser. Track funds, stocks, gold, property and loans, read payslips and Form 16, and check taxes for India, the USA, the UK and five more countries.</p>
+              <ul class="tool-chips"><li>Nothing uploaded</li><li>8 countries</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #3b82f6">
+            <a class="tool-link" href="https://devpockettools.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-devpocket">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>DevPocket
+            </a>
+            <span class="tool-line">100 everyday developer tools in one tab</span>
+            <div class="tool-card" id="tool-devpocket" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong>DevPocket</strong><span class="tool-url">devpockettools.vercel.app</span></span></p>
+              <p class="tool-tag">100 everyday developer tools in one tab.</p>
+              <p class="tool-desc">JSON formatter, JWT decoder, regex tester, cron explainer and much more. Paste anything and it opens the right tool, with plain words explaining the result.</p>
+              <ul class="tool-chips"><li>100 tools</li><li>No tracking</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #ef4444">
+            <a class="tool-link" href="https://recnook.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-recnook">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span>Recnook
+            </a>
+            <span class="tool-line">Free screen recorder with no watermark</span>
+            <div class="tool-card" id="tool-recnook" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span><span><strong>Recnook</strong><span class="tool-url">recnook.vercel.app</span></span></p>
+              <p class="tool-tag">Free screen recorder with no watermark.</p>
+              <p class="tool-desc">Record your screen, webcam and audio, then trim, blur faces, add captions and export to MP4, WebM or GIF. Files never leave your device.</p>
+              <ul class="tool-chips"><li>No watermark</li><li>No sign up</li><li>Works offline</li></ul>
+            </div>
+          </div>
+        </nav>
+        <div class="footer-bottom">
+          <p>&copy; <span data-year>2026</span> Coder Stats Card</p>
+          <p>Not affiliated with GitHub or any of the coding platforms shown.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

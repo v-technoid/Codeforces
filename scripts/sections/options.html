@@ -1,0 +1,136 @@
+        <!-- Link options -->
+        <section class="section" id="options" aria-labelledby="options-heading">
+          <h2 id="options-heading" class="h2">Options for every card</h2>
+          <p class="note">
+            Every card is a plain image link, so you can also write it by hand. Start from
+            <code>/api/card?platform=leetcode&amp;username=YOUR_HANDLE</code> and add any of these. Older
+            <code>/api/codeforces</code> links keep working.
+          </p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>platform</code></td>
+                  <td>
+                    Which site: <span id="opt-platforms"></span>. Defaults to codeforces.
+                    <span class="example">Example: <code>platform=atcoder</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>username</code></td>
+                  <td>Your handle on that platform. Not needed for the README extras.</td>
+                </tr>
+                <tr>
+                  <td><code>type</code></td>
+                  <td>
+                    Which card: <span id="opt-types"></span>. Defaults to stats.
+                    <span class="example">Example: <code>type=heatmap</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>theme</code></td>
+                  <td>
+                    One of <span id="opt-themes"></span>. Defaults to light.
+                    <span class="example">Example: <code>theme=dark</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>hide</code></td>
+                  <td>
+                    Comma separated parts to leave out. Each card lists what it has in the <a href="/github-readme-card-builder">card builder</a>.
+                    <span class="example">Example: <code>hide=country,trend</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>bg_color</code> and friends</td>
+                  <td>
+                    Your own colors as hex without the #: bg_color, title_color, text_color, muted_color,
+                    border_color.
+                    <span class="example">Example: <code>bg_color=102a43&amp;text_color=f0f4f8</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>hide_border</code></td>
+                  <td>Removes the outline around the card.</td>
+                </tr>
+                <tr>
+                  <td><code>radius</code></td>
+                  <td>
+                    Corner roundness from 0 (square) to 24. The default is 10.
+                    <span class="example">Example: <code>radius=0</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>cache</code></td>
+                  <td>
+                    How long GitHub may keep a live card, in seconds, from 600 (10 minutes) to 86400 (a day). The default is 1800.
+                    <span class="example">Example: <code>cache=3600</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>animate</code></td>
+                  <td>Set to false for a still card with no animation.</td>
+                </tr>
+                <tr>
+                  <td><code>lines</code></td>
+                  <td>
+                    Typing intro only. The lines to type, separated by semicolons. Also <code>color</code>,
+                    <code>size</code>, <code>width</code>, <code>speed</code>, <code>pause</code>, <code>center</code>
+                    and <code>background</code>.
+                    <span class="example">Example: <code>type=typing&amp;lines=Hi, I'm Alex;I love DP</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>items</code></td>
+                  <td>
+                    Tech stack only. Your languages and tools, separated by commas. Also <code>title</code>.
+                    <span class="example">Example: <code>type=stack&amp;items=C++,Python,Git</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>type=combined</code></td>
+                  <td>
+                    The all platforms card. Give one handle per platform by its name, plus an optional
+                    <code>title</code>.
+                    <span class="example">Example: <code>type=combined&amp;codeforces=you&amp;leetcode=you&amp;atcoder=you</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>sites</code>, <code>count</code> and <code>tz</code></td>
+                  <td>
+                    Upcoming contests only. Which platforms to include (codeforces, leetcode, atcoder, codechef; all four by
+                    default), how many to list, and the time zone for their start times.
+                    <span class="example">Example: <code>type=upcoming&amp;sites=atcoder,codechef&amp;count=3&amp;tz=Asia/Kolkata</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>type=banner</code></td>
+                  <td>
+                    Header banner. <code>title</code>, <code>subtitle</code>, <code>shape</code> (wave, slice or rounded),
+                    <code>from</code> and <code>to</code> for the gradient, <code>text_color</code>, <code>height</code>, and
+                    <code>footer=true</code> to flip it for the bottom of a README.
+                    <span class="example">Example: <code>type=banner&amp;title=Hi, I'm Alex&amp;shape=slice</code></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>type=social</code></td>
+                  <td>
+                    One link badge for a "Connect with me" row. <code>site</code> is github, linkedin, x, email, website,
+                    youtube, instagram or discord, and <code>label</code> changes its text.
+                    <span class="example">Example: <code>type=social&amp;site=linkedin</code></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Platform cards refresh every 30 minutes (up to 48 times a day) and upcoming contests every 10, so new
+            results show up soon after they happen. Links made with earlier versions of this project still work.
+          </p>
+        </section>

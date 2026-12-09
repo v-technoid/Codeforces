@@ -3,7 +3,6 @@
 import { getCard } from "./lib/cards/index.js";
 import { getPlatform } from "./lib/platforms/index.js";
 import { setupChrome } from "./ui/header.js";
-import { loadRepoStats } from "./ui/github.js";
 import { cardAlt, cardLink, cardUrls, imageHtml } from "./ui/snippets.js";
 import { setupTheme } from "./ui/theme.js";
 import { downloadSharePng } from "./ui/share.js";
@@ -156,5 +155,4 @@ $("pp-copy").addEventListener("click", async () => {
 for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
 setupTheme();
 setupChrome();
-loadRepoStats();
 update();

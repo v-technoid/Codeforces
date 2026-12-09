@@ -3,7 +3,7 @@
 import { getCard } from "../lib/cards/index.js";
 import { defaultParams } from "../lib/cards/params.js";
 import { renderPlatformCard } from "../lib/cards/platform.js";
-import { supportedCards } from "../lib/platforms/index.js";
+import { PLATFORMS, supportedCards } from "../lib/platforms/index.js";
 import { SITE_NAME } from "../lib/site.js";
 import { rankForRating, titleCase } from "../lib/ranks.js";
 import { themes } from "../lib/themes.js";
@@ -17,13 +17,15 @@ import {
   esc,
   handleOrPlaceholder,
   isReal,
+  loadMulti,
   ORIGIN,
   shown,
   state,
   themeChipsHtml,
   toDataUri,
 } from "./core.js";
-import { paramsOf, showCardInBuilder } from "./builder.js";
+import { paramsOf } from "./builder.js";
+import { saveHandles } from "./store.js";
 import { isDark } from "./theme.js";
 import { cardAlt, cardLink, cardUrls, imageHtml } from "./snippets.js";
 
@@ -357,7 +359,10 @@ function extraHtml(id) {
         <span class="hint">Separate them with commas.</span>`;
     case "combined":
       return `<span class="hint" id="gen-combined-hint"></span>
-        <button type="button" class="link-button" id="gen-edit-handles">Add your handles</button>`;
+        <div class="gen-handles" id="gen-handles">${PLATFORMS.map(
+          (p) => `<label class="gen-link"><span>${esc(p.name)}</span>
+            <input class="input" data-combined="${p.id}" placeholder="${p.id === "cses" ? "User number" : "Handle"}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" /></label>`,
+        ).join("")}</div>`;
     default:
       return "";
   }
@@ -424,7 +429,17 @@ export function setupGenerator() {
   });
 
   $("gen-stack").value = g.stack.join(", ");
-  $("gen-edit-handles").addEventListener("click", () => showCardInBuilder("combined"));
+  // Handles for the All my platforms card, shared with the card builder page.
+  const combined = paramsOf("combined");
+  for (const input of document.querySelectorAll("[data-combined]")) input.value = combined[input.dataset.combined] ?? "";
+  $("gen-handles").addEventListener("input", (e) => {
+    const id = e.target.dataset.combined;
+    if (!id) return;
+    combined[id] = e.target.value.trim().replace(/^@/, "");
+    saveHandles(combined);
+    loadMulti(combined);
+    soon();
+  });
 
   $("gen-sections").addEventListener("change", (e) => {
     const box = e.target.closest("[data-section]");
@@ -519,9 +534,13 @@ export function renderGenerator() {
 
   const filled = combinedHandles();
   $("gen-combined-hint").textContent = filled
-    ? "Uses the handles from the All platforms card."
-    : "Add your handles in the All platforms card first.";
-  $("gen-edit-handles").textContent = filled ? "Edit handles" : "Add your handles";
+    ? "One card with every platform below. Leave out the ones you don't use."
+    : "Type your handle for each platform you use.";
+  // Handles loaded in the handle box at the top fill in here too.
+  const combined = paramsOf("combined");
+  for (const input of document.querySelectorAll("[data-combined]")) {
+    if (document.activeElement !== input && (combined[input.dataset.combined] ?? "") !== input.value) input.value = combined[input.dataset.combined] ?? "";
+  }
 
   // The intro follows the handle until the person writes their own lines.
   const intro = $("gen-intro");
@@ -567,5 +586,5 @@ export function renderGenerator() {
   $("gen-copy").querySelector("span").textContent = g.copied ? "Copied" : "Copy README";
   $("gen-hint").textContent = isReal()
     ? `Paste this into the README.md of a repository named exactly like your GitHub username. GitHub shows that README on your profile page.`
-    : `Enter your ${currentPlatform().name} handle at the top first, so the cards show your stats instead of YOUR_HANDLE.`;
+    : `Type your ${currentPlatform().name} handle at the top first, so the cards show your stats instead of YOUR_HANDLE.`;
 }

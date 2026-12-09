@@ -1,0 +1,17 @@
+        <!-- Compare -->
+        <section class="section" id="compare" aria-labelledby="compare-heading">
+          <h2 id="compare-heading" class="h2">Who is ahead?</h2>
+          <p class="note">Pick a platform and see where you and a friend stand, side by side. Each row shows who leads.</p>
+          <form class="compare-form" id="compare-form" novalidate>
+            <label class="sr-only" for="cmp-platform">Platform</label>
+            <select id="cmp-platform" class="input select cmp-platform"></select>
+            <label class="sr-only" for="cmp-a">First handle</label>
+            <input id="cmp-a" class="input" placeholder="First handle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" />
+            <span class="compare-and" aria-hidden="true">and</span>
+            <label class="sr-only" for="cmp-b">Second handle</label>
+            <input id="cmp-b" class="input" placeholder="Second handle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" />
+            <button class="button button-ink" type="submit" id="cmp-submit">Compare</button>
+          </form>
+          <p class="form-error" id="cmp-error" role="alert"></p>
+          <div id="compare-result"></div>
+        </section>

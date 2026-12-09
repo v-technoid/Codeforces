@@ -8,7 +8,6 @@ import { getPlatform } from "./lib/platforms/index.js";
 import { BLOG_MARKERS, blogWorkflow, FEED_SOURCES, rssFor } from "./lib/feeds.js";
 import { cardUrl } from "./lib/url.js";
 import { setupChrome } from "./ui/header.js";
-import { loadRepoStats } from "./ui/github.js";
 import { ORIGIN } from "./ui/core.js";
 import { setupTheme } from "./ui/theme.js";
 
@@ -399,7 +398,6 @@ $("rs-clear").addEventListener("click", () => {
 
 setupTheme();
 setupChrome();
-loadRepoStats();
 fillSimple();
 renderGroups();
 render();

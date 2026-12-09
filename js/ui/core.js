@@ -23,8 +23,6 @@ export const cleanHandle = (value) => value.trim().replace(/^@/, "");
 // preview deployment or on localhost still works after you paste it.
 export const ORIGIN = SITE_URL;
 
-export const REPO = { owner: "v-technoid", name: "Codeforces" };
-export const REPO_URL = `https://github.com/${REPO.owner}/${REPO.name}`;
 
 export const BROWSER_TZ = (() => {
   try {

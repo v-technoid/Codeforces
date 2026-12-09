@@ -1,0 +1,65 @@
+        <!-- Builder -->
+        <section class="section" id="build" aria-labelledby="builder-heading">
+          <div class="section-head">
+            <h2 id="builder-heading" class="h2">Build your GitHub README stats card</h2>
+            <p class="note" id="builder-note">Codeforces cards show sample data until you enter a handle.</p>
+          </div>
+
+          <div class="types" id="types"></div>
+
+          <div class="panel builder-grid">
+            <div class="preview-area" id="preview-area"></div>
+
+            <div class="controls" id="controls">
+              <fieldset class="group" id="params-group" hidden>
+                <legend class="legend">Card content</legend>
+                <div class="params" id="params"></div>
+              </fieldset>
+
+              <div class="control-stack" id="themed-controls">
+                <fieldset class="group">
+                  <legend class="legend" id="theme-legend">Theme</legend>
+                  <div class="chips" role="radiogroup" id="theme-chips"></div>
+                </fieldset>
+
+                <label class="check">
+                  <input type="checkbox" id="auto-mode" />
+                  <span>Match GitHub light and dark mode</span>
+                </label>
+
+                <fieldset class="group" id="dark-group" hidden>
+                  <legend class="legend">Theme in dark mode</legend>
+                  <div class="chips" role="radiogroup" id="dark-chips"></div>
+                </fieldset>
+              </div>
+
+              <fieldset class="group" id="fields-group">
+                <legend class="legend">Show on the card</legend>
+                <div class="fields" id="fields"></div>
+              </fieldset>
+
+              <details class="details" id="colors-details">
+                <summary>Custom colors</summary>
+                <div class="colors" id="colors"></div>
+                <button type="button" class="link-button" id="reset-colors" hidden>Reset colors</button>
+                <p class="small" id="colors-note" hidden>Custom colors apply to both the light and dark versions.</p>
+              </details>
+
+              <p class="small" id="card-note" hidden></p>
+            </div>
+
+            <div class="embed-area">
+              <div class="embed">
+                <div class="embed-bar">
+                  <div class="embed-tabs" role="tablist" aria-label="Snippet format" id="embed-tabs"></div>
+                  <button class="copy-button" type="button" id="copy" disabled>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <pre class="embed-code" role="tabpanel"><code id="embed-code"></code></pre>
+                <p class="embed-hint" id="embed-hint" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>

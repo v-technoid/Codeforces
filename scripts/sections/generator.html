@@ -1,0 +1,84 @@
+        <!-- README generator -->
+        <section class="section" id="generator" aria-labelledby="generator-heading">
+          <div class="section-head">
+            <h2 id="generator-heading" class="h2">Build your README</h2>
+            <p class="note">
+              Pick what goes on your profile. The preview shows it the way GitHub will. Want an ASCII portrait of
+              yourself, a terminal intro, a snake or a 3D skyline? Open the <a href="/studio">Profile Studio</a>.
+            </p>
+          </div>
+
+          <div class="gen-grid">
+            <div class="panel gen-controls">
+              <fieldset class="group">
+                <legend class="legend">Start from</legend>
+                <div class="presets" id="gen-presets"></div>
+              </fieldset>
+              <label class="param" for="gen-github">
+                <span class="param-label">Your GitHub username</span>
+                <input class="input" id="gen-github" placeholder="Optional, for links and GitHub stats" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" />
+              </label>
+              <fieldset class="group">
+                <legend class="legend">Sections</legend>
+                <div class="gen-sections" id="gen-sections"></div>
+              </fieldset>
+              <details class="gen-group gen-look">
+                <summary><span>Look</span><span class="gen-count is-on">Themes and layout</span></summary>
+                <div class="gen-group-body gen-look-body">
+
+              <fieldset class="group">
+                <legend class="legend" id="gen-theme-legend">Theme</legend>
+                <div class="chips" role="radiogroup" id="gen-theme-chips"></div>
+              </fieldset>
+              <label class="check">
+                <input type="checkbox" id="gen-auto" />
+                <span>Match GitHub light and dark mode</span>
+              </label>
+              <fieldset class="group" id="gen-dark-group">
+                <legend class="legend">Theme in dark mode</legend>
+                <div class="chips" role="radiogroup" id="gen-dark-chips"></div>
+              </fieldset>
+              <label class="check">
+                <input type="checkbox" id="gen-pairs" />
+                <span>Two platform cards per row</span>
+              </label>
+                </div>
+              </details>
+            </div>
+
+            <div class="gen-output">
+              <div class="gen-bar">
+                <div class="embed-tabs" role="tablist" aria-label="View" id="gen-tabs">
+                  <button type="button" role="tab" class="embed-tab" data-tab="preview">Preview</button>
+                  <button type="button" role="tab" class="embed-tab" data-tab="markdown">README.md</button>
+                </div>
+                <div class="segmented" id="gen-scheme" aria-label="Preview in">
+                  <button type="button" data-scheme="light">Light</button>
+                  <button type="button" data-scheme="dark">Dark</button>
+                </div>
+                <div class="gen-actions">
+                  <button class="copy-button" type="button" id="gen-copy">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copy README</span>
+                  </button>
+                  <button class="copy-button" type="button" id="gen-download">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                    <span>Download</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="gh-frame" id="gen-preview">
+                <div class="gh-file">
+                  <span class="icon-gh" aria-hidden="true"></span>
+                  <span>README.md</span>
+                </div>
+                <div class="gh-body" id="gen-preview-body"></div>
+              </div>
+              <div class="gen-code-wrap" id="gen-code-wrap" hidden>
+                <pre class="embed-code gen-code"><code id="gen-code"></code></pre>
+              </div>
+              <p class="small gen-hint" id="gen-hint"></p>
+            </div>
+          </div>
+        </section>
