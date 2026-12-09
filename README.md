@@ -6,6 +6,27 @@ Free, live stats cards for your **GitHub profile README** from **LeetCode, Codef
 
 ![Codeforces card](https://coderstatscard.vercel.app/api/card?username=tourist&theme=dark)
 
+## Pages
+
+The home page is a short hub. Each tool has its own page, so each can rank for its own search:
+
+| Page | What it is |
+| ---- | ---------- |
+| `/github-readme-card-builder` | The card builder and the Codeforces rank colors |
+| `/github-profile-readme-generator` | The README generator, with its own handle boxes for the All platforms card |
+| `/compare-coding-profiles` | Two profiles side by side |
+| `/card-url-options` | Every card option, the JSON API and the website widget |
+| `/feedback` | Feedback form (Web3Forms), not indexed |
+| `/studio`, `/resume`, `/me`, `/coding-year-in-review`, `/<platform>-stats-card` | As before |
+
+The tool pages are made by `node scripts/build-pages.js` from the fragments in `scripts/sections/`. Old links such as `/#generator` or `/?handle=you` are sent to the new pages by a small script at the top of `index.html`. Handles typed on one page are remembered in the browser (`js/ui/store.js`) and fill in on the others.
+
+### Turning on the feedback form
+
+1. Sign up at [web3forms.com](https://web3forms.com) with the email that should get the messages.
+2. Copy the access key it sends you into `WEB3FORMS_KEY` at the top of `js/feedback.js`. The key is meant to be public: it can only send mail to that inbox.
+3. Push. Until then the form tells visitors it isn't connected yet.
+
 ## Supported platforms
 
 | Platform | `platform=` | Cards | How it reads your data |
@@ -24,7 +45,7 @@ Free, live stats cards for your **GitHub profile README** from **LeetCode, Codef
 | UVa Online Judge | `uva` | profile, heatmap, streak, year in code, snake, 3D skyline, achievements, badge | uHunt API |
 | CSES | `cses` | profile, achievements, badge | Public problem set page (use your user number) |
 
-Platforms marked "public profile page" have no API, so their reader can break when the site redesigns its pages. If one stops working, run the check script below and open an issue with its output.
+Platforms marked "public profile page" have no API, so their reader can break when the site redesigns its pages. If one stops working, run the check script below and look at its output.
 
 Not included: HackerEarth, Coding Ninjas and InterviewBit only show profile data after login or through JavaScript, so a server can't read it. LeetCode China uses a separate site with different data and could be added later.
 
@@ -161,7 +182,7 @@ favicon.svg, icon-*.png, apple-touch-icon.png   Site icons
 
 ### Light and dark mode
 
-The button next to "Star on GitHub" switches the site between Auto (follows your device), Light and Dark. The new colors spread out in a circle from the button in browsers that support view transitions, and fade in everywhere else. If your device asks for less motion, it switches instantly. The choice is saved in your browser.
+The button next to "Feedback" switches the site between Auto (follows your device), Light and Dark. The new colors spread out in a circle from the button in browsers that support view transitions, and fade in everywhere else. If your device asks for less motion, it switches instantly. The choice is saved in your browser.
 
 ## Use it outside GitHub
 
