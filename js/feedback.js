@@ -4,7 +4,7 @@
 // To turn it on: sign up at web3forms.com with the email that should get the
 // messages, copy the access key it sends you, and paste it below. The key is
 // made to sit in public web pages: it can only send a message to that inbox.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "6cad7821-2e5d-4fc7-9422-efde4882a918";
 
 import { setupChrome } from "./ui/header.js";
 import { setupTheme } from "./ui/theme.js";
