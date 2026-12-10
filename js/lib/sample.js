@@ -176,6 +176,9 @@ export function samplePlatformStats(platform, now = SAMPLE_NOW) {
     activity: {
       start: new Date(start * 86400000).toISOString().slice(0, 10),
       counts: counts.slice(0, today - start + 1),
+      // Codeforces cards also know new problems solved per day: about half of
+      // the submissions, the way real accepted first tries look.
+      ...(platform.id === "codeforces" ? { solved: counts.slice(0, today - start + 1).map((c) => Math.round(c * 0.55)) } : {}),
       total: counts.reduce((a, b) => a + b, 0),
       activeDays: counts.filter(Boolean).length,
     },

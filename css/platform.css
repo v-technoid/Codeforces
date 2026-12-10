@@ -578,3 +578,77 @@
   color: var(--danger, #c0392b);
   font-weight: 600;
 }
+
+/* ---------- Platform tiles: /platforms and the home page ---------- */
+
+.plat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.plat-tile {
+  --tile: var(--c);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root[data-theme="dark"] .plat-tile {
+  --tile: var(--c-dark);
+}
+
+/* A strip of the platform's color along the top. */
+.plat-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--tile);
+}
+
+.plat-tile:hover {
+  border-color: var(--tile);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px var(--tile);
+}
+
+.plat-tile-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 16.5px;
+}
+
+.plat-tile .pp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tile);
+  flex-shrink: 0;
+}
+
+.plat-tile-line {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.plat-tile-meta {
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--tile);
+  font-size: 12.5px;
+  font-weight: 600;
+}

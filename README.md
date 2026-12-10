@@ -17,6 +17,9 @@ The home page is a short hub. Each tool has its own page, so each can rank for i
 | `/compare-coding-profiles` | Two profiles side by side |
 | `/card-url-options` | Every card option, the JSON API and the website widget |
 | `/feedback` | Feedback form (Web3Forms), not indexed |
+| `/platforms` | All 13 platforms as tiles, plus every focused page |
+| `/<platform>-wrapped` | Wrapped pages for Codeforces, LeetCode, AtCoder and CodeChef (the year card, with a year picker) |
+| `/codeforces-rating-graph`, `/leetcode-heatmap`, ... | 12 pages for one popular card each, words in `scripts/focus-copy.js` |
 | `/studio`, `/resume`, `/me`, `/coding-year-in-review`, `/<platform>-stats-card` | As before |
 
 The tool pages are made by `node scripts/build-pages.js` from the fragments in `scripts/sections/`. Old links such as `/#generator` or `/?handle=you` are sent to the new pages by a small script at the top of `index.html`. Handles typed on one page are remembered in the browser (`js/ui/store.js`) and fill in on the others.

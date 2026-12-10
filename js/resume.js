@@ -290,7 +290,8 @@ let tab = "preview";
 function render() {
   const md = toMarkdown();
   $("rs-code").textContent = md;
-  $("rs-preview").innerHTML = preview(md);
+  // The preview's top heading is a lookalike, so the page keeps one real h1.
+  $("rs-preview").innerHTML = preview(md).replace(/<h1\b([^>]*)>/g, '<p role="heading" aria-level="2" class="rs-h1"$1>').replace(/<\/h1>/g, "</p>");
   $("rs-code-box").hidden = tab !== "code";
   $("rs-preview").hidden = tab !== "preview";
   $("rs-line").textContent = ratingsLine() || "Add a coding handle to get a line like: Codeforces Expert (1734) · LeetCode Knight (1890)";

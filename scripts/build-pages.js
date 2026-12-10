@@ -5,16 +5,19 @@
 // Run it again after changing the platform words (scripts/platform-copy.js),
 // the cards, or the shared header and footer in studio.html. It writes:
 //   <slug>.html                    one page per platform
+//   <platform>-wrapped.html, <platform>-<card>.html   the focused pages (scripts/focus-copy.js)
+//   platforms.html                 the list of all platforms
 //   img/samples/<id>-<card>-<light|dark>.svg   the sample cards on those pages
 //   the platform list in sitemap.xml and the platform links on the home page
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { getCard } from "../js/lib/cards/index.js";
 import { renderPlatformCard } from "../js/lib/cards/platform.js";
-import { PLATFORMS, supportedCards } from "../js/lib/platforms/index.js";
+import { getPlatform, PLATFORMS, supportedCards } from "../js/lib/platforms/index.js";
 import { samplePlatformStats } from "../js/lib/sample.js";
 import { themes } from "../js/lib/themes.js";
 import { COPY, PALETTE } from "./platform-copy.js";
+import { CARD_PAGES, WRAPPED } from "./focus-copy.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = "https://coderstatscard.vercel.app";
@@ -247,6 +250,18 @@ function page(platform, sizes) {
           </div>
         </section>
 
+${
+          focusLinks(platform.id, null).length
+            ? `
+        <section class="pp-section">
+          <h2 class="h2">Popular ${esc(platform.name)} pages</h2>
+          <div class="tool-grid">
+            ${focusLinks(platform.id, null).join("\n            ")}
+          </div>
+        </section>
+`
+            : ""
+        }
         <section class="pp-section">
           <h2 class="h2">Stats cards for other platforms</h2>
           <p class="pp-more">Practice on more than one site? Show them all together in the <a href="/github-readme-card-builder?card=combined">All platforms card</a>, or pick another platform:</p>
@@ -423,9 +438,233 @@ function yearPage(sizesById) {
         </section>
 
         <section class="pp-section">
+          <h2 class="h2">Wrapped ${WRAP_YEAR} for your platform</h2>
+          <div class="tool-grid">
+            ${FOCUS.filter((f) => f.wrapped).map((f) => `<a class="tool-tile" href="/${f.slug}"><b>${esc(f.platform.name)} Wrapped ${WRAP_YEAR}</b><span>${esc(f.platform.id === "codeforces" ? "Problems solved, streak and rating change" : "Submissions, streak and rating change")}</span></a>`).join("\n            ")}
+          </div>
+        </section>
+
+        <section class="pp-section">
           <h2 class="h2">Stats cards for each platform</h2>
           <div class="pp-others">
             ${PLATFORMS.map((p) => `<a href="/${COPY[p.id].slug}" style="--c: ${p.accent.light}; --c-dark: ${p.accent.dark}"><span class="pp-dot" aria-hidden="true"></span>${esc(p.name)}</a>`).join("\n            ")}
+          </div>
+        </section>
+      </main>
+
+      ${FOOTER}
+    </div>
+  </body>
+</html>
+`;
+}
+
+/* ---------- Focused pages: one card on one platform ---------- */
+// The Wrapped pages (/codeforces-wrapped, ...) and the card pages
+// (/leetcode-heatmap, ...). Words live in scripts/focus-copy.js.
+
+// The Wrapped pages are about the year that's ending: in January they still
+// talk about last year, from February on about this one.
+const NOW = new Date();
+const WRAP_YEAR = NOW.getUTCMonth() === 0 ? NOW.getUTCFullYear() - 1 : NOW.getUTCFullYear();
+const withYear = (s) => s.replaceAll("{year}", String(WRAP_YEAR));
+
+/** Every focused page, ready to build: Wrapped pages first, then card pages. */
+const FOCUS = [
+  ...Object.entries(WRAPPED).map(([id, w]) => {
+    const platform = getPlatform(id);
+    return {
+      kind: "wrapped",
+      slug: w.slug,
+      platform,
+      card: "year",
+      name: `Wrapped ${WRAP_YEAR}`,
+      title: withYear(w.title),
+      description: withYear(w.description),
+      h1: [`${platform.name} Wrapped`, String(WRAP_YEAR)],
+      kicker: `<b>New</b> your ${WRAP_YEAR} on ${esc(platform.name)}`,
+      lede: w.lede,
+      shows: [
+        id === "codeforces" ? "New problems solved this year, each counted once" : "Your submissions this year, as one big number",
+        "Active days out of the days so far, so showing up counts, not only volume",
+        "Your longest streak of the year, with its dates",
+        "Your busiest month, and a bar for every month",
+        `Your ${platform.name} rating at the start and end of the year`,
+      ],
+      why: w.counts,
+      faq: [
+        ["How do I share my Wrapped on LinkedIn or X?", "Pick a size under the card and press Download PNG. Square works best for LinkedIn and X posts, Story for Instagram. LinkedIn and X don't show live SVG cards, so the PNG is a snapshot of today."],
+        ...w.faq.map(([q, a]) => [withYear(q), withYear(a)]),
+        ["Can I keep it on my GitHub profile?", `Yes. Copy the code and paste it into your profile README. Keep &year=${WRAP_YEAR} in the link and the card stays on ${WRAP_YEAR}; take it out and it starts fresh every January.`],
+      ],
+      wrapped: true,
+    };
+  }),
+  ...CARD_PAGES.map((c) => ({
+    kind: "card",
+    ...c,
+    platform: getPlatform(c.platform),
+    kicker: `<b>Live</b> ${esc(getPlatform(c.platform).name)} ${esc(c.name.toLowerCase())}, updated every 30 minutes`,
+  })),
+];
+
+/** Links to the other focused pages for the same platform, and its main page. */
+function focusLinks(platformId, self) {
+  const list = FOCUS.filter((f) => f.platform.id === platformId && f.slug !== self);
+  return list.map((f) => `<a class="tool-tile" href="/${f.slug}"><b>${esc(f.platform.name)} ${esc(f.kind === "wrapped" ? `Wrapped ${WRAP_YEAR}` : f.name.toLowerCase())}</b><span>${esc(f.kind === "wrapped" ? "Your year in review, to share or keep" : f.short)}</span></a>`);
+}
+
+function focusPage(f, sizes) {
+  const { platform } = f;
+  const url = `${SITE}/${f.slug}`;
+  const c = COPY[platform.id];
+  const handleLabel = platform.id === "atcoder" ? "user name" : platform.id === "codeforces" ? "handle" : "username";
+  const size = sizes[f.card];
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: f.title, description: f.description, inLanguage: "en", isPartOf: { "@type": "WebSite", name: "Coder Stats Card", url: `${SITE}/` }, about: { "@type": "Thing", name: platform.name } },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Coder Stats Card", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: `${platform.name} stats card`, item: `${SITE}/${c.slug}` },
+          { "@type": "ListItem", position: 3, name: f.name, item: url },
+        ],
+      },
+    ],
+  };
+  const faq = [
+    ["How often is the data updated?", `Every 30 minutes, so up to 48 times a day. Nobody ever sees ${platform.name} numbers older than about an hour, and if ${platform.name} is down for a while, the card keeps your last good numbers.`],
+    ...f.faq,
+    ["Is it free? Do I need an account?", "It's free, with no sign up. You only need your public profile name. Nothing is stored about you."],
+  ];
+  const years = [WRAP_YEAR, WRAP_YEAR - 1];
+  const related = focusLinks(platform.id, f.slug);
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${esc(f.title)}</title>
+    <meta name="description" content="${esc(f.description)}" />
+    <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="en" href="${url}" />
+    <link rel="alternate" hreflang="x-default" href="${url}" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5fc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coder Stats Card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="${esc(f.h1.join(" "))}" />
+    <meta property="og:description" content="${esc(f.description)}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${SITE}/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(f.h1.join(" "))}" />
+    <meta name="twitter:description" content="${esc(f.description)}" />
+    <meta name="twitter:image" content="${SITE}/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">${JSON.stringify(ld)}</script>
+
+    ${HEAD_THEME}
+
+    <script defer src="/js/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
+    <script type="module" src="/js/platform-page.js"></script>
+    ${paletteStyle(platform.id)}
+  </head>
+  <body class="pp-themed">
+    <!-- Made by scripts/build-pages.js. Edit that script or scripts/focus-copy.js, not this file. -->
+    <div class="page">
+      ${HEADER}
+
+      <main class="pp${f.wrapped ? " pp-year-page" : ""}" id="pp" data-platform="${platform.id}" data-name="${esc(platform.name)}">
+        <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><a href="/${c.slug}">${esc(platform.name)}</a><span aria-hidden="true">/</span><span>${esc(f.name)}</span></nav>
+        <section class="pp-hero${size.w > 600 ? " pp-hero-wide" : ""}" style="--plat: ${platform.accent.light}; --plat-dark: ${platform.accent.dark}">
+          <div class="pp-copy">
+            <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span>${f.kicker}</p>
+            <h1 class="pp-title">${esc(f.h1[0])} <span class="grad-text">${esc(f.h1[1])}</span></h1>
+            <p class="pp-lede">${esc(f.lede)}</p>
+
+            <form class="pp-form" id="pp-form" novalidate>
+              <input type="hidden" id="pp-card" value="${f.card}" />${
+                f.wrapped
+                  ? `
+              <label class="param"><span class="param-label">Year</span>
+                <select class="input select" id="pp-year">${years.map((y) => `<option value="${y}">${y}</option>`).join("")}</select>
+              </label>`
+                  : ""
+              }
+              <label class="param pp-handle"><span class="param-label">Your ${esc(platform.name)} ${handleLabel}</span>
+                <input class="input" id="pp-handle" placeholder="Your ${esc(platform.name)} ${handleLabel}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" />
+              </label>
+              <label class="param"><span class="param-label">Theme</span>
+                <select class="input select" id="pp-theme"><option value="auto">Auto light and dark</option>${Object.values(themes).map((t) => `<option value="${t.id}">${esc(t.label)}</option>`).join("")}</select>
+              </label>
+              <button class="button button-primary" type="submit" id="pp-go">${f.wrapped ? "Show my Wrapped" : "Show my card"}</button>
+            </form>
+            <p class="small pp-hint" id="pp-hint">${esc(platform.hint)}. Showing a sample until you add yours.</p>
+          </div>
+
+          <div class="pp-preview">
+            <div class="pp-stage" id="pp-stage">
+              ${sampleImg(platform, f.card, size, { eager: true, id: "pp-sample" })}
+              <img class="pp-live" id="pp-live" alt="" hidden />
+            </div>
+            <div class="pp-code">
+              <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
+              <pre><code id="pp-snippet"></code></pre>
+            </div>
+            <div class="pp-share">
+              <span class="pp-share-text"><b>Share it on LinkedIn or X.</b> They don't show SVG, so download a PNG.</span>
+              <select class="input select" id="pp-size" aria-label="Image size">
+                <option value="square">Square post</option>
+                <option value="wide">Wide post</option>
+                <option value="story">Story</option>
+                <option value="card">Just the card</option>
+              </select>
+              <button class="copy-button" type="button" id="pp-png">Download PNG</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">What ${f.wrapped ? `your ${esc(platform.name)} Wrapped` : "the card"} shows</h2>
+          <ul class="pp-shows">${f.shows.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+          <p class="pp-source">${esc(f.why)}</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">How to add it to your GitHub profile</h2>
+          <ol class="pp-steps">
+            <li><b>Type your ${handleLabel}.</b> Use the name from your ${esc(platform.name)} profile address${f.wrapped ? ", and pick the year" : ""}.</li>
+            <li><b>Copy the code.</b> On Auto, it switches between a light and a dark card with GitHub's theme.</li>
+            <li><b>Paste it in your profile README.</b> That's the README.md in the repository named after your GitHub username. It updates on its own every 30 minutes.</li>
+          </ol>
+          <p class="pp-more">It also works on a website, portfolio or Notion page: pick "Website" or "Image link" above the code. Want more cards? See every <a href="/${c.slug}">${esc(platform.name)} card</a>, or let the <a href="/github-profile-readme-generator?platform=${platform.id}">README generator</a> write your whole profile.</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">Questions</h2>
+          <div class="faq">
+            ${faq.map(([q, a], i) => `<details class="faq-item"${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n            ")}
+          </div>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">More for ${esc(platform.name)}</h2>
+          <div class="tool-grid">
+            <a class="tool-tile" href="/${c.slug}"><b>All ${esc(platform.name)} cards</b><span>Every card, with examples and a quick maker</span></a>
+            ${related.join("\n            ")}
+            <a class="tool-tile" href="/platforms"><b>Other platforms</b><span>Cards for all 13 coding sites</span></a>
           </div>
         </section>
       </main>
@@ -623,7 +862,7 @@ const ME_BODY = `
           <div class="me-head">
             <img class="me-avatar" id="me-avatar" alt="" width="96" height="96" hidden />
             <div>
-              <h1 class="me-name" id="me-name-out"></h1>
+              <p class="me-name" id="me-name-out" role="heading" aria-level="1"></p>
               <p class="me-bio" id="me-bio-out"></p>
               <div class="me-chips" id="me-chips"></div>
             </div>
@@ -666,6 +905,7 @@ const TOOLS = [
   ["me", "Coder page", "All your coding profiles in one link"],
   ["compare-coding-profiles", "Compare profiles", "You and a friend, side by side"],
   ["card-url-options", "Card URL options", "Every option, and the JSON API"],
+  ["platforms", "All platforms", "Cards for all 13 coding sites"],
 ];
 const moreTools = (self) => `
         <section class="pp-section">
@@ -908,7 +1148,69 @@ const TOOL_PAGES = [
     index: false,
   },
 ];
+
+// One line per platform for the platform tiles on /platforms and the home page.
+const SHORT = {
+  codeforces: "Rating in your rank color, rating graph, solved problems and heatmap",
+  leetcode: "Easy, Medium and Hard solved, contest rating, streak and heatmap",
+  atcoder: "Rating in AtCoder colors, ABC, ARC and AGC history and heatmap",
+  codechef: "Stars, rating graph through the Starters and activity heatmap",
+  gfg: "Problems solved by difficulty, coding score and institute rank",
+  hackerrank: "Badges, stars and certificates from your HackerRank profile",
+  topcoder: "Algorithm rating, rank color and challenge history",
+  codewars: "Kyu rank, honor and katas completed by language",
+  dmoj: "Rating, points and problems solved on DMOJ",
+  spoj: "World rank, points and problems solved on SPOJ",
+  kattis: "Score, rank and problems solved on Open Kattis",
+  uva: "Problems solved, submissions and activity from uHunt",
+  cses: "Problems solved in the CSES problem set, by section",
+};
+const platformTiles = () =>
+  PLATFORMS.map(
+    (p) => `<a class="plat-tile" href="/${COPY[p.id].slug}" style="--c: ${p.accent.light}; --c-dark: ${p.accent.dark}">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>${esc(p.name)}</span>
+              <span class="plat-tile-line">${esc(SHORT[p.id])}</span>
+              <span class="plat-tile-meta">${supportedCards(p).length} cards${FOCUS.some((f) => f.platform.id === p.id && f.wrapped) ? ` · Wrapped ${WRAP_YEAR}` : ""}</span>
+            </a>`,
+  ).join("\n            ");
+
+const PLATFORMS_BODY = `
+      <main class="pp tool-page" id="tool">${intro({
+        name: "Platforms",
+        kicker: "<b>13</b> coding platforms",
+        h1: 'Coding stats cards for <span class="grad-text">every platform</span>',
+        lede: "Pick your coding site to see every card it has, with examples, a quick card maker and answers for that site. Practice on more than one? The All platforms card puts them together.",
+        box: false,
+      })}
+        <section class="pp-section">
+          <div class="plat-grid">
+            ${platformTiles()}
+          </div>
+        </section>
+        <section class="pp-section">
+          <h2 class="h2">Popular pages</h2>
+          <div class="tool-grid">
+            ${FOCUS.map((f) => `<a class="tool-tile" href="/${f.slug}"><b>${esc(f.platform.name)} ${esc(f.wrapped ? `Wrapped ${WRAP_YEAR}` : f.name.toLowerCase())}</b><span>${esc(f.wrapped ? "Your year in review, to share or keep" : f.short)}</span></a>`).join("\n            ")}
+          </div>
+        </section>
+${faqHtml("Questions about platforms", [
+  ["Can I show more than one platform?", 'Yes. The <a href="/github-readme-card-builder?card=combined">All platforms card</a> shows every site you use in one card, with your rating or solved count for each.'],
+  ["Why isn't HackerEarth or Coding Ninjas here?", "Their profiles only show data after you log in, or build the page with JavaScript, so a server can't read them. Platforms are added when they share public data."],
+  ["A platform stopped loading. What now?", 'Some sites have no public API, so their cards read the public profile page, and a redesign can break that. <a href="/feedback?topic=platform">Tell us which one</a> and it gets fixed.'],
+])}
+${moreTools("platforms")}
+      </main>`;
+
+TOOL_PAGES.push({
+  slug: "platforms",
+  title: "Coding Stats Cards for 13 Platforms | LeetCode, Codeforces & More",
+  ogTitle: "Coding stats cards for every platform",
+  description: "Live GitHub README stats cards for Codeforces, LeetCode, AtCoder, CodeChef, GeeksforGeeks, HackerRank, TopCoder, Codewars, DMOJ, SPOJ, Kattis, UVa and CSES.",
+  body: PLATFORMS_BODY,
+  script: "/js/docs.js",
+});
 for (const t of TOOL_PAGES) writeFileSync(`${ROOT}/${t.slug}.html`, toolPage(t));
+for (const f of FOCUS) writeFileSync(`${ROOT}/${f.slug}.html`, focusPage(f, allSizes[f.platform.id]));
 
 // Sitemap: the home page, the tools and every platform page.
 const urls = [
@@ -921,7 +1223,9 @@ const urls = [
   ["me", "0.8"],
   ["compare-coding-profiles", "0.8"],
   ["card-url-options", "0.7"],
+  ["platforms", "0.8"],
   ...PLATFORMS.map((p) => [COPY[p.id].slug, "0.8"]),
+  ...FOCUS.map((f) => [f.slug, f.wrapped ? "0.9" : "0.7"]),
 ];
 writeFileSync(
   `${ROOT}/sitemap.xml`,
@@ -943,7 +1247,7 @@ const index = readFileSync(indexPath, "utf8");
 const A = "<!-- platform-links:start -->";
 const B = "<!-- platform-links:end -->";
 if (index.includes(A)) {
-  const links = PLATFORMS.map((p) => `<a href="/${COPY[p.id].slug}" style="--c: ${p.accent.light}; --c-dark: ${p.accent.dark}"><span class="pp-dot" aria-hidden="true"></span>${esc(p.name)}</a>`).join("\n            ");
+  const links = platformTiles();
   writeFileSync(indexPath, index.slice(0, index.indexOf(A) + A.length) + "\n            " + links + "\n            " + index.slice(index.indexOf(B)));
 }
-console.log(`Built ${PLATFORMS.length} platform pages.`);
+console.log(`Built ${PLATFORMS.length} platform pages, ${FOCUS.length} focused pages and ${urls.length} sitemap entries.`);

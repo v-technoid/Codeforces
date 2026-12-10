@@ -118,6 +118,7 @@
           <a href="/github-readme-card-builder">Cards</a>
           <a href="/github-profile-readme-generator">README generator</a>
           <a href="/studio">Studio</a>
+          <a href="/platforms">Platforms</a>
           <a href="/compare-coding-profiles">Compare</a>
         </nav>
         <button type="button" class="theme-toggle" id="theme-toggle" data-choice="system" aria-label="Theme">
@@ -168,9 +169,9 @@
               <button class="button button-primary button-lg" type="submit" id="handle-submit">Make my cards</button>
             </form>
             <p id="handle-error" class="form-error" role="alert"></p>
-            <a class="studio-cta" href="/studio">
+            <a class="studio-cta" href="/coding-year-in-review">
               <span class="studio-cta-badge">New</span>
-              Profile Studio: ASCII portrait, terminal intro, snake and 3D skyline, all in one place
+              Wrapped 2026: your Codeforces, LeetCode, AtCoder or CodeChef year on one card
               <span aria-hidden="true">→</span>
             </a>
             <div class="platform-strip">
@@ -203,22 +204,74 @@
         <!-- One page per platform (made by scripts/build-pages.js) -->
         <section class="section" id="platforms" aria-labelledby="platforms-heading">
           <h2 id="platforms-heading" class="h2">Stats cards for each coding platform</h2>
-          <p class="note">Every platform has its own page with sample cards, a quick card maker and answers for that site.</p>
-          <div class="pp-others">
+          <p class="note">Every platform has its own page with sample cards, a quick card maker and answers for that site. <a href="/platforms">See all platforms and popular pages</a>.</p>
+          <div class="plat-grid">
             <!-- platform-links:start -->
-            <a href="/codeforces-stats-card" style="--c: #1f6fb2; --c-dark: #5aa6e6"><span class="pp-dot" aria-hidden="true"></span>Codeforces</a>
-            <a href="/leetcode-stats-card" style="--c: #c77700; --c-dark: #ffa116"><span class="pp-dot" aria-hidden="true"></span>LeetCode</a>
-            <a href="/atcoder-stats-card" style="--c: #222222; --c-dark: #e6e6e6"><span class="pp-dot" aria-hidden="true"></span>AtCoder</a>
-            <a href="/codechef-stats-card" style="--c: #5b4638; --c-dark: #c9a98f"><span class="pp-dot" aria-hidden="true"></span>CodeChef</a>
-            <a href="/geeksforgeeks-stats-card" style="--c: #2f8d46; --c-dark: #4cc46b"><span class="pp-dot" aria-hidden="true"></span>GeeksforGeeks</a>
-            <a href="/hackerrank-stats-card" style="--c: #1a8a4a; --c-dark: #2ec866"><span class="pp-dot" aria-hidden="true"></span>HackerRank</a>
-            <a href="/topcoder-stats-card" style="--c: #1c6ea4; --c-dark: #4ea8de"><span class="pp-dot" aria-hidden="true"></span>TopCoder</a>
-            <a href="/codewars-stats-card" style="--c: #b1361e; --c-dark: #e25d42"><span class="pp-dot" aria-hidden="true"></span>Codewars</a>
-            <a href="/dmoj-stats-card" style="--c: #a07800; --c-dark: #f0c419"><span class="pp-dot" aria-hidden="true"></span>DMOJ</a>
-            <a href="/spoj-stats-card" style="--c: #2f6ea8; --c-dark: #5a9ad8"><span class="pp-dot" aria-hidden="true"></span>SPOJ</a>
-            <a href="/kattis-stats-card" style="--c: #b5650d; --c-dark: #f0a03c"><span class="pp-dot" aria-hidden="true"></span>Kattis</a>
-            <a href="/uva-stats-card" style="--c: #5b3f8c; --c-dark: #a88ad8"><span class="pp-dot" aria-hidden="true"></span>UVa</a>
-            <a href="/cses-stats-card" style="--c: #1b5e8f; --c-dark: #5aa0d0"><span class="pp-dot" aria-hidden="true"></span>CSES</a>
+            <a class="plat-tile" href="/codeforces-stats-card" style="--c: #1f6fb2; --c-dark: #5aa6e6">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>Codeforces</span>
+              <span class="plat-tile-line">Rating in your rank color, rating graph, solved problems and heatmap</span>
+              <span class="plat-tile-meta">13 cards · Wrapped 2026</span>
+            </a>
+            <a class="plat-tile" href="/leetcode-stats-card" style="--c: #c77700; --c-dark: #ffa116">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>LeetCode</span>
+              <span class="plat-tile-line">Easy, Medium and Hard solved, contest rating, streak and heatmap</span>
+              <span class="plat-tile-meta">13 cards · Wrapped 2026</span>
+            </a>
+            <a class="plat-tile" href="/atcoder-stats-card" style="--c: #222222; --c-dark: #e6e6e6">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>AtCoder</span>
+              <span class="plat-tile-line">Rating in AtCoder colors, ABC, ARC and AGC history and heatmap</span>
+              <span class="plat-tile-meta">12 cards · Wrapped 2026</span>
+            </a>
+            <a class="plat-tile" href="/codechef-stats-card" style="--c: #5b4638; --c-dark: #c9a98f">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>CodeChef</span>
+              <span class="plat-tile-line">Stars, rating graph through the Starters and activity heatmap</span>
+              <span class="plat-tile-meta">12 cards · Wrapped 2026</span>
+            </a>
+            <a class="plat-tile" href="/geeksforgeeks-stats-card" style="--c: #2f8d46; --c-dark: #4cc46b">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>GeeksforGeeks</span>
+              <span class="plat-tile-line">Problems solved by difficulty, coding score and institute rank</span>
+              <span class="plat-tile-meta">4 cards</span>
+            </a>
+            <a class="plat-tile" href="/hackerrank-stats-card" style="--c: #1a8a4a; --c-dark: #2ec866">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>HackerRank</span>
+              <span class="plat-tile-line">Badges, stars and certificates from your HackerRank profile</span>
+              <span class="plat-tile-meta">4 cards</span>
+            </a>
+            <a class="plat-tile" href="/topcoder-stats-card" style="--c: #1c6ea4; --c-dark: #4ea8de">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>TopCoder</span>
+              <span class="plat-tile-line">Algorithm rating, rank color and challenge history</span>
+              <span class="plat-tile-meta">3 cards</span>
+            </a>
+            <a class="plat-tile" href="/codewars-stats-card" style="--c: #b1361e; --c-dark: #e25d42">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>Codewars</span>
+              <span class="plat-tile-line">Kyu rank, honor and katas completed by language</span>
+              <span class="plat-tile-meta">4 cards</span>
+            </a>
+            <a class="plat-tile" href="/dmoj-stats-card" style="--c: #a07800; --c-dark: #f0c419">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>DMOJ</span>
+              <span class="plat-tile-line">Rating, points and problems solved on DMOJ</span>
+              <span class="plat-tile-meta">6 cards</span>
+            </a>
+            <a class="plat-tile" href="/spoj-stats-card" style="--c: #2f6ea8; --c-dark: #5a9ad8">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>SPOJ</span>
+              <span class="plat-tile-line">World rank, points and problems solved on SPOJ</span>
+              <span class="plat-tile-meta">3 cards</span>
+            </a>
+            <a class="plat-tile" href="/kattis-stats-card" style="--c: #b5650d; --c-dark: #f0a03c">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>Kattis</span>
+              <span class="plat-tile-line">Score, rank and problems solved on Open Kattis</span>
+              <span class="plat-tile-meta">3 cards</span>
+            </a>
+            <a class="plat-tile" href="/uva-stats-card" style="--c: #5b3f8c; --c-dark: #a88ad8">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>UVa</span>
+              <span class="plat-tile-line">Problems solved, submissions and activity from uHunt</span>
+              <span class="plat-tile-meta">8 cards</span>
+            </a>
+            <a class="plat-tile" href="/cses-stats-card" style="--c: #1b5e8f; --c-dark: #5aa0d0">
+              <span class="plat-tile-name"><span class="pp-dot" aria-hidden="true"></span>CSES</span>
+              <span class="plat-tile-line">Problems solved in the CSES problem set, by section</span>
+              <span class="plat-tile-meta">3 cards</span>
+            </a>
             <!-- platform-links:end -->
           </div>
         </section>
@@ -374,6 +427,7 @@
           <a href="/resume">README resume</a>
           <a href="/me">Coder page</a>
           <a href="/compare-coding-profiles">Compare profiles</a>
+          <a href="/platforms">All platforms</a>
         </nav>
         <nav class="footer-links" aria-label="Help">
           <p class="footer-heading">Help</p>

@@ -117,19 +117,23 @@
 }
 
 .rs-preview h1,
+.rs-preview .rs-h1,
 .rs-preview h2 {
   padding-bottom: 6px;
   border-bottom: 1px solid #d1d9e0;
 }
 
 :root[data-theme="dark"] .rs-preview h1,
+:root[data-theme="dark"] .rs-preview .rs-h1,
 :root[data-theme="dark"] .rs-preview h2 {
   border-color: #30363d;
 }
 
-.rs-preview h1 {
+.rs-preview h1,
+.rs-preview .rs-h1 {
   margin: 0 0 8px;
   font-size: 30px;
+  font-weight: 700;
 }
 
 .rs-preview h2 {

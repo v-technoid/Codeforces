@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LeetCode Streak Card for GitHub README | Current &amp; Longest Streak</title>
+    <meta name="description" content="Show your LeetCode streak on your GitHub profile: current streak, longest streak and total active days, with a flame that grows as you keep going. Live and free." />
+    <link rel="canonical" href="https://coderstatscard.vercel.app/leetcode-streak" />
+    <link rel="alternate" hreflang="en" href="https://coderstatscard.vercel.app/leetcode-streak" />
+    <link rel="alternate" hreflang="x-default" href="https://coderstatscard.vercel.app/leetcode-streak" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5fc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coder Stats Card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="LeetCode streak for your GitHub README" />
+    <meta property="og:description" content="Show your LeetCode streak on your GitHub profile: current streak, longest streak and total active days, with a flame that grows as you keep going. Live and free." />
+    <meta property="og:url" content="https://coderstatscard.vercel.app/leetcode-streak" />
+    <meta property="og:image" content="https://coderstatscard.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LeetCode streak for your GitHub README" />
+    <meta name="twitter:description" content="Show your LeetCode streak on your GitHub profile: current streak, longest streak and total active days, with a flame that grows as you keep going. Live and free." />
+    <meta name="twitter:image" content="https://coderstatscard.vercel.app/og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://coderstatscard.vercel.app/leetcode-streak","url":"https://coderstatscard.vercel.app/leetcode-streak","name":"LeetCode Streak Card for GitHub README | Current & Longest Streak","description":"Show your LeetCode streak on your GitHub profile: current streak, longest streak and total active days, with a flame that grows as you keep going. Live and free.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Coder Stats Card","url":"https://coderstatscard.vercel.app/"},"about":{"@type":"Thing","name":"LeetCode"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Coder Stats Card","item":"https://coderstatscard.vercel.app/"},{"@type":"ListItem","position":2,"name":"LeetCode stats card","item":"https://coderstatscard.vercel.app/leetcode-stats-card"},{"@type":"ListItem","position":3,"name":"Streak","item":"https://coderstatscard.vercel.app/leetcode-streak"}]}]}</script>
+
+    
+
+    <script defer src="/js/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/platform.css" />
+    <script type="module" src="/js/platform-page.js"></script>
+    <style>
+      /* leetcode colors */
+      :root { --accent: #c77700; --accent-2: #e8a317; --accent-3: #b45309; --accent-soft: color-mix(in srgb, #c77700 14%, transparent); --btn-grad: linear-gradient(115deg, #d97706 0%, #b45309 100%); --btn-glow: color-mix(in srgb, #d97706 55%, transparent); --header-line: linear-gradient(90deg, transparent, #c77700 30%, #e8a317 70%, transparent); }
+      :root[data-theme="dark"] { --accent: #ffa116; --accent-2: #ffc01e; --accent-3: #ff7a45; --accent-soft: color-mix(in srgb, #ffa116 14%, transparent); --btn-grad: linear-gradient(115deg, #e08a00 0%, #c2560f 100%); --btn-glow: color-mix(in srgb, #e08a00 55%, transparent); --header-line: linear-gradient(90deg, transparent, #ffa116 30%, #ffc01e 70%, transparent); }
+    </style>
+  </head>
+  <body class="pp-themed">
+    <!-- Made by scripts/build-pages.js. Edit that script or scripts/focus-copy.js, not this file. -->
+    <div class="page">
+      <header class="site-header" id="site-header">
+        <a href="/" class="brand" id="brand">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>Coder Stats Card</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="/github-readme-card-builder">Cards</a>
+          <a href="/github-profile-readme-generator">README generator</a>
+          <a href="/studio">Studio</a>
+          <a href="/platforms">Platforms</a>
+          <a href="/compare-coding-profiles">Compare</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-choice="system" aria-label="Theme">
+          <!-- Sun, moon and half circle (auto); CSS shows the one for the current choice. -->
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" />
+          </svg>
+          <svg class="theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" class="fill" />
+          </svg>
+        </button>
+        <a class="gh-button" href="/feedback">
+          <span class="icon-chat" aria-hidden="true"></span>
+          <span class="gh-button-text">Feedback</span>
+        </a>
+      </header>
+
+      <main class="pp" id="pp" data-platform="leetcode" data-name="LeetCode">
+        <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/">Coder Stats Card</a><span aria-hidden="true">/</span><a href="/leetcode-stats-card">LeetCode</a><span aria-hidden="true">/</span><span>Streak</span></nav>
+        <section class="pp-hero" style="--plat: #c77700; --plat-dark: #ffa116">
+          <div class="pp-copy">
+            <p class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><b>Live</b> LeetCode streak, updated every 30 minutes</p>
+            <h1 class="pp-title">LeetCode streak <span class="grad-text">for your GitHub README</span></h1>
+            <p class="pp-lede">Keep your LeetCode streak where everyone can see it: your current run of days, your longest ever and your total active days, live on your GitHub profile.</p>
+
+            <form class="pp-form" id="pp-form" novalidate>
+              <input type="hidden" id="pp-card" value="streak" />
+              <label class="param pp-handle"><span class="param-label">Your LeetCode username</span>
+                <input class="input" id="pp-handle" placeholder="Your LeetCode username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" />
+              </label>
+              <label class="param"><span class="param-label">Theme</span>
+                <select class="input select" id="pp-theme"><option value="auto">Auto light and dark</option><option value="light">Light</option><option value="dark">Dark</option><option value="abyss">Abyss</option><option value="ember">Ember</option><option value="frost">Frost</option><option value="dusk">Dusk</option><option value="aurora">Aurora</option><option value="twilight">Twilight</option><option value="paper">Paper</option><option value="transparent">Transparent</option></select>
+              </label>
+              <button class="button button-primary" type="submit" id="pp-go">Show my card</button>
+            </form>
+            <p class="small pp-hint" id="pp-hint">Your LeetCode username. Showing a sample until you add yours.</p>
+          </div>
+
+          <div class="pp-preview">
+            <div class="pp-stage" id="pp-stage">
+              <span class="pp-sample" id="pp-sample">
+              <img class="pp-light" src="/img/samples/leetcode-streak-light.svg" alt="LeetCode streak card example" width="495" height="246" fetchpriority="high" decoding="async" />
+              <img class="pp-dark" src="/img/samples/leetcode-streak-dark.svg" alt="" aria-hidden="true" width="495" height="246" fetchpriority="high" decoding="async" />
+            </span>
+              <img class="pp-live" id="pp-live" alt="" hidden />
+            </div>
+            <div class="pp-code">
+              <div class="pp-code-top"><div class="pp-tabs" role="tablist" aria-label="Where you'll use it"><button type="button" role="tab" class="is-on" aria-selected="true" data-out="readme">GitHub README</button><button type="button" role="tab" aria-selected="false" data-out="html">Website</button><button type="button" role="tab" aria-selected="false" data-out="link">Image link</button></div><button class="copy-button" type="button" id="pp-copy">Copy</button></div>
+              <pre><code id="pp-snippet"></code></pre>
+            </div>
+            <div class="pp-share">
+              <span class="pp-share-text"><b>Share it on LinkedIn or X.</b> They don't show SVG, so download a PNG.</span>
+              <select class="input select" id="pp-size" aria-label="Image size">
+                <option value="square">Square post</option>
+                <option value="wide">Wide post</option>
+                <option value="story">Story</option>
+                <option value="card">Just the card</option>
+              </select>
+              <button class="copy-button" type="button" id="pp-png">Download PNG</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">What the card shows</h2>
+          <ul class="pp-shows"><li>Your current streak in days, with today counted as soon as you submit</li><li>Your longest streak, with the dates it ran</li><li>Total active days in the last year</li></ul>
+          <p class="pp-source">A streak is a promise to yourself. Putting it on your profile adds a little public pressure to keep it going, and shows visitors you practice every day.</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">How to add it to your GitHub profile</h2>
+          <ol class="pp-steps">
+            <li><b>Type your username.</b> Use the name from your LeetCode profile address.</li>
+            <li><b>Copy the code.</b> On Auto, it switches between a light and a dark card with GitHub's theme.</li>
+            <li><b>Paste it in your profile README.</b> That's the README.md in the repository named after your GitHub username. It updates on its own every 30 minutes.</li>
+          </ol>
+          <p class="pp-more">It also works on a website, portfolio or Notion page: pick "Website" or "Image link" above the code. Want more cards? See every <a href="/leetcode-stats-card">LeetCode card</a>, or let the <a href="/github-profile-readme-generator?platform=leetcode">README generator</a> write your whole profile.</p>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">Questions</h2>
+          <div class="faq">
+            <details class="faq-item" open><summary>How often is the data updated?</summary><p>Every 30 minutes, so up to 48 times a day. Nobody ever sees LeetCode numbers older than about an hour, and if LeetCode is down for a while, the card keeps your last good numbers.</p></details>
+            <details class="faq-item"><summary>Is this the daily challenge streak?</summary><p>No. It counts every day you submitted anything on LeetCode, so it's usually equal to or longer than your daily challenge streak.</p></details>
+            <details class="faq-item"><summary>When does today count?</summary><p>As soon as you make a submission today. Days follow UTC, the same as LeetCode's own calendar.</p></details>
+            <details class="faq-item"><summary>What if I miss a day?</summary><p>Your current streak starts again, but your longest streak stays on the card, so the record you set is still there.</p></details>
+            <details class="faq-item"><summary>Is it free? Do I need an account?</summary><p>It's free, with no sign up. You only need your public profile name. Nothing is stored about you.</p></details>
+          </div>
+        </section>
+
+        <section class="pp-section">
+          <h2 class="h2">More for LeetCode</h2>
+          <div class="tool-grid">
+            <a class="tool-tile" href="/leetcode-stats-card"><b>All LeetCode cards</b><span>Every card, with examples and a quick maker</span></a>
+            <a class="tool-tile" href="/leetcode-wrapped"><b>LeetCode Wrapped 2026</b><span>Your year in review, to share or keep</span></a>
+            <a class="tool-tile" href="/leetcode-heatmap"><b>LeetCode heatmap</b><span>Your submission calendar, live on GitHub</span></a>
+            <a class="tool-tile" href="/leetcode-contest-rating-card"><b>LeetCode contest rating</b><span>Contest rating graph with Knight and Guardian</span></a>
+            <a class="tool-tile" href="/leetcode-badge"><b>LeetCode badge</b><span>A small badge for your README badge row</span></a>
+            <a class="tool-tile" href="/leetcode-solved-problems-card"><b>LeetCode solved problems</b><span>Easy, Medium and Hard solved, with rings</span></a>
+            <a class="tool-tile" href="/platforms"><b>Other platforms</b><span>Cards for all 13 coding sites</span></a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <img src="/favicon.svg" alt="" width="24" height="24" />
+            <span>Coder Stats Card</span>
+          </a>
+          <p class="footer-text">Live coding stats and README extras for your GitHub profile, from 13 platforms.</p>
+        </div>
+        <nav class="footer-links" aria-label="Site">
+          <p class="footer-heading">Make</p>
+          <a href="/github-readme-card-builder">Card builder</a>
+          <a href="/github-profile-readme-generator">README generator</a>
+          <a href="/studio">Profile Studio</a>
+          <a href="/coding-year-in-review">Year in review</a>
+          <a href="/resume">README resume</a>
+          <a href="/me">Coder page</a>
+          <a href="/compare-coding-profiles">Compare profiles</a>
+          <a href="/platforms">All platforms</a>
+        </nav>
+        <nav class="footer-links" aria-label="Help">
+          <p class="footer-heading">Help</p>
+          <a href="/card-url-options">Card URL options</a>
+          <a href="/#faq">Questions</a>
+          <a class="footer-gh" href="/feedback">
+            <span class="icon-chat" aria-hidden="true"></span>Send feedback
+          </a>
+          <a href="/feedback?topic=platform">Report a broken platform</a>
+        </nav>
+        <nav class="footer-links footer-more" aria-label="More free tools">
+          <p class="footer-heading">More free tools</p>
+          <div class="tool" style="--tool: #14b8a6">
+            <a class="tool-link" href="https://chalkline.in" target="_blank" rel="noopener" aria-describedby="tool-chalkline">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span>Chalkline
+            </a>
+            <span class="tool-line">Free flowchart maker and online whiteboard</span>
+            <div class="tool-card" id="tool-chalkline" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5 15.8 5.7a2 2 0 0 1 2.8 2.8L6.8 20.3 3 21Z"/><path d="m13.5 8 2.8 2.8"/></svg></span><span><strong>Chalkline</strong><span class="tool-url">chalkline.in</span></span></p>
+              <p class="tool-tag">Free flowchart maker and online whiteboard.</p>
+              <p class="tool-desc">Draw flowcharts, ER, UML and mind maps right in your browser. Turn code into a flowchart, SQL into an ER diagram, and draw together live. A free draw.io and Excalidraw alternative.</p>
+              <ul class="tool-chips"><li>No sign up</li><li>Works offline</li><li>Live collaboration</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #e0a400">
+            <a class="tool-link" href="https://corpusnetworth.in" target="_blank" rel="noopener" aria-describedby="tool-corpus">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span>CO₹PU$
+            </a>
+            <span class="tool-line">Private net worth tracker and tax calculator</span>
+            <div class="tool-card" id="tool-corpus" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg></span><span><strong>CO₹PU$</strong><span class="tool-url">corpusnetworth.in</span></span></p>
+              <p class="tool-tag">Private net worth tracker and tax calculator.</p>
+              <p class="tool-desc">Every rupee you own, added up in your browser. Track funds, stocks, gold, property and loans, read payslips and Form 16, and check taxes for India, the USA, the UK and five more countries.</p>
+              <ul class="tool-chips"><li>Nothing uploaded</li><li>8 countries</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #3b82f6">
+            <a class="tool-link" href="https://devpockettools.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-devpocket">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>DevPocket
+            </a>
+            <span class="tool-line">100 everyday developer tools in one tab</span>
+            <div class="tool-card" id="tool-devpocket" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><strong>DevPocket</strong><span class="tool-url">devpockettools.vercel.app</span></span></p>
+              <p class="tool-tag">100 everyday developer tools in one tab.</p>
+              <p class="tool-desc">JSON formatter, JWT decoder, regex tester, cron explainer and much more. Paste anything and it opens the right tool, with plain words explaining the result.</p>
+              <ul class="tool-chips"><li>100 tools</li><li>No tracking</li><li>Works offline</li></ul>
+            </div>
+          </div>
+          <div class="tool" style="--tool: #ef4444">
+            <a class="tool-link" href="https://recnook.vercel.app" target="_blank" rel="noopener" aria-describedby="tool-recnook">
+              <span class="tool-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span>Recnook
+            </a>
+            <span class="tool-line">Free screen recorder with no watermark</span>
+            <div class="tool-card" id="tool-recnook" role="tooltip">
+              <p class="tool-head"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></svg></span><span><strong>Recnook</strong><span class="tool-url">recnook.vercel.app</span></span></p>
+              <p class="tool-tag">Free screen recorder with no watermark.</p>
+              <p class="tool-desc">Record your screen, webcam and audio, then trim, blur faces, add captions and export to MP4, WebM or GIF. Files never leave your device.</p>
+              <ul class="tool-chips"><li>No watermark</li><li>No sign up</li><li>Works offline</li></ul>
+            </div>
+          </div>
+        </nav>
+        <div class="footer-bottom">
+          <p>&copy; <span data-year>2026</span> Coder Stats Card</p>
+          <p>Not affiliated with GitHub or any of the coding platforms shown.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
