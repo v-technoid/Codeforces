@@ -10,7 +10,7 @@
 // Both load after the page has finished loading and the browser is idle, so they
 // never slow down the first paint or the first click.
 (function () {
-  var CLARITY_ID = "";
+  var CLARITY_ID = "zq87ompa3g";
   var VERCEL_SRC = "/_vercel/insights/script.js";
   var SPEED_SRC = "/_vercel/speed-insights/script.js";
 
